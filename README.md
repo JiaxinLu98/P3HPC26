@@ -20,8 +20,11 @@ unnecessary; −1.43 GB) brings the working set to 4.8 GB — in memory, the
 128-wait protocol finally shows, and the ladder UN-INVERTS: the two
 optimisation axes are mutually enabling, neither suffices alone on 6 GB
 (see results/2026-07-15-linux-v2-knobs-uninversion.md, -bench-matrix.md).
-All variants match Souffle ground truth exactly on linux; every bench run
-passes the counts gate. All numbers 2+5 protocol medians.
+All variants match Souffle AND CUDA gdlog ground truth exactly on linux
+(3-way table: results/2026-07-15-cuda-baseline-formal.md); every bench run
+passes the counts gate. All numbers 2+5 protocol medians, including the
+CUDA baseline (median 6.57 s chrono, WSL2 caveat): V1 reaches CUDA parity
+(1.03×), V1+knobs 1.17×, V2+knobs 2.19×.
 
 ## Run
 
