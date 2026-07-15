@@ -10,7 +10,7 @@ the host-device protocol (the `Engine` classes):
 |---|---|---|---|---|
 | **V0** `src/{ra,lie}.ts` | faithful: host ceil-div dispatch, submit+wait+readback at every stage (gdlog's cudaMalloc/Sync discipline) | 14.68 s | 3440 | 2.0 GB |
 | **V1** `src/v1/` | indirect dispatch: intra-op chains recorded into single submits, GPU-resident intermediate sizes, waits only at true decision points | 6.38 s (2.30×); **5.63 s with all four kernel knobs (2.61×)** | 555 | 4.0 GB (3.0 with join=bs) |
-| **V2** `src/v2/` | batched readback + double buffering: result pools, persistent ping-pong buffers, GPU-resident newt counts, ONE counters readback per iteration (+3 tmp-count reads); calibrated capacity policy + GPU overflow guards | 53.8 s* plain (min–max 34–90 s); **3.00 s with join=bs+fused+sortbits (fastest overall, 2.3–2.4× over native CUDA gdlog)** | 128 | 5.9 GB plain / 4.8 GB with knobs |
+| **V2** `src/v2/` | batched readback + double buffering: result pools, persistent ping-pong buffers, GPU-resident newt counts, ONE counters readback per iteration (+3 tmp-count reads); calibrated capacity policy + GPU overflow guards | 53.8 s* plain (min–max 34–90 s); **3.00 s with join=bs+fused+sortbits (fastest overall, 2.19× over native CUDA gdlog's formal median)** | 128 | 5.9 GB plain / 4.8 GB with knobs |
 
 *Plain V2's ACTIVE working set (~6.3 GB) exceeds this GPU's 6 GB VRAM —
 WDDM residency churn dominates with 2.6× run-to-run variance (the
