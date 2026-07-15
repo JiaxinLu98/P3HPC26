@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<!--
+  Host-device round-trip microbenchmark (standalone, no build step).
+  Direct evidence for the §4 headline number: the fixed cost of one
+  WebGPU synchronisation point, measured four ways:
+    A. empty submit + onSubmittedWorkDone        (pure sync)
+    B. 1-workgroup dispatch + onSubmittedWorkDone (minimal real work)
+    C. 4-byte copy + mapAsync readback            (the decision-point op)
+    D. 200 submits then ONE wait                  (throughput contrast:
+                                                   cost of submits alone)
+  Usage: http://localhost:8080/roundtrip.html  (HEADED for dGPU, headless
+  for iGPU; same smoke_test-compatible #log output). Reruns cheap — use
+  the same 2-warmup discipline by ignoring the first batch.
+-->
+<meta charset="utf-8">
+<title>WebGPU roundtrip microbench</title>
+<pre id="log"></pre>
+<script>
+const logEl = document.getElementById('log');
+const log = (m) => { console.log(m); logEl.textContent += m + '\n'; };
+
+function stats(xs) {
+    const s = [...xs].sort((a, b) => a - b);
+    const q = (p) => s[Math.min(s.length - 1, Math.floor(p * s.length))];
+    const mean = xs.reduce((a, b) => a + b, 0) / xs.length;
+    return `n=${xs.length} min=${s[0].toFixed(3)} p50=${q(0.5).toFixed(3)} ` +
+           `p90=${q(0.9).toFixed(3)} p99=${q(0.99).toFixed(3)} max=${s[s.length - 1].toFixed(3)} ` +
+           `mean=${mean.toFixed(3)} (ms)`;
+}
+
+async function main() {
+    const N = 300;
+    const WARM = 50;
+    const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+    const device = await adapter.requestDevice();
+    const info = adapter.info ?? {};
+    log(`adapter: vendor=${info.vendor ?? '?'} architecture=${info.architecture ?? '?'}`);
+    log(`date: ${new Date().toISOString()}`);
+    log(`iterations: ${N} measured after ${WARM} warmup each`);
+    log('---');
+
+    // Trivial pipeline for test B.
+    const pipeline = device.createComputePipeline({
+        layout: 'auto',
+        compute: {
+            module: device.createShaderModule({
+                code: `@group(0) @binding(0) var<storage, read_write> b: array<u32>;
+                       @compute @workgroup_size(1) fn main() { b[0] = b[0] + 1u; }`,
+            }),
+            entryPoint: 'main',
+        },
+    });
+    const sb = device.createBuffer({ size: 4, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC });
+    const bg = device.createBindGroup({
+        layout: pipeline.getBindGroupLayout(0),
+        entries: [{ binding: 0, resource: { buffer: sb } }],
+    });
+
+    // A: empty submit + wait
+    {
+        const xs = [];
+        for (let i = 0; i < N + WARM; i++) {
+            const t0 = performance.now();
+            device.queue.submit([device.createCommandEncoder().finish()]);
+            await device.queue.onSubmittedWorkDone();
+            if (i >= WARM) xs.push(performance.now() - t0);
+        }
+        log(`A empty submit+wait:      ${stats(xs)}`);
+    }
+
+    // B: 1-workgroup dispatch + wait
+    {
+        const xs = [];
+        for (let i = 0; i < N + WARM; i++) {
+            const t0 = performance.now();
+            const enc = device.createCommandEncoder();
+            const pass = enc.beginComputePass();
+            pass.setPipeline(pipeline);
+            pass.setBindGroup(0, bg);
+            pass.dispatchWorkgroups(1);
+            pass.end();
+            device.queue.submit([enc.finish()]);
+            await device.queue.onSubmittedWorkDone();
+            if (i >= WARM) xs.push(performance.now() - t0);
+        }
+        log(`B 1-wg dispatch+wait:     ${stats(xs)}`);
+    }
+
+    // C: 4-byte readback (submit copy + mapAsync) — the decision-point op.
+    {
+        const staging = device.createBuffer({ size: 4, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ });
+        const xs = [];
+        for (let i = 0; i < N + WARM; i++) {
+            const t0 = performance.now();
+            const enc = device.createCommandEncoder();
+            enc.copyBufferToBuffer(sb, 0, staging, 0, 4);
+            device.queue.submit([enc.finish()]);
+            await staging.mapAsync(GPUMapMode.READ);
+            staging.getMappedRange();
+            staging.unmap();
+            if (i >= WARM) xs.push(performance.now() - t0);
+        }
+        log(`C 4B copy+mapAsync read:  ${stats(xs)}`);
+    }
+
+    // D: submits WITHOUT waits (the V1/V2 fire-and-forget pattern), one
+    // final wait — isolates submit cost from sync cost.
+    {
+        const xs = [];
+        for (let r = 0; r < 5; r++) {
+            const t0 = performance.now();
+            for (let i = 0; i < N; i++) {
+                device.queue.submit([device.createCommandEncoder().finish()]);
+            }
+            await device.queue.onSubmittedWorkDone();
+            xs.push((performance.now() - t0) / N);
+        }
+        log(`D submit-only (amortised): ${stats(xs)} per submit`);
+    }
+
+    log('---');
+    log('done');
+}
+main().catch(e => log('ERROR: ' + (e?.message ?? e)));
+</script>
+</html>
