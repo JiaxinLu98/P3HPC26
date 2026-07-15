@@ -1,0 +1,398 @@
+
+===== warmup 1/2 =====
+date: 2026-07-15T19:32:50.965Z
+userAgent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+adapter: vendor=nvidia architecture=ampere device= description=
+subgroupSize: min=32 max=128
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 2147483644
+maxBufferSize: 2147483648
+dataset: linux
+variant: v1
+---
+sortBits: 32 (dataset max id 11254433)
+joinMode: hash
+fused: 1
+soa: 0
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 241.8 ms
+fixpoint reached after 28 iterations
+analysis scc time: 6123.0 ms
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+---
+end-to-end time: 7766.8 ms
+iterations: init=3 analysis=28
+host-device protocol: submits=1968 waits=555 readbacks=541
+peak tracked GPU memory: 3.96 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-wall                  |   2950.900 |          — |           — |     31
+join:op-wall                    |   2866.700 |          — |           — |    282
+load:sort                       |   1208.600 |    326.711 |     881.889 |      3
+join:sort                       |          — |    937.685 |           — |   2280
+lie:merge-full                  |          — |    543.904 |           — |    615
+lie:index-full                  |          — |    539.888 |           — |    302
+copy:op-wall                    |    499.700 |          — |           — |     56
+lie:set-diff                    |          — |    249.600 |           — |    492
+lie:rebuild-delta               |          — |    128.825 |           — |    379
+load:index                      |     54.300 |     36.175 |      18.125 |      3
+join:reduce-scan                |          — |     76.117 |           — |    685
+lie:init-delta                  |     41.900 |     19.255 |      22.645 |      4
+join:merge                      |          — |     60.241 |           — |    500
+load:unique                     |     50.300 |      5.820 |      44.480 |      3
+join:fetch-result               |          — |     50.574 |           — |    367
+join:compute-size               |          — |     47.953 |           — |    384
+join:unique                     |          — |     30.700 |           — |    228
+join:build-index                |          — |     10.491 |           — |    147
+copy:project                    |          — |      4.268 |           — |     56
+
+
+===== warmup 2/2 =====
+date: 2026-07-15T19:34:01.027Z
+userAgent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+adapter: vendor=nvidia architecture=ampere device= description=
+subgroupSize: min=32 max=128
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 2147483644
+maxBufferSize: 2147483648
+dataset: linux
+variant: v1
+---
+sortBits: 32 (dataset max id 11254433)
+joinMode: hash
+fused: 1
+soa: 0
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 249.8 ms
+fixpoint reached after 28 iterations
+analysis scc time: 6662.7 ms
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+---
+end-to-end time: 7391.0 ms
+iterations: init=3 analysis=28
+host-device protocol: submits=1968 waits=555 readbacks=541
+peak tracked GPU memory: 3.96 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+join:op-wall                    |   3186.400 |          — |           — |    282
+lie:merge-wall                  |   3135.900 |          — |           — |     31
+join:sort                       |          — |    943.039 |           — |   2280
+copy:op-wall                    |    544.900 |          — |           — |     56
+lie:merge-full                  |          — |    542.759 |           — |    615
+lie:index-full                  |          — |    537.897 |           — |    302
+load:sort                       |    281.400 |    119.559 |     161.841 |      3
+lie:set-diff                    |          — |    248.444 |           — |    492
+lie:rebuild-delta               |          — |    125.827 |           — |    379
+join:reduce-scan                |          — |     76.050 |           — |    685
+load:index                      |     43.900 |     24.557 |      19.343 |      3
+join:merge                      |          — |     59.696 |           — |    500
+lie:init-delta                  |     37.700 |     16.238 |      21.462 |      4
+join:fetch-result               |          — |     47.727 |           — |    367
+join:compute-size               |          — |     46.063 |           — |    384
+load:unique                     |     36.800 |      2.904 |      33.896 |      3
+join:unique                     |          — |     30.167 |           — |    228
+join:build-index                |          — |     10.505 |           — |    147
+copy:project                    |          — |      3.800 |           — |     56
+
+
+===== run 1/5 =====
+date: 2026-07-15T19:35:09.260Z
+userAgent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+adapter: vendor=nvidia architecture=ampere device= description=
+subgroupSize: min=32 max=128
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 2147483644
+maxBufferSize: 2147483648
+dataset: linux
+variant: v1
+---
+sortBits: 32 (dataset max id 11254433)
+joinMode: hash
+fused: 1
+soa: 0
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 282.9 ms
+fixpoint reached after 28 iterations
+analysis scc time: 6155.3 ms
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+---
+end-to-end time: 6958.5 ms
+iterations: init=3 analysis=28
+host-device protocol: submits=1968 waits=555 readbacks=541
+peak tracked GPU memory: 3.96 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-wall                  |   2939.300 |          — |           — |     31
+join:op-wall                    |   2889.100 |          — |           — |    282
+join:sort                       |          — |    945.241 |           — |   2280
+copy:op-wall                    |    567.300 |          — |           — |     56
+lie:merge-full                  |          — |    544.338 |           — |    615
+lie:index-full                  |          — |    538.051 |           — |    302
+load:sort                       |    288.800 |    124.205 |     164.595 |      3
+lie:set-diff                    |          — |    249.129 |           — |    492
+lie:rebuild-delta               |          — |    125.613 |           — |    379
+join:reduce-scan                |          — |     76.123 |           — |    685
+load:index                      |     42.600 |     24.787 |      17.813 |      3
+join:merge                      |          — |     59.494 |           — |    500
+lie:init-delta                  |     36.500 |     16.298 |      20.202 |      4
+join:fetch-result               |          — |     48.114 |           — |    367
+join:compute-size               |          — |     46.105 |           — |    384
+load:unique                     |     37.800 |      3.238 |      34.562 |      3
+join:unique                     |          — |     30.034 |           — |    228
+join:build-index                |          — |     10.486 |           — |    147
+copy:project                    |          — |      3.807 |           — |     56
+
+
+===== run 2/5 =====
+date: 2026-07-15T19:36:17.545Z
+userAgent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+adapter: vendor=nvidia architecture=ampere device= description=
+subgroupSize: min=32 max=128
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 2147483644
+maxBufferSize: 2147483648
+dataset: linux
+variant: v1
+---
+sortBits: 32 (dataset max id 11254433)
+joinMode: hash
+fused: 1
+soa: 0
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 265.0 ms
+fixpoint reached after 28 iterations
+analysis scc time: 6480.6 ms
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+---
+end-to-end time: 7235.9 ms
+iterations: init=3 analysis=28
+host-device protocol: submits=1968 waits=555 readbacks=541
+peak tracked GPU memory: 3.96 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+join:op-wall                    |   3131.500 |          — |           — |    282
+lie:merge-wall                  |   3018.500 |          — |           — |     31
+join:sort                       |          — |    944.155 |           — |   2280
+copy:op-wall                    |    554.900 |          — |           — |     56
+lie:merge-full                  |          — |    543.217 |           — |    615
+lie:index-full                  |          — |    538.270 |           — |    302
+load:sort                       |    295.700 |    117.996 |     177.704 |      3
+lie:set-diff                    |          — |    249.041 |           — |    492
+lie:rebuild-delta               |          — |    125.600 |           — |    379
+join:reduce-scan                |          — |     76.216 |           — |    685
+load:index                      |     44.200 |     24.337 |      19.863 |      3
+join:merge                      |          — |     59.851 |           — |    500
+lie:init-delta                  |     34.100 |     16.323 |      17.777 |      4
+join:fetch-result               |          — |     48.001 |           — |    367
+join:compute-size               |          — |     46.109 |           — |    384
+load:unique                     |     40.700 |      2.850 |      37.850 |      3
+join:unique                     |          — |     30.057 |           — |    228
+join:build-index                |          — |     10.518 |           — |    147
+copy:project                    |          — |      3.811 |           — |     56
+
+
+===== run 3/5 =====
+date: 2026-07-15T19:37:25.786Z
+userAgent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+adapter: vendor=nvidia architecture=ampere device= description=
+subgroupSize: min=32 max=128
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 2147483644
+maxBufferSize: 2147483648
+dataset: linux
+variant: v1
+---
+sortBits: 32 (dataset max id 11254433)
+joinMode: hash
+fused: 1
+soa: 0
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 245.4 ms
+fixpoint reached after 28 iterations
+analysis scc time: 6298.4 ms
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+---
+end-to-end time: 7035.1 ms
+iterations: init=3 analysis=28
+host-device protocol: submits=1968 waits=555 readbacks=541
+peak tracked GPU memory: 3.96 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+join:op-wall                    |   3035.000 |          — |           — |    282
+lie:merge-wall                  |   2934.700 |          — |           — |     31
+join:sort                       |          — |    943.095 |           — |   2280
+lie:merge-full                  |          — |    543.928 |           — |    615
+lie:index-full                  |          — |    538.148 |           — |    302
+copy:op-wall                    |    533.700 |          — |           — |     56
+load:sort                       |    295.900 |    117.303 |     178.597 |      3
+lie:set-diff                    |          — |    248.300 |           — |    492
+lie:rebuild-delta               |          — |    125.899 |           — |    379
+join:reduce-scan                |          — |     76.171 |           — |    685
+load:index                      |     40.500 |     24.348 |      16.152 |      3
+join:merge                      |          — |     59.562 |           — |    500
+lie:init-delta                  |     35.900 |     16.368 |      19.532 |      4
+join:fetch-result               |          — |     47.913 |           — |    367
+join:compute-size               |          — |     46.044 |           — |    384
+load:unique                     |     35.000 |      2.877 |      32.123 |      3
+join:unique                     |          — |     30.105 |           — |    228
+join:build-index                |          — |     10.488 |           — |    147
+copy:project                    |          — |      3.837 |           — |     56
+
+
+===== run 4/5 =====
+date: 2026-07-15T19:38:34.035Z
+userAgent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+adapter: vendor=nvidia architecture=ampere device= description=
+subgroupSize: min=32 max=128
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 2147483644
+maxBufferSize: 2147483648
+dataset: linux
+variant: v1
+---
+sortBits: 32 (dataset max id 11254433)
+joinMode: hash
+fused: 1
+soa: 0
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 241.5 ms
+fixpoint reached after 28 iterations
+analysis scc time: 6642.5 ms
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+---
+end-to-end time: 7367.4 ms
+iterations: init=3 analysis=28
+host-device protocol: submits=1968 waits=555 readbacks=541
+peak tracked GPU memory: 3.96 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+join:op-wall                    |   3248.400 |          — |           — |    282
+lie:merge-wall                  |   3041.400 |          — |           — |     31
+join:sort                       |          — |    937.072 |           — |   2280
+copy:op-wall                    |    549.400 |          — |           — |     56
+lie:merge-full                  |          — |    542.559 |           — |    615
+lie:index-full                  |          — |    538.283 |           — |    302
+load:sort                       |    299.000 |    124.061 |     174.939 |      3
+lie:set-diff                    |          — |    248.621 |           — |    492
+lie:rebuild-delta               |          — |    125.880 |           — |    379
+join:reduce-scan                |          — |     76.287 |           — |    685
+load:index                      |     40.000 |     24.513 |      15.487 |      3
+join:merge                      |          — |     59.445 |           — |    500
+lie:init-delta                  |     39.100 |     16.210 |      22.890 |      4
+join:fetch-result               |          — |     47.841 |           — |    367
+join:compute-size               |          — |     46.275 |           — |    384
+load:unique                     |     39.400 |      3.247 |      36.153 |      3
+join:unique                     |          — |     29.951 |           — |    228
+join:build-index                |          — |     10.487 |           — |    147
+copy:project                    |          — |      3.811 |           — |     56
+
+
+===== run 5/5 =====
+date: 2026-07-15T19:39:42.290Z
+userAgent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+adapter: vendor=nvidia architecture=ampere device= description=
+subgroupSize: min=32 max=128
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 2147483644
+maxBufferSize: 2147483648
+dataset: linux
+variant: v1
+---
+sortBits: 32 (dataset max id 11254433)
+joinMode: hash
+fused: 1
+soa: 0
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 265.4 ms
+fixpoint reached after 28 iterations
+analysis scc time: 6387.5 ms
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+---
+end-to-end time: 7174.8 ms
+iterations: init=3 analysis=28
+host-device protocol: submits=1968 waits=555 readbacks=541
+peak tracked GPU memory: 3.96 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+join:op-wall                    |   3035.000 |          — |           — |    282
+lie:merge-wall                  |   3015.300 |          — |           — |     31
+join:sort                       |          — |    946.793 |           — |   2280
+copy:op-wall                    |    560.500 |          — |           — |     56
+lie:merge-full                  |          — |    542.877 |           — |    615
+lie:index-full                  |          — |    537.769 |           — |    302
+load:sort                       |    339.200 |    120.359 |     218.841 |      3
+lie:set-diff                    |          — |    248.093 |           — |    492
+lie:rebuild-delta               |          — |    125.740 |           — |    379
+join:reduce-scan                |          — |     76.276 |           — |    685
+load:index                      |     43.100 |     24.587 |      18.513 |      3
+join:merge                      |          — |     59.701 |           — |    500
+lie:init-delta                  |     35.700 |     16.320 |      19.380 |      4
+join:fetch-result               |          — |     48.037 |           — |    367
+join:compute-size               |          — |     46.368 |           — |    384
+load:unique                     |     40.200 |      2.921 |      37.279 |      3
+join:unique                     |          — |     30.160 |           — |    228
+join:build-index                |          — |     10.455 |           — |    147
+copy:project                    |          — |      3.813 |           — |     56

@@ -1,0 +1,35 @@
+struct ParamsPack {
+  count: u32,
+};
+
+@group(0) @binding(0) var<storage, read>       xs    : array<u32>;
+@group(0) @binding(1) var<storage, read>       ys    : array<u32>;
+@group(0) @binding(2) var<storage, read_write> pairs : array<u32>;
+@group(0) @binding(3) var<uniform>             params : ParamsPack;
+
+@compute @workgroup_size(16, 16)
+fn pack_pairs(@builtin(global_invocation_id) global_id: vec3<u32>,
+              @builtin(num_workgroups) n_wgs: vec3<u32>,
+              @builtin(local_invocation_id) local_id: vec3<u32>,
+              @builtin(workgroup_id) wg: vec3<u32>) {
+
+    let wg_size_x = 16u;
+    let wg_size_y = 16u;
+    let local_flat = local_id.y * wg_size_x + local_id.x;
+
+    let group_flat = wg.y * n_wgs.x + wg.x;
+    let threads_per_group = wg_size_x * wg_size_y;
+
+    let start = group_flat * threads_per_group + local_flat;
+
+    let strideGrid = n_wgs.x * n_wgs.y * threads_per_group;
+
+    if (start >= params.count) {
+        return;
+    }
+
+    for (var i = start; i < params.count; i = i + strideGrid) {
+        pairs[2u * i]      = xs[i];
+        pairs[2u * i + 1u] = ys[i];
+    }
+}

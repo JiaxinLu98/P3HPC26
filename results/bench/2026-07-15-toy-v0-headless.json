@@ -1,0 +1,42 @@
+{
+  "date": "2026-07-15T17:14:12.474Z",
+  "dataset": "toy",
+  "variant": "v0",
+  "warmupRuns": 1,
+  "measuredRuns": 2,
+  "cooldownSec": 2,
+  "headed": false,
+  "adapter": "vendor=intel architecture=gen-12lp device= description=",
+  "countsStable": true,
+  "counts": {
+    "assign_2__2_1": 23,
+    "dereference_2__1_2": 24,
+    "value_flow_2__1_2": 57,
+    "value_flow_2__2_1": 57,
+    "memory_alias_2__1_2": 42,
+    "memory_alias_2__2_1": 42,
+    "value_alias_2__1_2": 114
+  },
+  "coldStart": {
+    "analysisMs": 1018.3,
+    "endToEndMs": 2093.2
+  },
+  "analysisMs": {
+    "median": 946.15,
+    "min": 942.8,
+    "max": 949.5,
+    "runs": [
+      942.8,
+      949.5
+    ]
+  },
+  "endToEndMs": {
+    "median": 1174.95,
+    "min": 1168,
+    "max": 1181.9,
+    "runs": [
+      1168,
+      1181.9
+    ]
+  }
+}

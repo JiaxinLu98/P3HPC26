@@ -1,0 +1,48 @@
+{
+  "date": "2026-07-15T19:25:53.247Z",
+  "dataset": "linux&sortbits=auto",
+  "variant": "v1",
+  "warmupRuns": 2,
+  "measuredRuns": 5,
+  "cooldownSec": 60,
+  "headed": true,
+  "adapter": "vendor=nvidia architecture=ampere device= description=",
+  "countsStable": true,
+  "counts": {
+    "assign_2__2_1": 1981258,
+    "dereference_2__1_2": 7502955,
+    "value_flow_2__1_2": 5509641,
+    "value_flow_2__2_1": 5509641,
+    "memory_alias_2__1_2": 13777625,
+    "memory_alias_2__2_1": 13777625,
+    "value_alias_2__1_2": 30938106
+  },
+  "coldStart": {
+    "analysisMs": 5947.2,
+    "endToEndMs": 7568
+  },
+  "analysisMs": {
+    "median": 6163.9,
+    "min": 6093.9,
+    "max": 6345.2,
+    "runs": [
+      6163.9,
+      6345.2,
+      6093.9,
+      6245.5,
+      6148.7
+    ]
+  },
+  "endToEndMs": {
+    "median": 6870.1,
+    "min": 6812,
+    "max": 7073.8,
+    "runs": [
+      6870.1,
+      7073.8,
+      6812,
+      6910.7,
+      6823.4
+    ]
+  }
+}
