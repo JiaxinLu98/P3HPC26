@@ -19,6 +19,7 @@
     "webpack-dev-server": "^5.0.4"
   },
   "dependencies": {
-    "@webgpu/types": "^0.1.40"
+    "@webgpu/types": "^0.1.40",
+    "webgpu": "^0.4.0"
   }
 }
