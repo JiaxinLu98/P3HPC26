@@ -35,6 +35,17 @@ export function ceilDiv(n: number, d: number): number {
     return Math.max(1, Math.ceil(n / d));
 }
 
+/** Kernel-variant knob (?wg=): rewrites a join-family kernel's workgroup
+ *  size (declaration + the 2D-linearization factor). Only kernels that are
+ *  HOST-dispatched may be patched — kernels covered by the 256-based
+ *  indirect args writers (write_args_simple etc.) must stay at 256. */
+export function patchWorkgroupSize(code: string, wg: number): string {
+    if (wg === 256) return code;
+    return code
+        .split('@workgroup_size(256)').join(`@workgroup_size(${wg})`)
+        .split('* 256u + local_idx').join(`* ${wg}u + local_idx`);
+}
+
 export class Ctx {
     device: GPUDevice;
     timer?: PerfTimer;
@@ -68,12 +79,17 @@ export class Ctx {
      *  `-fsycl-id-queries-fit-in-int`. Caller must guarantee every column
      *  value < 2^sortBits (checked against the dataset max id in app.ts). */
     readonly sortBits: RadixBits;
+    /** Workgroup size for the JOIN kernel family (?wg=64|128|256; the only
+     *  block-shape knob WebGPU exposes — cf. gdlog tuning grid by SM count,
+     *  and CRK-HACC's register/sub-group sweep which WGSL cannot express). */
+    readonly joinWg: number;
 
-    constructor(device: GPUDevice, subgroupSize: number, capacity: number, timer?: PerfTimer, sortBits: RadixBits = 32) {
+    constructor(device: GPUDevice, subgroupSize: number, capacity: number, timer?: PerfTimer, sortBits: RadixBits = 32, joinWg: number = 256) {
         this.device = device;
         this.timer = timer;
         this.capacity = capacity;
         this.sortBits = sortBits;
+        this.joinWg = joinWg;
 
         this.sorter = new GPUSorter(device, subgroupSize, sortBits);
         this.split = new GPUSplit(device);
@@ -91,12 +107,13 @@ export class Ctx {
         });
         this.initIndexPipeline = mk(initIndexShader, 'init_index');
         this.buildIndexPipeline = mk(buildIndexShader, 'build_index');
-        this.joinCountPipeline = mk(joinCountShader, 'join_count');
+        const wg = (code: string) => patchWorkgroupSize(code, joinWg);
+        this.joinCountPipeline = mk(wg(joinCountShader), 'join_count');
         // split/join = replaceAll: the marker also appears in shader comments.
         for (const [name, expr] of Object.entries(JOIN_PROJECTIONS)) {
             this.joinResultPipelines.set(
                 name as JoinProjName,
-                mk(joinResultShader.split('__PROJECT__').join(expr), `join_result:${name}`),
+                mk(wg(joinResultShader).split('__PROJECT__').join(expr), `join_result:${name}`),
             );
         }
         for (const [name, expr] of Object.entries(COPY_PROJECTIONS)) {
@@ -105,11 +122,11 @@ export class Ctx {
                 mk(copyProjectShader.split('__PROJECT__').join(expr), `copy_project:${name}`),
             );
         }
-        this.joinCountBsPipeline = mk(joinCountBsShader, 'join_count_bs');
+        this.joinCountBsPipeline = mk(wg(joinCountBsShader), 'join_count_bs');
         for (const [name, expr] of Object.entries(JOIN_PROJECTIONS)) {
             this.joinResultBsPipelines.set(
                 name as JoinProjName,
-                mk(joinResultBsShader.split('__PROJECT__').join(expr), `join_result_bs:${name}`),
+                mk(wg(joinResultBsShader).split('__PROJECT__').join(expr), `join_result_bs:${name}`),
             );
         }
     }
@@ -203,13 +220,16 @@ export class Ctx {
         return result;
     }
 
-    /** One compute pass, host ceil-div dispatch. */
+    /** One compute pass, host ceil-div dispatch. `wgSize` must match the
+     *  pipeline's @workgroup_size (only the join family deviates from 256,
+     *  via the ?wg= knob). */
     dispatch(
         encoder: GPUCommandEncoder,
         pipeline: GPUComputePipeline,
         entries: { binding: number; buffer: GPUBuffer }[],
         workItems: number,
         stage: string,
+        wgSize: number = WG_SIZE,
     ): void {
         const bindGroup = this.device.createBindGroup({
             layout: pipeline.getBindGroupLayout(0),
@@ -219,7 +239,7 @@ export class Ctx {
         pass.setPipeline(pipeline);
         pass.setBindGroup(0, bindGroup);
         // 2D dispatch: WebGPU caps each dimension at 65535 workgroups.
-        const wg = ceilDiv(workItems, WG_SIZE);
+        const wg = ceilDiv(workItems, wgSize);
         const x = Math.min(wg, 65535);
         const y = Math.ceil(wg / 65535);
         pass.dispatchWorkgroups(x, y);

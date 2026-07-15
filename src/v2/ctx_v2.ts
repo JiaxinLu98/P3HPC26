@@ -21,6 +21,7 @@
 
 import { PerfTimer } from '../perf';
 import { CtxV1 } from '../v1/ctx_v1';
+import { patchWorkgroupSize } from '../ctx';
 import { SortBuffers, RadixBits } from '../radix_sort/sort';
 import { Relation } from '../relation';
 import { JOIN_PROJECTIONS, JoinProjName } from '../projections';
@@ -121,9 +122,9 @@ export class CtxV2 extends CtxV1 {
 
     constructor(
         device: GPUDevice, subgroupSize: number, capacity: number,
-        timer?: PerfTimer, poolRows: number = 1 << 24, sortBits: RadixBits = 32,
+        timer?: PerfTimer, poolRows: number = 1 << 24, sortBits: RadixBits = 32, joinWg: number = 256,
     ) {
-        super(device, subgroupSize, capacity, timer, sortBits);
+        super(device, subgroupSize, capacity, timer, sortBits, joinWg);
         this.poolRows = poolRows;
         this.joinPool = this.createPairsBuffer(poolRows, 'v2 join pool');
         this.tmpArena = this.createPairsBuffer(1, 'v2 tmp arena');
@@ -157,11 +158,11 @@ export class CtxV2 extends CtxV1 {
         for (const [name, expr] of Object.entries(JOIN_PROJECTIONS)) {
             this.joinResultCapPipelines.set(
                 name as JoinProjName,
-                mk(joinResultCapShader.split('__PROJECT__').join(expr), `join_result_cap:${name}`),
+                mk(patchWorkgroupSize(joinResultCapShader, joinWg).split('__PROJECT__').join(expr), `join_result_cap:${name}`),
             );
             this.joinResultCapBsPipelines.set(
                 name as JoinProjName,
-                mk(joinResultCapBsShader.split('__PROJECT__').join(expr), `join_result_cap_bs:${name}`),
+                mk(patchWorkgroupSize(joinResultCapBsShader, joinWg).split('__PROJECT__').join(expr), `join_result_cap_bs:${name}`),
             );
         }
 

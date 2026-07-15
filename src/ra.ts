@@ -142,7 +142,7 @@ export class RelationalJoin {
                     { binding: 4, buffer: counts },
                     { binding: 5, buffer: params },
                     { binding: 6, buffer: sliceUniform },
-                ], Math.min(TDR_SLICE, outer.count - s), 'join:compute-size');
+                ], Math.min(TDR_SLICE, outer.count - s), 'join:compute-size', ctx.joinWg);
                 await ctx.submitAndWait(encoder);
                 sliceUniform.destroy();
             }
@@ -216,7 +216,7 @@ export class RelationalJoin {
                             { binding: 6, buffer: result },
                             { binding: 7, buffer: params },
                             { binding: 8, buffer: chunkUniform },
-                        ], Math.min(TDR_SLICE, hi - s), 'join:fetch-result');
+                        ], Math.min(TDR_SLICE, hi - s), 'join:fetch-result', ctx.joinWg);
                         await ctx.submitAndWait(encoder2);
                         chunkUniform.destroy();
                     }

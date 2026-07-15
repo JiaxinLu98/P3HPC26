@@ -13,7 +13,7 @@
  *    (output allocation) and each op's final tuple count (control flow).
  */
 
-import { Ctx } from '../ctx';
+import { Ctx, patchWorkgroupSize } from '../ctx';
 import { RadixBits } from '../radix_sort/sort';
 import { PerfTimer } from '../perf';
 import { GPUArgsWriter } from '../radix_sort/args_writer';
@@ -53,8 +53,8 @@ export class CtxV1 extends Ctx {
      *  point (the next host wait). */
     private deferred: Array<() => void> = [];
 
-    constructor(device: GPUDevice, subgroupSize: number, capacity: number, timer?: PerfTimer, sortBits: RadixBits = 32) {
-        super(device, subgroupSize, capacity, timer, sortBits);
+    constructor(device: GPUDevice, subgroupSize: number, capacity: number, timer?: PerfTimer, sortBits: RadixBits = 32, joinWg: number = 256) {
+        super(device, subgroupSize, capacity, timer, sortBits, joinWg);
         this.argsWriter = new GPUArgsWriter(device);
         const mk = (code: string, label: string) => device.createComputePipeline({
             label,
@@ -69,7 +69,7 @@ export class CtxV1 extends Ctx {
         for (const [name, expr] of Object.entries(JOIN_PROJECTIONS)) {
             this.joinResultBsSoaPipelines.set(
                 name as JoinProjName,
-                mk(joinResultBsSoaShader.split('__PROJECT__').join(expr), `join_result_bs_soa:${name}`),
+                mk(patchWorkgroupSize(joinResultBsSoaShader, this.joinWg).split('__PROJECT__').join(expr), `join_result_bs_soa:${name}`),
             );
         }
     }

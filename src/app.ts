@@ -180,6 +180,16 @@ async function main(): Promise<void> {
     }
     log(`joinMode: ${joinMode}`);
 
+    // ---- Kernel-variant knob: join-family workgroup size (?wg=64|128|256,
+    // default 256 = frozen baseline). The only block-shape knob WGSL
+    // exposes (no register/sub-group control — see paper §5/§6).
+    const joinWg = Number(search.get('wg') ?? '256');
+    if (![64, 128, 256].includes(joinWg)) {
+        log(`FATAL: wg must be 64|128|256.`);
+        return;
+    }
+    log(`joinWg: ${joinWg}`);
+
     // ---- Kernel-variant knob: fused dedup+set-difference for the merge
     // phase's newt − full (?fused=0|1, default 0; v1 engine only).
     const fused = search.get('fused') === '1';
@@ -214,7 +224,7 @@ async function main(): Promise<void> {
     let ctx: Ctx;
     let engine: Engine | undefined;
     if (variant === 'v1') {
-        const ctx1 = new CtxV1(device, subgroupSize, capacity, timer, sortBits);
+        const ctx1 = new CtxV1(device, subgroupSize, capacity, timer, sortBits, joinWg);
         ctx1.joinMode = joinMode;
         ctx1.fusedMode = fused;
         ctx1.soaMode = soa;
@@ -227,7 +237,7 @@ async function main(): Promise<void> {
         };
     } else if (variant === 'v2') {
         const poolRows = Number(search.get('pool') ?? String(1 << 25));
-        const ctx2 = new CtxV2(device, subgroupSize, capacity, timer, poolRows, sortBits);
+        const ctx2 = new CtxV2(device, subgroupSize, capacity, timer, poolRows, sortBits, joinWg);
         ctx2.joinMode = joinMode;
         ctx2.fusedMode = fused;
         // Calibrated capacity policy (rows). V2 trades gdlog's exact
@@ -257,7 +267,7 @@ async function main(): Promise<void> {
             LIE: LIEV2,
         };
     } else if (variant === 'v0') {
-        ctx = new Ctx(device, subgroupSize, capacity, timer, sortBits);
+        ctx = new Ctx(device, subgroupSize, capacity, timer, sortBits, joinWg);
     } else {
         log(`FATAL: unknown variant '${variant}' (expected v0 | v1 | v2).`);
         return;
