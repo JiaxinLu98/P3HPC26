@@ -9,13 +9,13 @@
 
 ## 结果（analysis scc time，中位 [min–max] ms）
 
-| 数据集 | CUDA gdlog | native v0 | native v2 | v0/CUDA | v2/CUDA | v2 vs v0 |
+| 数据集 | CUDA gdlog | native v0 | native v2 (wgpu) | native v2 (Dawn) | v0/CUDA | 最优 v2/CUDA |
 |---|---|---|---|---|---|---|
-| httpd | 5956 | 21423.6 [21341.4–21505.6] | 不可行（见下） | 3.60× | — | — |
-| postgresql | 6109 | 22127.2 [22121.6–22139.2] | **4482.8 [4479.2–4502.3]** | 3.62× | **0.73×** | 4.94× |
+| httpd | 5956 | 21423.6 [21341.4–21505.6] | 不可行（见下） | **6277.3 [6258.4–6308.9]** | 3.60× | **1.05×** |
+| postgresql | 6109 | 22127.2 [22121.6–22139.2] | **4482.8 [4479.2–4502.3]** | 未测 | 3.62× | **0.73×** |
 
-门禁：httpd v0 7/7、postgresql v0 7/7、postgresql v2 7/7 全部 PASS
-（计数与 Souffle 真值精确一致）。
+门禁：httpd v0 7/7、httpd v2(Dawn) 7/7、postgresql v0 7/7、postgresql v2 7/7
+全部 PASS（计数与 Souffle 真值精确一致）。
 
 **postgresql v2 反超同卡 CUDA 27%**——linux 阶梯（1.25×）的结论在大数据集上
 放大：批量协议 + A100 吞吐把 22.1s 的 v0 压到 4.5s，且比 CUDA 实现更快。
@@ -34,6 +34,22 @@ iter8 即需 271,842,306 行 × 8B = **2.17GB 的单一 storage 绑定**。本�
 - CUDA 同数据同卡无此约束（64 位指针寻址）。**同一份代码换更大的卡能解决
   容量反转（E2），却解不了抽象层的 32 位绑定寻址**——§5 平台可移植性
   的能力悬崖负结果，与 E2 的正结果（40GB 消解 6GB 反转）构成对照组。
+
+## N4c: Dawn 后端翻案（httpd v2 解锁）
+
+主机侧判别（RTX 同驱动）预言 2^31 是 wgpu-core 钳制而非驱动值——A100 复核
+成立：**Dawn（chromium/7187 prebuilt）同一 Vulkan 驱动授予
+`maxStorageBufferBindingSize=4294967292`（4GB−4）**。作业 7259713：
+
+- toy v0/v1/v2 门禁 PASS ×3（Dawn 后端）。
+- **httpd v2 = 6277.3ms [6258.4–6308.9]，7/7 PASS**——2.17GB 单绑定畅通，
+  对同卡 CUDA 1.05×，追平。**天花板属于 wgpu-core 实现，不属于 WebGPU API
+  或硬件；跨实现可移植性（同一份 WGSL 零改动换运行时）解锁了数据集。**
+- 实现轴代价的另一面：linux v2 sanity（Dawn 单次）= 3601.2ms vs wgpu 990.9ms
+  （3.6×）。Dawn C API 无 poll，阻塞等待走 OnSubmittedWorkDone+ProcessEvents；
+  小迭代负载（linux，31+ 轮微批）下实现层同步成本主导，大批量负载（httpd，
+  每轮工作量大一个量级）下两实现几乎无差。**wgpu 快但钳容量、Dawn 全容量但
+  同步贵——实现选择是负载形态的函数**，§4 实现轴的完整故事。
 
 ## 校准与修复记录（各独立 commit，失败探针日志按后缀归档 results/pbs/failed/）
 

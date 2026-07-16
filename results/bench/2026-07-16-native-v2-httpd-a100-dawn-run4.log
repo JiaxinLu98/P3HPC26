@@ -1,0 +1,29 @@
+code: measure-v1 native v2 (frozen kernels)
+dataset: httpd
+backendType: 6 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+adapter: NVIDIA A100-SXM4-40GB | NVIDIA: 570.124.06 570.124.6.0
+subgroup size (assumed, no v24 C-API query): 32
+maxBufferSize: 4294967292, maxWorkgroupStorage: 49152
+features: timestamp-query=1 subgroups=1, subgroupSize=32
+device limits: maxBufferSize=4294967292 maxStorageBufferBindingSize=4294967292
+sortBits: 24 (dataset max id 1721417)
+pool: 94371840 rows
+pipelines ready
+---
+Input assign rows: 362799
+Input dereference rows: 1147612
+fixpoint reached after 3 iterations
+init scc time: 253.7 ms
+fixpoint reached after 31 iterations
+analysis scc time: 6308.9 ms
+---
+assign_2__2_1 full size: 362799
+dereference_2__1_2 full size: 1147612
+value_flow_2__1_2 full size: 1365306
+value_flow_2__2_1 full size: 1365306
+memory_alias_2__1_2 full size: 88905342
+memory_alias_2__2_1 full size: 88905342
+value_alias_2__1_2 full size: 234237608
+end-to-end time: 6562.6 ms
+host-device protocol: submits=2740 waits=143 readbacks=130
+CORRECTNESS: PASS

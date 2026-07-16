@@ -1,0 +1,66 @@
+===== n4c start: Thu Jul 16 11:36:12 PM UTC 2026 on x3003c0s7b0n0 =====
+NVIDIA A100-SXM4-40GB, 570.124.06, 40960 MiB
+===== toy gates (dawn) =====
+--- toy v0 Thu Jul 16 11:36:12 PM UTC 2026 ---
+backendType: 6 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+device limits: maxBufferSize=4294967292 maxStorageBufferBindingSize=4294967292
+CORRECTNESS: PASS
+exit=0
+--- toy v1 Thu Jul 16 11:36:15 PM UTC 2026 ---
+backendType: 6 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+device limits: maxBufferSize=4294967292 maxStorageBufferBindingSize=4294967292
+CORRECTNESS: PASS
+exit=0
+--- toy v2 Thu Jul 16 11:36:15 PM UTC 2026 ---
+backendType: 6 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+device limits: maxBufferSize=4294967292 maxStorageBufferBindingSize=4294967292
+CORRECTNESS: PASS
+exit=0
+===== linux v2 sanity (dawn, 1 run) Thu Jul 16 11:36:17 PM UTC 2026 =====
+device limits: maxBufferSize=4294967292 maxStorageBufferBindingSize=4294967292
+analysis scc time: 3601.2 ms
+end-to-end time: 3810.2 ms
+CORRECTNESS: PASS
+exit=0
+===== httpd v2 probe (dawn, iterlog) Thu Jul 16 11:37:22 PM UTC 2026 =====
+device limits: maxBufferSize=4294967292 maxStorageBufferBindingSize=4294967292
+analysis scc time: 6317.0 ms
+end-to-end time: 6549.8 ms
+CORRECTNESS: PASS
+probe exit=0
+===== native v2 httpd (dawn) warmup 1/2 Thu Jul 16 11:38:30 PM UTC 2026 =====
+analysis scc time: 6274.9 ms
+end-to-end time: 6549.5 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 httpd (dawn) warmup 2/2 Thu Jul 16 11:39:38 PM UTC 2026 =====
+analysis scc time: 6290.7 ms
+end-to-end time: 6562.7 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 httpd (dawn) run 1/5 Thu Jul 16 11:40:45 PM UTC 2026 =====
+analysis scc time: 6293.3 ms
+end-to-end time: 6560.0 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 httpd (dawn) run 2/5 Thu Jul 16 11:41:53 PM UTC 2026 =====
+analysis scc time: 6308.9 ms
+end-to-end time: 6562.6 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 httpd (dawn) run 3/5 Thu Jul 16 11:43:01 PM UTC 2026 =====
+analysis scc time: 6277.3 ms
+end-to-end time: 6537.9 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 httpd (dawn) run 4/5 Thu Jul 16 11:44:08 PM UTC 2026 =====
+analysis scc time: 6275.4 ms
+end-to-end time: 6532.4 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 httpd (dawn) run 5/5 Thu Jul 16 11:45:16 PM UTC 2026 =====
+analysis scc time: 6258.4 ms
+end-to-end time: 6490.5 ms
+CORRECTNESS: PASS
+exit=0
+===== n4c end: Thu Jul 16 11:46:24 PM UTC 2026 =====
