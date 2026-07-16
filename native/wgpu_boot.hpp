@@ -41,6 +41,12 @@ inline void onDevice(WGPURequestDeviceStatus s, WGPUDevice d, WGPUStringView m, 
 }
 inline void onError(WGPUDevice const*, WGPUErrorType t, WGPUStringView m, void*, void*) {
     fprintf(stderr, "[WebGPU error %u] %.*s\n", (unsigned)t, (int)m.length, m.data);
+    // Fail fast: any uncaptured device error (validation / OOM) invalidates
+    // the measurement — a silent cascade produces garbage counts that only
+    // the correctness gate would catch (seen: Dawn OOM on 6GB → counts 0).
+    fprintf(stderr, "FATAL: uncaptured device error — aborting run\n");
+    fflush(stderr);
+    exit(1);
 }
 inline bool mapDone = false;
 inline void onMap(WGPUMapAsyncStatus s, WGPUStringView m, void*, void*) {
