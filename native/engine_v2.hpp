@@ -477,7 +477,12 @@ struct LIEV2 {
         }
         ctx.ensureSetopScratch(
             std::max({ capMax, fullMax, ctx.poolRows }),
-            std::max(ctx.poolRows, capMax),
+            // b side must cover FULL containers too: the merge-phase
+            // setDiff records (newt, full -> delta) with full as b, so a
+            // dataset whose largest full exceeds poolRows (httpd VA hits
+            // 120.9M at iter 8 vs 94.4M pool; postgresql 52.5M vs 44.0M)
+            // tripped the scratch guard. Sizing only — no semantic change.
+            std::max({ ctx.poolRows, capMax, fullMax }),
             std::max({ outMax, capMax, ctx.poolRows }));
     }
 
