@@ -1,0 +1,905 @@
+[console +5.824s] [webpack-dev-server] Server started: Hot Module Replacement enabled, Live Reloading enabled, Progress disabled, Overlay enabled.
+[console +5.826s] [HMR] Waiting for update signal from WDS...
+[console +5.833s] [webpack-dev-server] Errors while compiling. Reload prevented.
+[console +5.833s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:0-1
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,1)
+      TS1127: Invalid character.
+[console +5.834s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:2-7
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,3)
+      TS1005: ';' expected.
+[console +5.834s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:8-17
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,9)
+      TS1434: Unexpected keyword or identifier.
+[console +5.834s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:24-26
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,25)
+      TS1434: Unexpected keyword or identifier.
+[console +5.834s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:27-30
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,28)
+      TS1434: Unexpected keyword or identifier.
+[console +5.834s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:0-1
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,1)
+      TS1127: Invalid character.
+[console +5.835s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:2-11
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,3)
+      TS1005: ';' expected.
+[console +5.835s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:12-16
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,13)
+      TS1434: Unexpected keyword or identifier.
+[console +5.835s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:21-29
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,22)
+      TS1005: '(' expected.
+[console +5.835s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:30-39
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,31)
+      TS1005: ';' expected.
+[console +5.835s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:40-52
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,41)
+      TS1005: ';' expected.
+[console +5.835s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:53-63
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,54)
+      TS1005: ')' expected.
+[console +5.835s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:68-79
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,69)
+      TS1005: '(' expected.
+[console +5.836s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:80
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,81)
+      TS1003: Identifier expected.
+[console +5.836s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:80
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,81)
+      TS1109: Expression expected.
+[console +5.836s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 3:0
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(3,1)
+      TS1005: ')' expected.
+[console +5.836s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 3:0
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(3,1)
+      TS1005: ';' expected.
+[console +5.836s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:2-7
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,3)
+      TS2304: Cannot find name 'CMAKE'.
+[console +5.836s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:8-17
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,9)
+      TS2304: Cannot find name 'generated'.
+[console +5.836s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:24-26
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,25)
+      TS2304: Cannot find name 'DO'.
+[console +5.837s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:27-30
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,28)
+      TS2304: Cannot find name 'NOT'.
+[console +5.837s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:31-35
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,32)
+      TS2304: Cannot find name 'EDIT'.
+[console +5.837s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:2-11
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,3)
+      TS2304: Cannot find name 'Timestamp'.
+[console +5.837s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:12-16
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,13)
+      TS2552: Cannot find name 'file'. Did you mean 'File'?
+[console +5.837s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:21-29
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,22)
+      TS2304: Cannot find name 'compiler'.
+[console +5.837s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:30-39
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,31)
+      TS2304: Cannot find name 'generated'.
+[console +5.837s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:40-52
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,41)
+      TS2304: Cannot find name 'dependencies'.
+[console +5.837s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:53-63
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,54)
+      TS2304: Cannot find name 'management'.
+[console +5.838s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:68-79
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,69)
+      TS2304: Cannot find name 'cspa_native'.
+[console +5.838s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:0-1
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,1)
+      TS1127: Invalid character.
+[console +5.838s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:2-7
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,3)
+      TS1005: ';' expected.
+[console +5.838s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:8-17
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,9)
+      TS1434: Unexpected keyword or identifier.
+[console +5.838s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:24-26
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,25)
+      TS1434: Unexpected keyword or identifier.
+[console +5.838s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:27-30
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,28)
+      TS1434: Unexpected keyword or identifier.
+[console +5.838s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:0-1
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,1)
+      TS1127: Invalid character.
+[console +5.839s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:2-11
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,3)
+      TS1005: ';' expected.
+[console +5.839s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:12-16
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,13)
+      TS1434: Unexpected keyword or identifier.
+[console +5.839s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:21-27
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,22)
+      TS1005: '(' expected.
+[console +5.839s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:28-36
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,29)
+      TS1005: ';' expected.
+[console +5.839s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:37-49
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,38)
+      TS1005: ';' expected.
+[console +5.839s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:50-60
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,51)
+      TS1005: ')' expected.
+[console +5.839s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:65-71
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,66)
+      TS1005: '(' expected.
+[console +5.839s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:81
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,82)
+      TS1003: Identifier expected.
+[console +5.839s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:81
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,82)
+      TS1109: Expression expected.
+[console +5.839s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 3:0
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(3,1)
+      TS1005: ')' expected.
+[console +5.840s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 3:0
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(3,1)
+      TS1005: ';' expected.
+[console +5.840s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:2-7
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,3)
+      TS2304: Cannot find name 'CMAKE'.
+[console +5.840s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:8-17
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,9)
+      TS2304: Cannot find name 'generated'.
+[console +5.840s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:24-26
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,25)
+      TS2304: Cannot find name 'DO'.
+[console +5.840s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:27-30
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,28)
+      TS2304: Cannot find name 'NOT'.
+[console +5.840s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:31-35
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,32)
+      TS2304: Cannot find name 'EDIT'.
+[console +5.840s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:2-11
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,3)
+      TS2304: Cannot find name 'Timestamp'.
+[console +5.840s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:12-16
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,13)
+      TS2304: Cannot find name 'file'.
+[console +5.840s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:21-27
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,22)
+      TS2304: Cannot find name 'custom'.
+[console +5.841s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:28-36
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,29)
+      TS2304: Cannot find name 'commands'.
+[console +5.841s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:37-49
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,38)
+      TS2304: Cannot find name 'dependencies'.
+[console +5.841s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:50-60
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,51)
+      TS2304: Cannot find name 'management'.
+[console +5.841s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:65-71
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,66)
+      TS2304: Cannot find name 'webgpu'.
+[console +5.841s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:72-80
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,73)
+      TS2304: Cannot find name 'populate'.
+[console +5.841s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:0-1
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,1)
+      TS1127: Invalid character.
+[console +5.841s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:2-7
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,3)
+      TS1005: ';' expected.
+[console +5.841s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:8-17
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,9)
+      TS1434: Unexpected keyword or identifier.
+[console +5.841s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:24-26
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,25)
+      TS1434: Unexpected keyword or identifier.
+[console +5.841s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:27-30
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,28)
+      TS1434: Unexpected keyword or identifier.
+[console +5.841s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:0-1
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,1)
+      TS1127: Invalid character.
+[console +5.842s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:2-11
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,3)
+      TS1005: ';' expected.
+[console +5.842s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:12-16
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,13)
+      TS1434: Unexpected keyword or identifier.
+[console +5.842s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:21-27
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,22)
+      TS1005: '(' expected.
+[console +5.842s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:28-36
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,29)
+      TS1005: ';' expected.
+[console +5.842s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:37-49
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,38)
+      TS1005: ';' expected.
+[console +5.842s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:50-60
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,51)
+      TS1005: ')' expected.
+[console +5.843s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:65-69
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,66)
+      TS1005: '(' expected.
+[console +5.843s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:100
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,101)
+      TS1003: Identifier expected.
+[console +5.843s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:100
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,101)
+      TS1109: Expression expected.
+[console +5.843s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 3:0
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(3,1)
+      TS1005: ')' expected.
+[console +5.843s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 3:0
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(3,1)
+      TS1005: ';' expected.
+[console +5.843s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:2-7
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,3)
+      TS2304: Cannot find name 'CMAKE'.
+[console +5.843s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:8-17
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,9)
+      TS2304: Cannot find name 'generated'.
+[console +5.843s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:24-26
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,25)
+      TS2304: Cannot find name 'DO'.
+[console +5.843s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:27-30
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,28)
+      TS2304: Cannot find name 'NOT'.
+[console +5.843s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:31-35
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,32)
+      TS2304: Cannot find name 'EDIT'.
+[console +5.844s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:2-11
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,3)
+      TS2304: Cannot find name 'Timestamp'.
+[console +5.844s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:12-16
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,13)
+      TS2304: Cannot find name 'file'.
+[console +5.844s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:21-27
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,22)
+      TS2304: Cannot find name 'custom'.
+[console +5.844s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:28-36
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,29)
+      TS2304: Cannot find name 'commands'.
+[console +5.844s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:37-49
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,38)
+      TS2304: Cannot find name 'dependencies'.
+[console +5.844s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:50-60
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,51)
+      TS2304: Cannot find name 'management'.
+[console +5.844s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:65-69
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,66)
+      TS2304: Cannot find name 'wgpu'.
+[console +5.844s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:70-75
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,71)
+      TS2304: Cannot find name 'linux'.
+[console +5.844s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:76-82
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,77)
+      TS2304: Cannot find name 'x86_64'.
+[console +5.844s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:83-90
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,84)
+      TS2304: Cannot find name 'release'.
+[console +5.845s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:91-99
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,92)
+      TS2304: Cannot find name 'populate'.
+[console +5.848s] Failed to load resource: the server responded with a status of 404 (Not Found)
+[console +5.972s] code: measure-v1 (frozen 2026-07-15)
+[console +5.972s] date: 2026-07-16T21:41:23.887Z
+[console +5.973s] userAgent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36
+[console +5.973s] adapter: vendor=nvidia architecture=ampere device= description=
+[console +5.973s] subgroupSize: min=32 max=32
+[console +5.973s] features: subgroups, timestamp-query
+[console +5.973s] maxStorageBufferBindingSize: 2147483644
+[console +5.973s] maxBufferSize: 4294967292
+[console +5.973s] dataset: httpd
+[console +5.973s] variant: v1
+[console +5.974s] ---
+[console +6.384s] sortBits: 24 (dataset max id 1721417)
+[console +6.385s] joinMode: bs
+[console +6.385s] joinWg: 256
+[console +6.385s] fused: 1
+[console +6.385s] soa: 0
+[console +6.388s] Input assign rows: 362799
+[console +6.388s] Input dereference rows: 1147612
+[console +6.650s]   mergeIntoNewt value_flow_2__1_2: fresh raw=362799 → dedup=325200
+[console +6.660s]   mergeIntoNewt value_flow_2__1_2: old=325200 add=362799 → union=541096
+[console +6.668s]   mergeIntoNewt value_flow_2__1_2: old=541096 add=362799 → union=903752
+[console +6.670s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=362799 → dedup=325200
+[console +6.676s]   mergeIntoNewt memory_alias_2__1_2: old=325200 add=362799 → union=541096
+[console +6.678s] iter 1: value_flow_2__1_2=Δ903752/F903752 value_flow_2__2_1=Δ0/F0 memory_alias_2__1_2=Δ541096/F541096 memory_alias_2__2_1=Δ0/F0
+[console +6.682s]   mergeIntoNewt value_flow_2__2_1: fresh raw=903752 → dedup=903752
+[console +6.685s]   mergeIntoNewt memory_alias_2__2_1: fresh raw=541096 → dedup=541096
+[console +6.686s] iter 2: value_flow_2__1_2=Δ0/F903752 value_flow_2__2_1=Δ903752/F903752 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ541096/F541096
+[console +6.687s] iter 3: value_flow_2__1_2=Δ0/F903752 value_flow_2__2_1=Δ0/F903752 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ0/F541096
+[console +6.687s] fixpoint reached after 3 iterations
+[console +6.687s] init scc time: 41.3 ms
+[console +6.699s] join value_flow_2__1_2/FULL ⋈ value_flow_2__2_1/DELTA → value_flow_2__1_2: outer=903752 total=1370835
+[console +6.707s]   mergeIntoNewt value_flow_2__1_2: fresh raw=1370835 → dedup=1004740
+[console +6.710s] join value_flow_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → value_flow_2__1_2: outer=903752 total=1370835
+[console +6.722s]   mergeIntoNewt value_flow_2__1_2: old=1004740 add=1370835 → union=1004740
+[console +6.727s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=903752 total=2313674
+[console +6.735s]   mergeIntoNewt value_alias_2__1_2: fresh raw=2313674 → dedup=1946898
+[console +6.740s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=903752 total=2313674
+[console +6.754s]   mergeIntoNewt value_alias_2__1_2: old=1946898 add=2313674 → union=1946898
+[console +6.763s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=541096 total=362799
+[console +6.770s]   mergeIntoNewt value_flow_2__1_2: old=1004740 add=362799 → union=1004740
+[console +6.772s] join memory_alias_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma1: outer=903752 total=903752
+[console +6.774s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=541096 total=903752
+[console +6.776s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=1807504 total=4627348
+[console +6.794s]   mergeIntoNewt value_alias_2__1_2: old=1946898 add=4627348 → union=1946898
+[console +6.804s] join memory_alias_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma2: outer=903752 total=903752
+[console +6.805s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma2/NEWT → value_alias_2__1_2: outer=903752 total=2313674
+[console +6.820s]   mergeIntoNewt value_alias_2__1_2: old=1946898 add=2313674 → union=1946898
+[console +6.845s] iter 1: value_flow_2__1_2=Δ100988/F1004740 value_flow_2__2_1=Δ100988/F1004740 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ0/F541096 value_alias_2__1_2=Δ1946898/F1946898
+[console +6.850s] join value_flow_2__1_2/FULL ⋈ value_flow_2__2_1/DELTA → value_flow_2__1_2: outer=100988 total=156775
+[console +6.854s]   mergeIntoNewt value_flow_2__1_2: fresh raw=156775 → dedup=151922
+[console +6.856s] join value_flow_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → value_flow_2__1_2: outer=100988 total=157876
+[console +6.862s]   mergeIntoNewt value_flow_2__1_2: old=151922 add=157876 → union=154592
+[console +6.863s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=100988 total=643384
+[console +6.868s]   mergeIntoNewt value_alias_2__1_2: fresh raw=643384 → dedup=555671
+[console +6.869s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=100988 total=643384
+[console +6.876s]   mergeIntoNewt value_alias_2__1_2: old=555671 add=643384 → union=811816
+[console +6.879s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=1946898 total=1555848
+[console +6.882s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=1555848 total=1353362
+[console +6.889s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=1353362 → dedup=1353362
+[console +6.892s] join memory_alias_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma1: outer=100988 total=100988
+[console +6.893s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=100988 total=643384
+[console +6.901s]   mergeIntoNewt value_alias_2__1_2: old=811816 add=643384 → union=811816
+[console +6.903s] join memory_alias_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma2: outer=100988 total=100988
+[console +6.904s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma2/NEWT → value_alias_2__1_2: outer=100988 total=643384
+[console +6.912s]   mergeIntoNewt value_alias_2__1_2: old=811816 add=643384 → union=811816
+[console +6.960s] iter 2: value_flow_2__1_2=Δ47549/F1052289 value_flow_2__2_1=Δ47549/F1052289 memory_alias_2__1_2=Δ1201532/F1742628 memory_alias_2__2_1=Δ1201532/F1742628 value_alias_2__1_2=Δ428886/F2375784
+[console +6.972s] join value_flow_2__1_2/FULL ⋈ value_flow_2__2_1/DELTA → value_flow_2__1_2: outer=47549 total=86335
+[console +6.975s]   mergeIntoNewt value_flow_2__1_2: fresh raw=86335 → dedup=59821
+[console +6.977s] join value_flow_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → value_flow_2__1_2: outer=47549 total=91470
+[console +6.983s]   mergeIntoNewt value_flow_2__1_2: old=59821 add=91470 → union=61438
+[console +6.984s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=47549 total=1307687
+[console +6.991s]   mergeIntoNewt value_alias_2__1_2: fresh raw=1307687 → dedup=917454
+[console +6.994s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=47549 total=1307687
+[console +7.004s]   mergeIntoNewt value_alias_2__1_2: old=917454 add=1307687 → union=1235146
+[console +7.011s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=1201532 total=78773
+[console +7.018s]   mergeIntoNewt value_flow_2__1_2: old=61438 add=78773 → union=140127
+[console +7.019s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=428886 total=383039
+[console +7.020s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=383039 total=340236
+[console +7.024s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=340236 → dedup=340236
+[console +7.025s] join memory_alias_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma1: outer=47549 total=234591
+[console +7.027s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=1201532 total=1857422
+[console +7.031s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=2092013 total=6718199
+[console +7.053s]   mergeIntoNewt value_alias_2__1_2: old=1235146 add=6718199 → union=5598117
+[console +7.064s] join memory_alias_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma2: outer=47549 total=234591
+[console +7.068s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma2/NEWT → value_alias_2__1_2: outer=234591 total=1839557
+[console +7.083s]   mergeIntoNewt value_alias_2__1_2: old=5598117 add=1839557 → union=5598117
+[console +7.138s] iter 3: value_flow_2__1_2=Δ90588/F1142877 value_flow_2__2_1=Δ90588/F1142877 memory_alias_2__1_2=Δ340236/F2082864 memory_alias_2__2_1=Δ340236/F2082864 value_alias_2__1_2=Δ5272928/F7648712
+[console +7.155s] join value_flow_2__1_2/FULL ⋈ value_flow_2__2_1/DELTA → value_flow_2__1_2: outer=90588 total=134728
+[console +7.159s]   mergeIntoNewt value_flow_2__1_2: fresh raw=134728 → dedup=123401
+[console +7.161s] join value_flow_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → value_flow_2__1_2: outer=90588 total=162757
+[console +7.167s]   mergeIntoNewt value_flow_2__1_2: old=123401 add=162757 → union=187417
+[console +7.168s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=90588 total=3103858
+[console +7.176s]   mergeIntoNewt value_alias_2__1_2: fresh raw=3103858 → dedup=1690646
+[console +7.180s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=90588 total=3103858
+[console +7.194s]   mergeIntoNewt value_alias_2__1_2: old=1690646 add=3103858 → union=2471231
+[console +7.203s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=340236 total=9752
+[console +7.209s]   mergeIntoNewt value_flow_2__1_2: old=187417 add=9752 → union=196718
+[console +7.214s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=5272928 total=3694497
+[console +7.222s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=3694497 total=2719334
+[console +7.230s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=2719334 → dedup=2719334
+[console +7.237s] join memory_alias_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma1: outer=90588 total=154748
+[console +7.239s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=340236 total=977681
+[console +7.241s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=1132429 total=6528764
+[console +7.263s]   mergeIntoNewt value_alias_2__1_2: old=2471231 add=6528764 → union=5867716
+[console +7.277s] join memory_alias_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma2: outer=90588 total=154748
+[console +7.278s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma2/NEWT → value_alias_2__1_2: outer=154748 total=3185382
+[console +7.296s]   mergeIntoNewt value_alias_2__1_2: old=5867716 add=3185382 → union=5935012
+[console +7.371s] iter 4: value_flow_2__1_2=Δ104641/F1247518 value_flow_2__2_1=Δ104641/F1247518 memory_alias_2__1_2=Δ2719334/F4802198 memory_alias_2__2_1=Δ2719334/F4802198 value_alias_2__1_2=Δ5419734/F13068446
+[console +7.398s] join value_flow_2__1_2/FULL ⋈ value_flow_2__2_1/DELTA → value_flow_2__1_2: outer=104641 total=4072500
+[console +7.408s]   mergeIntoNewt value_flow_2__1_2: fresh raw=4072500 → dedup=166801
+[console +7.414s] join value_flow_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → value_flow_2__1_2: outer=104641 total=3621712
+[console +7.429s]   mergeIntoNewt value_flow_2__1_2: old=166801 add=3621712 → union=187340
+[console +7.435s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=104641 total=6407536
+[console +7.447s]   mergeIntoNewt value_alias_2__1_2: fresh raw=6407536 → dedup=564426
+[console +7.452s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=104641 total=6407536
+[console +7.470s]   mergeIntoNewt value_alias_2__1_2: old=564426 add=6407536 → union=828144
+[console +7.482s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=2719334 total=4935
+[console +7.488s]   mergeIntoNewt value_flow_2__1_2: old=187340 add=4935 → union=192205
+[console +7.494s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=5419734 total=4589625
+[console +7.501s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=4589625 total=4071319
+[console +7.510s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=4071319 → dedup=4071319
+[console +7.514s] join memory_alias_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma1: outer=104641 total=526438
+[console +7.517s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=2719334 total=4929256
+[console +7.525s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=5455694 total=25657408
+[console +7.565s]   mergeIntoNewt value_alias_2__1_2: old=828144 add=16776704 → union=5084667
+[console +7.609s]   mergeIntoNewt value_alias_2__1_2: old=5084667 add=8880704 → union=13589987
+[console +7.624s] join memory_alias_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma2: outer=104641 total=526438
+[console +7.626s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma2/NEWT → value_alias_2__1_2: outer=526438 total=12509716
+[console +7.661s]   mergeIntoNewt value_alias_2__1_2: old=13589987 add=12509716 → union=13602321
+[console +7.764s] iter 5: value_flow_2__1_2=Δ51551/F1299069 value_flow_2__2_1=Δ51551/F1299069 memory_alias_2__1_2=Δ4071319/F8873517 memory_alias_2__2_1=Δ4071319/F8873517 value_alias_2__1_2=Δ12979026/F26047472
+[console +7.804s] join value_flow_2__1_2/FULL ⋈ value_flow_2__2_1/DELTA → value_flow_2__1_2: outer=51551 total=2250423
+[console +7.813s]   mergeIntoNewt value_flow_2__1_2: fresh raw=2250423 → dedup=80313
+[console +7.816s] join value_flow_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → value_flow_2__1_2: outer=51551 total=2279598
+[console +7.828s]   mergeIntoNewt value_flow_2__1_2: old=80313 add=2279598 → union=156621
+[console +7.833s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=51551 total=3521340
+[console +7.842s]   mergeIntoNewt value_alias_2__1_2: fresh raw=3521340 → dedup=286494
+[console +7.847s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=51551 total=3521340
+[console +7.861s]   mergeIntoNewt value_alias_2__1_2: old=286494 add=3521340 → union=346092
+[console +7.871s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=4071319 total=495
+[console +7.878s]   mergeIntoNewt value_flow_2__1_2: old=156621 add=495 → union=157024
+[console +7.885s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=12979026 total=9706055
+[console +7.895s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=9706055 total=7558374
+[console +7.910s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=7558374 → dedup=7558374
+[console +7.917s] join memory_alias_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma1: outer=51551 total=763774
+[console +7.921s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=4071319 total=9709862
+[console +7.935s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=10473636 total=84989022
+[console +7.976s]   mergeIntoNewt value_alias_2__1_2: old=346092 add=16776697 → union=374763
+[console +8.028s]   mergeIntoNewt value_alias_2__1_2: old=374763 add=16776642 → union=374763
+[console +8.102s]   mergeIntoNewt value_alias_2__1_2: old=374763 add=16776627 → union=382452
+[console +8.139s]   mergeIntoNewt value_alias_2__1_2: old=382452 add=16776704 → union=6520762
+[console +8.203s]   mergeIntoNewt value_alias_2__1_2: old=6520762 add=16776701 → union=22624035
+[console +8.246s]   mergeIntoNewt value_alias_2__1_2: old=22624035 add=1105651 → union=23713017
+[console +8.260s] join memory_alias_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma2: outer=51551 total=763774
+[console +8.261s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma2/NEWT → value_alias_2__1_2: outer=763774 total=60861006
+[console +8.313s]   mergeIntoNewt value_alias_2__1_2: old=23713017 add=16776697 → union=23731128
+[console +8.381s]   mergeIntoNewt value_alias_2__1_2: old=23731128 add=16776642 → union=23731128
+[console +8.451s]   mergeIntoNewt value_alias_2__1_2: old=23731128 add=16776627 → union=23738101
+[console +8.514s]   mergeIntoNewt value_alias_2__1_2: old=23738101 add=10531040 → union=23741270
+[console +8.662s] iter 6: value_flow_2__1_2=Δ10763/F1309832 value_flow_2__2_1=Δ10763/F1309832 memory_alias_2__1_2=Δ7558372/F16431889 memory_alias_2__2_1=Δ7558372/F16431889 value_alias_2__1_2=Δ23387534/F49435006
+[console +8.722s] join value_flow_2__1_2/FULL ⋈ value_flow_2__2_1/DELTA → value_flow_2__1_2: outer=10763 total=157016
+[console +8.725s]   mergeIntoNewt value_flow_2__1_2: fresh raw=157016 → dedup=24906
+[console +8.726s] join value_flow_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → value_flow_2__1_2: outer=10763 total=114548
+[console +8.733s]   mergeIntoNewt value_flow_2__1_2: old=24906 add=114548 → union=30834
+[console +8.734s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=10763 total=610911
+[console +8.739s]   mergeIntoNewt value_alias_2__1_2: fresh raw=610911 → dedup=195569
+[console +8.742s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=10763 total=610911
+[console +8.749s]   mergeIntoNewt value_alias_2__1_2: old=195569 add=610911 → union=272482
+[console +8.755s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=7558372 total=6523
+[console +8.762s]   mergeIntoNewt value_flow_2__1_2: old=30834 add=6523 → union=37294
+[console +8.772s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=23387534 total=15691274
+[console +8.786s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=15691274 total=10622969
+[console +8.805s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=10622969 → dedup=10622969
+[console +8.815s] join memory_alias_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma1: outer=10763 total=106148
+[console +8.821s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=7558372 total=18091461
+[console +8.840s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=18197609 total=50006753
+[console +8.884s]   mergeIntoNewt value_alias_2__1_2: old=272482 add=16776699 → union=15537819
+[console +8.941s]   mergeIntoNewt value_alias_2__1_2: old=15537819 add=16776701 → union=31467125
+[console +9.022s]   mergeIntoNewt value_alias_2__1_2: old=31467125 add=16453353 → union=46847008
+[console +9.053s] join memory_alias_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma2: outer=10763 total=106148
+[console +9.056s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma2/NEWT → value_alias_2__1_2: outer=106148 total=1248579
+[console +9.092s]   mergeIntoNewt value_alias_2__1_2: old=46847008 add=1248579 → union=46865291
+[console +9.307s] iter 7: value_flow_2__1_2=Δ16501/F1326333 value_flow_2__2_1=Δ16501/F1326333 memory_alias_2__1_2=Δ10622969/F27054858 memory_alias_2__2_1=Δ10622969/F27054858 value_alias_2__1_2=Δ46539174/F95974180
+[console +9.405s] join value_flow_2__1_2/FULL ⋈ value_flow_2__2_1/DELTA → value_flow_2__1_2: outer=16501 total=188752
+[console +9.408s]   mergeIntoNewt value_flow_2__1_2: fresh raw=188752 → dedup=26405
+[console +9.411s] join value_flow_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → value_flow_2__1_2: outer=16501 total=138009
+[console +9.418s]   mergeIntoNewt value_flow_2__1_2: old=26405 add=138009 → union=36421
+[console +9.419s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=16501 total=1980605
+[console +9.427s]   mergeIntoNewt value_alias_2__1_2: fresh raw=1980605 → dedup=701819
+[console +9.433s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=16501 total=1980605
+[console +9.444s]   mergeIntoNewt value_alias_2__1_2: old=701819 add=1980605 → union=873409
+[console +9.454s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=10622969 total=3763
+[console +9.461s]   mergeIntoNewt value_flow_2__1_2: old=36421 add=3763 → union=40184
+[console +9.480s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=46539174 total=29539452
+[console +9.510s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=29539452 total=18734234
+[console +9.540s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=16776704 → dedup=16776704
+[console +9.573s]   mergeIntoNewt memory_alias_2__1_2: old=16776704 add=1957530 → union=18734234
+[console +9.588s] join memory_alias_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma1: outer=16501 total=1027668
+[console +9.594s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=10622969 total=14225457
+[console +9.607s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=15253125 total=28908125
+[console +9.649s]   mergeIntoNewt value_alias_2__1_2: old=873409 add=16776704 → union=13377874
+[console +9.705s]   mergeIntoNewt value_alias_2__1_2: old=13377874 add=12131421 → union=24877697
+[console +9.726s] join memory_alias_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma2: outer=16501 total=1027668
+[console +9.728s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma2/NEWT → value_alias_2__1_2: outer=1027668 total=4280691
+[console +9.757s]   mergeIntoNewt value_alias_2__1_2: old=24877697 add=4280691 → union=25093750
+[console +10.020s] iter 8: value_flow_2__1_2=Δ16223/F1342556 value_flow_2__2_1=Δ16223/F1342556 memory_alias_2__1_2=Δ18734234/F45789092 memory_alias_2__2_1=Δ18734234/F45789092 value_alias_2__1_2=Δ24896763/F120870943
+[console +10.157s] join value_flow_2__1_2/FULL ⋈ value_flow_2__2_1/DELTA → value_flow_2__1_2: outer=16223 total=34356
+[console +10.160s]   mergeIntoNewt value_flow_2__1_2: fresh raw=34356 → dedup=26328
+[console +10.163s] join value_flow_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → value_flow_2__1_2: outer=16223 total=31901
+[console +10.170s]   mergeIntoNewt value_flow_2__1_2: old=26328 add=31901 → union=29676
+[console +10.171s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=16223 total=4024861
+[console +10.180s]   mergeIntoNewt value_alias_2__1_2: fresh raw=4024861 → dedup=2313447
+[console +10.184s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=16223 total=4024861
+[console +10.201s]   mergeIntoNewt value_alias_2__1_2: old=2313447 add=4024861 → union=3295107
+[console +10.217s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=18734234 total=1875
+[console +10.225s]   mergeIntoNewt value_flow_2__1_2: old=29676 add=1875 → union=31551
+[console +10.236s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=24896763 total=14639447
+[console +10.250s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=14639447 total=8650032
+[console +10.266s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=8650032 → dedup=8650032
+[console +10.275s] join memory_alias_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma1: outer=16223 total=2061315
+[console +10.282s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=18734234 total=15694809
+[console +10.299s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=17756124 total=28732353
+[console +10.344s]   mergeIntoNewt value_alias_2__1_2: old=3295107 add=16776627 → union=12645659
+[console +10.394s]   mergeIntoNewt value_alias_2__1_2: old=12645659 add=11955726 → union=16584214
+[console +10.415s] join memory_alias_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma2: outer=16223 total=2061315
+[console +10.420s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma2/NEWT → value_alias_2__1_2: outer=2061315 total=6089611
+[console +10.449s]   mergeIntoNewt value_alias_2__1_2: old=16584214 add=6089611 → union=17259352
+[console +10.712s] iter 9: value_flow_2__1_2=Δ15328/F1357884 value_flow_2__2_1=Δ15328/F1357884 memory_alias_2__1_2=Δ8650032/F54439124 memory_alias_2__2_1=Δ8650032/F54439124 value_alias_2__1_2=Δ15483704/F136354647
+[console +10.871s] join value_flow_2__1_2/FULL ⋈ value_flow_2__2_1/DELTA → value_flow_2__1_2: outer=15328 total=27237
+[console +10.873s]   mergeIntoNewt value_flow_2__1_2: fresh raw=27237 → dedup=14917
+[console +10.876s] join value_flow_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → value_flow_2__1_2: outer=15328 total=24884
+[console +10.883s]   mergeIntoNewt value_flow_2__1_2: old=14917 add=24884 → union=16592
+[console +10.884s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=15328 total=11285463
+[console +10.902s]   mergeIntoNewt value_alias_2__1_2: fresh raw=11285463 → dedup=6367279
+[console +10.911s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=15328 total=11285463
+[console +10.962s]   mergeIntoNewt value_alias_2__1_2: old=6367279 add=11285463 → union=8791916
+[console +10.967s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=8650032 total=2235
+[console +10.976s]   mergeIntoNewt value_flow_2__1_2: old=16592 add=2235 → union=18827
+[console +10.984s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=15483704 total=7823430
+[console +10.994s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=7823430 total=4177740
+[console +11.005s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=4177740 → dedup=4177740
+[console +11.010s] join memory_alias_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma1: outer=15328 total=4740036
+[console +11.016s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=8650032 total=11770044
+[console +11.029s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=16510080 total=35388161
+[console +11.073s]   mergeIntoNewt value_alias_2__1_2: old=8791916 add=16775948 → union=10795942
+[console +11.141s]   mergeIntoNewt value_alias_2__1_2: old=10795942 add=16775503 → union=24810595
+[console +11.190s]   mergeIntoNewt value_alias_2__1_2: old=24810595 add=1836710 → union=26143477
+[console +11.206s] join memory_alias_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma2: outer=15328 total=4740036
+[console +11.212s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma2/NEWT → value_alias_2__1_2: outer=4740036 total=17636865
+[console +11.263s]   mergeIntoNewt value_alias_2__1_2: old=26143477 add=16775948 → union=27294771
+[console +11.309s]   mergeIntoNewt value_alias_2__1_2: old=27294771 add=860917 → union=27399367
+[console +11.588s] iter 10: value_flow_2__1_2=Δ3499/F1361383 value_flow_2__2_1=Δ3499/F1361383 memory_alias_2__1_2=Δ4177740/F58616864 memory_alias_2__2_1=Δ4177740/F58616864 value_alias_2__1_2=Δ22444843/F158799490
+[console +11.765s] join value_flow_2__1_2/FULL ⋈ value_flow_2__2_1/DELTA → value_flow_2__1_2: outer=3499 total=3016
+[console +11.767s]   mergeIntoNewt value_flow_2__1_2: fresh raw=3016 → dedup=2480
+[console +11.770s] join value_flow_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → value_flow_2__1_2: outer=3499 total=3574
+[console +11.777s]   mergeIntoNewt value_flow_2__1_2: old=2480 add=3574 → union=4334
+[console +11.778s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=3499 total=6772795
+[console +11.792s]   mergeIntoNewt value_alias_2__1_2: fresh raw=6772795 → dedup=6769675
+[console +11.800s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=3499 total=6772795
+[console +11.824s]   mergeIntoNewt value_alias_2__1_2: old=6769675 add=6772795 → union=10974549
+[console +11.840s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=4177740 total=344
+[console +11.847s]   mergeIntoNewt value_flow_2__1_2: old=4334 add=344 → union=4678
+[console +11.856s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=22444843 total=11689604
+[console +11.869s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=11689604 total=6434318
+[console +11.882s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=6434318 → dedup=6434318
+[console +11.889s] join memory_alias_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma1: outer=3499 total=4377231
+[console +11.892s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=4177740 total=10638390
+[console +11.904s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=15015621 total=45819577
+[console +11.954s]   mergeIntoNewt value_alias_2__1_2: old=10974549 add=16776703 → union=17634909
+[console +12.019s]   mergeIntoNewt value_alias_2__1_2: old=17634909 add=16776606 → union=30023228
+[console +12.083s]   mergeIntoNewt value_alias_2__1_2: old=30023228 add=12266268 → union=40618756
+[console +12.112s] join memory_alias_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma2: outer=3499 total=4377231
+[console +12.117s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma2/NEWT → value_alias_2__1_2: outer=4377231 total=10551179
+[console +12.168s]   mergeIntoNewt value_alias_2__1_2: old=40618756 add=10551179 → union=41187996
+[console +12.511s] iter 11: value_flow_2__1_2=Δ1179/F1362562 value_flow_2__2_1=Δ1179/F1362562 memory_alias_2__1_2=Δ6434318/F65051182 memory_alias_2__2_1=Δ6434318/F65051182 value_alias_2__1_2=Δ35239097/F194038587
+[console +12.722s] join value_flow_2__1_2/FULL ⋈ value_flow_2__2_1/DELTA → value_flow_2__1_2: outer=1179 total=1004
+[console +12.724s]   mergeIntoNewt value_flow_2__1_2: fresh raw=1004 → dedup=1004
+[console +12.727s] join value_flow_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → value_flow_2__1_2: outer=1179 total=1179
+[console +12.733s]   mergeIntoNewt value_flow_2__1_2: old=1004 add=1179 → union=1363
+[console +12.736s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=1179 total=1671353
+[console +12.744s]   mergeIntoNewt value_alias_2__1_2: fresh raw=1671353 → dedup=1641970
+[console +12.746s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=1179 total=1671353
+[console +12.759s]   mergeIntoNewt value_alias_2__1_2: old=1641970 add=1671353 → union=3147164
+[console +12.768s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=6434318 total=120
+[console +12.775s]   mergeIntoNewt value_flow_2__1_2: old=1363 add=120 → union=1483
+[console +12.789s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=35239097 total=17681924
+[console +12.811s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=17681924 total=9439918
+[console +12.831s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=9439918 → dedup=9439918
+[console +12.841s] join memory_alias_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma1: outer=1179 total=993687
+[console +12.846s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=6434318 total=5540547
+[console +12.855s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=6534234 total=11341636
+[console +12.886s]   mergeIntoNewt value_alias_2__1_2: old=3147164 add=11341636 → union=11152129
+[console +12.902s] join memory_alias_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma2: outer=1179 total=993687
+[console +12.905s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma2/NEWT → value_alias_2__1_2: outer=993687 total=2559780
+[console +12.925s]   mergeIntoNewt value_alias_2__1_2: old=11152129 add=2559780 → union=11156814
+[console +13.260s] iter 12: value_flow_2__1_2=Δ304/F1362866 value_flow_2__2_1=Δ304/F1362866 memory_alias_2__1_2=Δ9439918/F74491100 memory_alias_2__2_1=Δ9439918/F74491100 value_alias_2__1_2=Δ7661095/F201699682
+[console +13.486s] join value_flow_2__1_2/FULL ⋈ value_flow_2__2_1/DELTA → value_flow_2__1_2: outer=304 total=216
+[console +13.502s]   mergeIntoNewt value_flow_2__1_2: fresh raw=216 → dedup=216
+[console +13.503s] join value_flow_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → value_flow_2__1_2: outer=304 total=304
+[console +13.510s]   mergeIntoNewt value_flow_2__1_2: old=216 add=304 → union=320
+[console +13.511s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=304 total=57152
+[console +13.513s]   mergeIntoNewt value_alias_2__1_2: fresh raw=57152 → dedup=16386
+[console +13.513s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=304 total=57152
+[console +13.522s]   mergeIntoNewt value_alias_2__1_2: old=16386 add=57152 → union=25376
+[console +13.529s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=9439918 total=68
+[console +13.536s]   mergeIntoNewt value_flow_2__1_2: old=320 add=68 → union=388
+[console +13.542s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=7661095 total=4525210
+[console +13.549s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=4525210 total=2673186
+[console +13.558s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=2673186 → dedup=2673186
+[console +13.561s] join memory_alias_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma1: outer=304 total=19152
+[console +13.567s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=9439918 total=7474393
+[console +13.577s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=7493545 total=6984172
+[console +13.599s]   mergeIntoNewt value_alias_2__1_2: old=25376 add=6984172 → union=5780267
+[console +13.609s] join memory_alias_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma2: outer=304 total=19152
+[console +13.612s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma2/NEWT → value_alias_2__1_2: outer=19152 total=96976
+[console +13.624s]   mergeIntoNewt value_alias_2__1_2: old=5780267 add=96976 → union=5780631
+[console +13.938s] iter 13: value_flow_2__1_2=Δ84/F1362950 value_flow_2__2_1=Δ84/F1362950 memory_alias_2__1_2=Δ2673186/F77164286 memory_alias_2__2_1=Δ2673186/F77164286 value_alias_2__1_2=Δ5656742/F207356424
+[console +14.165s] join value_flow_2__1_2/FULL ⋈ value_flow_2__2_1/DELTA → value_flow_2__1_2: outer=84 total=16
+[console +14.168s]   mergeIntoNewt value_flow_2__1_2: fresh raw=16 → dedup=16
+[console +14.169s] join value_flow_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → value_flow_2__1_2: outer=84 total=118
+[console +14.175s]   mergeIntoNewt value_flow_2__1_2: old=16 add=118 → union=84
+[console +14.176s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=84 total=4022
+[console +14.178s]   mergeIntoNewt value_alias_2__1_2: fresh raw=4022 → dedup=1272
+[console +14.179s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=84 total=4022
+[console +14.184s]   mergeIntoNewt value_alias_2__1_2: old=1272 add=4022 → union=2382
+[console +14.187s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=2673186 total=0
+[console +14.192s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=5656742 total=3642112
+[console +14.196s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=3642112 total=2350150
+[console +14.204s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=2350150 → dedup=2350150
+[console +14.207s] join memory_alias_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma1: outer=84 total=1500
+[console +14.209s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=2673186 total=3556865
+[console +14.216s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=3558365 total=6076818
+[console +14.236s]   mergeIntoNewt value_alias_2__1_2: old=2382 add=6076818 → union=6055545
+[console +14.245s] join memory_alias_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma2: outer=84 total=1500
+[console +14.248s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma2/NEWT → value_alias_2__1_2: outer=1500 total=6184
+[console +14.259s]   mergeIntoNewt value_alias_2__1_2: old=6055545 add=6184 → union=6055561
+[console +14.580s] iter 14: value_flow_2__1_2=Δ0/F1362950 value_flow_2__2_1=Δ0/F1362950 memory_alias_2__1_2=Δ2350150/F79514436 memory_alias_2__2_1=Δ2350150/F79514436 value_alias_2__1_2=Δ5904268/F213260692
+[console +14.811s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=2350150 total=796
+[console +14.815s]   mergeIntoNewt value_flow_2__1_2: fresh raw=796 → dedup=796
+[console +14.822s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=5904268 total=3575371
+[console +14.829s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=3575371 total=2165840
+[console +14.837s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=2165840 → dedup=2165840
+[console +14.843s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=2350150 total=5520957
+[console +14.850s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=5520957 total=13530896
+[console +14.871s]   mergeIntoNewt value_alias_2__1_2: fresh raw=13530896 → dedup=13425772
+[console +15.219s] iter 15: value_flow_2__1_2=Δ796/F1363746 value_flow_2__2_1=Δ796/F1363746 memory_alias_2__1_2=Δ2165840/F81680276 memory_alias_2__2_1=Δ2165840/F81680276 value_alias_2__1_2=Δ12805958/F226066650
+[console +15.459s] join value_flow_2__1_2/FULL ⋈ value_flow_2__2_1/DELTA → value_flow_2__1_2: outer=796 total=56
+[console +15.462s]   mergeIntoNewt value_flow_2__1_2: fresh raw=56 → dedup=56
+[console +15.465s] join value_flow_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → value_flow_2__1_2: outer=796 total=1194
+[console +15.472s]   mergeIntoNewt value_flow_2__1_2: old=56 add=1194 → union=832
+[console +15.473s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=796 total=107570
+[console +15.475s]   mergeIntoNewt value_alias_2__1_2: fresh raw=107570 → dedup=53984
+[console +15.476s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=796 total=107570
+[console +15.481s]   mergeIntoNewt value_alias_2__1_2: old=53984 add=107570 → union=59672
+[console +15.484s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=2165840 total=756
+[console +15.489s]   mergeIntoNewt value_flow_2__1_2: old=832 add=756 → union=1588
+[console +15.496s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=12805958 total=7691381
+[console +15.505s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=7691381 total=4614654
+[console +15.515s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=4614654 → dedup=4614654
+[console +15.520s] join memory_alias_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma1: outer=796 total=78352
+[console +15.522s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=2165840 total=1939004
+[console +15.528s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=2017356 total=2806908
+[console +15.543s]   mergeIntoNewt value_alias_2__1_2: old=59672 add=2806908 → union=2667314
+[console +15.548s] join memory_alias_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma2: outer=796 total=78352
+[console +15.549s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma2/NEWT → value_alias_2__1_2: outer=78352 total=112224
+[console +15.558s]   mergeIntoNewt value_alias_2__1_2: old=2667314 add=112224 → union=2670050
+[console +15.901s] iter 16: value_flow_2__1_2=Δ792/F1364538 value_flow_2__2_1=Δ792/F1364538 memory_alias_2__1_2=Δ4614654/F86294930 memory_alias_2__2_1=Δ4614654/F86294930 value_alias_2__1_2=Δ2531028/F228597678
+[console +16.152s] join value_flow_2__1_2/FULL ⋈ value_flow_2__2_1/DELTA → value_flow_2__1_2: outer=792 total=36
+[console +16.154s]   mergeIntoNewt value_flow_2__1_2: fresh raw=36 → dedup=36
+[console +16.157s] join value_flow_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → value_flow_2__1_2: outer=792 total=1180
+[console +16.164s]   mergeIntoNewt value_flow_2__1_2: old=36 add=1180 → union=792
+[console +16.165s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=792 total=118332
+[console +16.166s]   mergeIntoNewt value_alias_2__1_2: fresh raw=118332 → dedup=58588
+[console +16.167s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=792 total=118332
+[console +16.173s]   mergeIntoNewt value_alias_2__1_2: old=58588 add=118332 → union=92384
+[console +16.178s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=4614654 total=768
+[console +16.184s]   mergeIntoNewt value_flow_2__1_2: old=792 add=768 → union=1560
+[console +16.189s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=2531028 total=1495722
+[console +16.192s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=1495722 total=899154
+[console +16.196s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=899154 → dedup=899154
+[console +16.198s] join memory_alias_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma1: outer=792 total=85884
+[console +16.202s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=4614654 total=3127303
+[console +16.209s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=3213187 total=1494600
+[console +16.220s]   mergeIntoNewt value_alias_2__1_2: old=92384 add=1494600 → union=1463028
+[console +16.224s] join memory_alias_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma2: outer=792 total=85884
+[console +16.225s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma2/NEWT → value_alias_2__1_2: outer=85884 total=122952
+[console +16.233s]   mergeIntoNewt value_alias_2__1_2: old=1463028 add=122952 → union=1463044
+[console +16.560s] iter 17: value_flow_2__1_2=Δ768/F1365306 value_flow_2__2_1=Δ768/F1365306 memory_alias_2__1_2=Δ899154/F87194084 memory_alias_2__2_1=Δ899154/F87194084 value_alias_2__1_2=Δ1456452/F230054130
+[console +16.804s] join value_flow_2__1_2/FULL ⋈ value_flow_2__2_1/DELTA → value_flow_2__1_2: outer=768 total=0
+[console +16.805s] join value_flow_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → value_flow_2__1_2: outer=768 total=1152
+[console +16.807s]   mergeIntoNewt value_flow_2__1_2: fresh raw=1152 → dedup=768
+[console +16.808s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=768 total=331392
+[console +16.810s]   mergeIntoNewt value_alias_2__1_2: fresh raw=331392 → dedup=165888
+[console +16.811s] join value_flow_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → value_alias_2__1_2: outer=768 total=331392
+[console +16.819s]   mergeIntoNewt value_alias_2__1_2: old=165888 add=331392 → union=258048
+[console +16.820s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=899154 total=0
+[console +16.824s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=1456452 total=802449
+[console +16.826s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=802449 total=458424
+[console +16.827s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=458424 → dedup=458424
+[console +16.828s] join memory_alias_2__1_2/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma1: outer=768 total=162432
+[console +16.829s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=899154 total=912464
+[console +16.832s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=1074896 total=1730654
+[console +16.843s]   mergeIntoNewt value_alias_2__1_2: old=258048 add=1730654 → union=1642182
+[console +16.848s] join memory_alias_2__2_1/FULL ⋈ value_flow_2__1_2/DELTA → tmp_rel_ma2: outer=768 total=162432
+[console +16.849s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma2/NEWT → value_alias_2__1_2: outer=162432 total=337152
+[console +16.857s]   mergeIntoNewt value_alias_2__1_2: old=1642182 add=337152 → union=1642182
+[console +17.188s] iter 18: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ458424/F87652508 memory_alias_2__2_1=Δ458424/F87652508 value_alias_2__1_2=Δ1306312/F231360442
+[console +17.432s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=458424 total=0
+[console +17.436s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=1306312 total=603290
+[console +17.437s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=603290 total=337972
+[console +17.440s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=337972 → dedup=337972
+[console +17.442s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=458424 total=1275293
+[console +17.445s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=1275293 total=3542832
+[console +17.454s]   mergeIntoNewt value_alias_2__1_2: fresh raw=3542832 → dedup=3506044
+[console +17.777s] iter 19: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ337972/F87990480 memory_alias_2__2_1=Δ337972/F87990480 value_alias_2__1_2=Δ2385630/F233746072
+[console +18.020s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=337972 total=0
+[console +18.022s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=2385630 total=1353515
+[console +18.026s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=1353515 total=757306
+[console +18.031s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=757306 → dedup=757306
+[console +18.035s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=337972 total=354914
+[console +18.037s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=354914 total=631362
+[console +18.042s]   mergeIntoNewt value_alias_2__1_2: fresh raw=631362 → dedup=604484
+[console +18.360s] iter 20: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ757306/F88747786 memory_alias_2__2_1=Δ757306/F88747786 value_alias_2__1_2=Δ409528/F234155600
+[console +18.602s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=757306 total=0
+[console +18.605s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=409528 total=233021
+[console +18.606s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=233021 total=130846
+[console +18.609s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=130846 → dedup=130846
+[console +18.610s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=757306 total=373346
+[console +18.611s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=373346 total=7032
+[console +18.613s]   mergeIntoNewt value_alias_2__1_2: fresh raw=7032 → dedup=6943
+[console +18.928s] iter 21: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ130846/F88878632 memory_alias_2__2_1=Δ130846/F88878632 value_alias_2__1_2=Δ6712/F234162312
+[console +19.170s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=130846 total=0
+[console +19.171s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=6712 total=4341
+[console +19.172s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=4341 total=2830
+[console +19.174s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=2830 → dedup=2830
+[console +19.175s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=130846 total=77539
+[console +19.178s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=77539 total=40364
+[console +19.181s]   mergeIntoNewt value_alias_2__1_2: fresh raw=40364 → dedup=34652
+[console +19.493s] iter 22: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ2830/F88881462 memory_alias_2__2_1=Δ2830/F88881462 value_alias_2__1_2=Δ30308/F234192620
+[console +19.735s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=2830 total=0
+[console +19.735s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=30308 total=18252
+[console +19.737s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=18252 total=10960
+[console +19.739s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=10960 → dedup=10960
+[console +19.742s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=2830 total=6553
+[console +19.743s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=6553 total=16618
+[console +19.745s]   mergeIntoNewt value_alias_2__1_2: fresh raw=16618 → dedup=14054
+[console +20.057s] iter 23: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ10960/F88892422 memory_alias_2__2_1=Δ10960/F88892422 value_alias_2__1_2=Δ13988/F234206608
+[console +20.297s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=10960 total=0
+[console +20.300s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=13988 total=8596
+[console +20.301s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=8596 total=5268
+[console +20.304s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=5268 → dedup=5268
+[console +20.307s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=10960 total=8468
+[console +20.308s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=8468 total=6316
+[console +20.311s]   mergeIntoNewt value_alias_2__1_2: fresh raw=6316 → dedup=6120
+[console +20.624s] iter 24: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ5268/F88897690 memory_alias_2__2_1=Δ5268/F88897690 value_alias_2__1_2=Δ6032/F234212640
+[console +20.873s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=5268 total=0
+[console +20.874s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=6032 total=3452
+[console +20.875s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=3452 total=1948
+[console +20.878s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=1948 → dedup=1948
+[console +20.879s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=5268 total=4279
+[console +20.880s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=4279 total=3480
+[console +20.882s]   mergeIntoNewt value_alias_2__1_2: fresh raw=3480 → dedup=3480
+[console +21.436s] iter 25: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1948/F88899638 memory_alias_2__2_1=Δ1948/F88899638 value_alias_2__1_2=Δ3480/F234216120
+[console +21.438s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=1948 total=0
+[console +21.439s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=3480 total=1998
+[console +21.440s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=1998 total=1124
+[console +21.442s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=1124 → dedup=1124
+[console +21.443s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=1948 total=4982
+[console +21.447s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=4982 total=13400
+[console +21.449s]   mergeIntoNewt value_alias_2__1_2: fresh raw=13400 → dedup=12920
+[console +21.763s] iter 26: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1124/F88900762 memory_alias_2__2_1=Δ1124/F88900762 value_alias_2__1_2=Δ12920/F234229040
+[console +22.003s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=1124 total=0
+[console +22.006s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=12920 total=6242
+[console +22.008s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=6242 total=2732
+[console +22.010s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=2732 → dedup=2732
+[console +22.013s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=1124 total=3005
+[console +22.014s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=3005 total=8132
+[console +22.016s]   mergeIntoNewt value_alias_2__1_2: fresh raw=8132 → dedup=8132
+[console +22.363s] iter 27: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ2732/F88903494 memory_alias_2__2_1=Δ2732/F88903494 value_alias_2__1_2=Δ8092/F234237132
+[console +22.606s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=2732 total=0
+[console +22.609s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=8092 total=3932
+[console +22.611s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=3932 total=1742
+[console +22.613s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=1742 → dedup=1742
+[console +22.614s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=2732 total=1458
+[console +22.615s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=1458 total=300
+[console +22.617s]   mergeIntoNewt value_alias_2__1_2: fresh raw=300 → dedup=264
+[console +22.930s] iter 28: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1742/F88905236 memory_alias_2__2_1=Δ1742/F88905236 value_alias_2__1_2=Δ264/F234237396
+[console +23.172s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=1742 total=0
+[console +23.173s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=264 total=122
+[console +23.174s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=122 total=52
+[console +23.176s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=52 → dedup=52
+[console +23.180s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=1742 total=955
+[console +23.182s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=955 total=312
+[console +23.184s]   mergeIntoNewt value_alias_2__1_2: fresh raw=312 → dedup=312
+[console +23.496s] iter 29: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ52/F88905288 memory_alias_2__2_1=Δ52/F88905288 value_alias_2__1_2=Δ212/F234237608
+[console +23.737s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=52 total=0
+[console +23.741s] join dereference_2__1_2/FULL ⋈ value_alias_2__1_2/DELTA → tmp_rel_def: outer=212 total=107
+[console +23.742s] join dereference_2__1_2/FULL ⋈ tmp_rel_def/NEWT → memory_alias_2__1_2: outer=107 total=54
+[console +23.745s]   mergeIntoNewt memory_alias_2__1_2: fresh raw=54 → dedup=54
+[console +23.746s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=52 total=26
+[console +23.747s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=26 total=0
+[console +23.884s] iter 30: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ54/F88905342 memory_alias_2__2_1=Δ54/F88905342 value_alias_2__1_2=Δ0/F234237608
+[console +23.976s] join assign_2__2_1/FULL ⋈ memory_alias_2__1_2/DELTA → value_flow_2__1_2: outer=54 total=0
+[console +23.985s] join value_flow_2__1_2/FULL ⋈ memory_alias_2__1_2/DELTA → tmp_rel_ma1: outer=54 total=52
+[console +23.986s] join value_flow_2__1_2/FULL ⋈ tmp_rel_ma1/NEWT → value_alias_2__1_2: outer=52 total=0
+[console +23.986s] iter 31: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ0/F88905342 memory_alias_2__2_1=Δ0/F88905342 value_alias_2__1_2=Δ0/F234237608
+[console +23.986s] fixpoint reached after 31 iterations
+[console +23.986s] analysis scc time: 17299.3 ms
+[console +23.987s] assign_2__2_1 full size: 362799
+[console +23.987s] dereference_2__1_2 full size: 1147612
+[console +23.987s] value_flow_2__1_2 full size: 1365306
+[console +23.987s] value_flow_2__2_1 full size: 1365306
+[console +23.987s] memory_alias_2__1_2 full size: 88905342
+[console +23.987s] memory_alias_2__2_1 full size: 88905342
+[console +23.987s] value_alias_2__1_2 full size: 234237608
+[console +23.987s] ---
+[console +23.987s] end-to-end time: 17599.0 ms
+[console +23.987s] iterations: init=3 analysis=31
+[console +23.987s] host-device protocol: submits=2984 waits=555 readbacks=544
+[console +23.987s] peak tracked GPU memory: 16.62 GB
+[console +23.990s] === join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+join:op-wall                    |   9277.900 |          — |           — |    268
+lie:merge-wall                  |   7497.400 |          — |           — |     34
+lie:merge-full                  |          — |    782.824 |           — |    610
+copy:op-wall                    |    544.000 |          — |           — |     54
+join:sort                       |          — |    280.306 |           — |   2300
+lie:set-diff                    |          — |    264.202 |           — |    488
+load:sort                       |    215.400 |      1.835 |     213.565 |      3
+join:fetch-result               |          — |    109.671 |           — |    880
+join:merge                      |          — |    100.078 |           — |    515
+join:compute-size               |          — |     73.731 |           — |    889
+join:reduce-scan                |          — |     40.996 |           — |    999
+join:unique                     |          — |     33.819 |           — |    230
+load:unique                     |     25.200 |      0.262 |      24.938 |      3
+lie:init-delta                  |     10.600 |      0.697 |       9.903 |      4
+copy:project                    |          — |      2.580 |           — |     54
+===== #log =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-16T21:41:23.887Z
+userAgent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36
+adapter: vendor=nvidia architecture=ampere device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 2147483644
+maxBufferSize: 4294967292
+dataset: httpd
+variant: v1
+---
+sortBits: 24 (dataset max id 1721417)
+joinMode: bs
+joinWg: 256
+fused: 1
+soa: 0
+Input assign rows: 362799
+Input dereference rows: 1147612
+iter 1: value_flow_2__1_2=Δ903752/F903752 value_flow_2__2_1=Δ0/F0 memory_alias_2__1_2=Δ541096/F541096 memory_alias_2__2_1=Δ0/F0
+iter 2: value_flow_2__1_2=Δ0/F903752 value_flow_2__2_1=Δ903752/F903752 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ541096/F541096
+iter 3: value_flow_2__1_2=Δ0/F903752 value_flow_2__2_1=Δ0/F903752 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ0/F541096
+fixpoint reached after 3 iterations
+init scc time: 41.3 ms
+iter 1: value_flow_2__1_2=Δ100988/F1004740 value_flow_2__2_1=Δ100988/F1004740 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ0/F541096 value_alias_2__1_2=Δ1946898/F1946898
+iter 2: value_flow_2__1_2=Δ47549/F1052289 value_flow_2__2_1=Δ47549/F1052289 memory_alias_2__1_2=Δ1201532/F1742628 memory_alias_2__2_1=Δ1201532/F1742628 value_alias_2__1_2=Δ428886/F2375784
+iter 3: value_flow_2__1_2=Δ90588/F1142877 value_flow_2__2_1=Δ90588/F1142877 memory_alias_2__1_2=Δ340236/F2082864 memory_alias_2__2_1=Δ340236/F2082864 value_alias_2__1_2=Δ5272928/F7648712
+iter 4: value_flow_2__1_2=Δ104641/F1247518 value_flow_2__2_1=Δ104641/F1247518 memory_alias_2__1_2=Δ2719334/F4802198 memory_alias_2__2_1=Δ2719334/F4802198 value_alias_2__1_2=Δ5419734/F13068446
+iter 5: value_flow_2__1_2=Δ51551/F1299069 value_flow_2__2_1=Δ51551/F1299069 memory_alias_2__1_2=Δ4071319/F8873517 memory_alias_2__2_1=Δ4071319/F8873517 value_alias_2__1_2=Δ12979026/F26047472
+iter 6: value_flow_2__1_2=Δ10763/F1309832 value_flow_2__2_1=Δ10763/F1309832 memory_alias_2__1_2=Δ7558372/F16431889 memory_alias_2__2_1=Δ7558372/F16431889 value_alias_2__1_2=Δ23387534/F49435006
+iter 7: value_flow_2__1_2=Δ16501/F1326333 value_flow_2__2_1=Δ16501/F1326333 memory_alias_2__1_2=Δ10622969/F27054858 memory_alias_2__2_1=Δ10622969/F27054858 value_alias_2__1_2=Δ46539174/F95974180
+iter 8: value_flow_2__1_2=Δ16223/F1342556 value_flow_2__2_1=Δ16223/F1342556 memory_alias_2__1_2=Δ18734234/F45789092 memory_alias_2__2_1=Δ18734234/F45789092 value_alias_2__1_2=Δ24896763/F120870943
+iter 9: value_flow_2__1_2=Δ15328/F1357884 value_flow_2__2_1=Δ15328/F1357884 memory_alias_2__1_2=Δ8650032/F54439124 memory_alias_2__2_1=Δ8650032/F54439124 value_alias_2__1_2=Δ15483704/F136354647
+iter 10: value_flow_2__1_2=Δ3499/F1361383 value_flow_2__2_1=Δ3499/F1361383 memory_alias_2__1_2=Δ4177740/F58616864 memory_alias_2__2_1=Δ4177740/F58616864 value_alias_2__1_2=Δ22444843/F158799490
+iter 11: value_flow_2__1_2=Δ1179/F1362562 value_flow_2__2_1=Δ1179/F1362562 memory_alias_2__1_2=Δ6434318/F65051182 memory_alias_2__2_1=Δ6434318/F65051182 value_alias_2__1_2=Δ35239097/F194038587
+iter 12: value_flow_2__1_2=Δ304/F1362866 value_flow_2__2_1=Δ304/F1362866 memory_alias_2__1_2=Δ9439918/F74491100 memory_alias_2__2_1=Δ9439918/F74491100 value_alias_2__1_2=Δ7661095/F201699682
+iter 13: value_flow_2__1_2=Δ84/F1362950 value_flow_2__2_1=Δ84/F1362950 memory_alias_2__1_2=Δ2673186/F77164286 memory_alias_2__2_1=Δ2673186/F77164286 value_alias_2__1_2=Δ5656742/F207356424
+iter 14: value_flow_2__1_2=Δ0/F1362950 value_flow_2__2_1=Δ0/F1362950 memory_alias_2__1_2=Δ2350150/F79514436 memory_alias_2__2_1=Δ2350150/F79514436 value_alias_2__1_2=Δ5904268/F213260692
+iter 15: value_flow_2__1_2=Δ796/F1363746 value_flow_2__2_1=Δ796/F1363746 memory_alias_2__1_2=Δ2165840/F81680276 memory_alias_2__2_1=Δ2165840/F81680276 value_alias_2__1_2=Δ12805958/F226066650
+iter 16: value_flow_2__1_2=Δ792/F1364538 value_flow_2__2_1=Δ792/F1364538 memory_alias_2__1_2=Δ4614654/F86294930 memory_alias_2__2_1=Δ4614654/F86294930 value_alias_2__1_2=Δ2531028/F228597678
+iter 17: value_flow_2__1_2=Δ768/F1365306 value_flow_2__2_1=Δ768/F1365306 memory_alias_2__1_2=Δ899154/F87194084 memory_alias_2__2_1=Δ899154/F87194084 value_alias_2__1_2=Δ1456452/F230054130
+iter 18: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ458424/F87652508 memory_alias_2__2_1=Δ458424/F87652508 value_alias_2__1_2=Δ1306312/F231360442
+iter 19: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ337972/F87990480 memory_alias_2__2_1=Δ337972/F87990480 value_alias_2__1_2=Δ2385630/F233746072
+iter 20: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ757306/F88747786 memory_alias_2__2_1=Δ757306/F88747786 value_alias_2__1_2=Δ409528/F234155600
+iter 21: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ130846/F88878632 memory_alias_2__2_1=Δ130846/F88878632 value_alias_2__1_2=Δ6712/F234162312
+iter 22: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ2830/F88881462 memory_alias_2__2_1=Δ2830/F88881462 value_alias_2__1_2=Δ30308/F234192620
+iter 23: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ10960/F88892422 memory_alias_2__2_1=Δ10960/F88892422 value_alias_2__1_2=Δ13988/F234206608
+iter 24: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ5268/F88897690 memory_alias_2__2_1=Δ5268/F88897690 value_alias_2__1_2=Δ6032/F234212640
+iter 25: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1948/F88899638 memory_alias_2__2_1=Δ1948/F88899638 value_alias_2__1_2=Δ3480/F234216120
+iter 26: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1124/F88900762 memory_alias_2__2_1=Δ1124/F88900762 value_alias_2__1_2=Δ12920/F234229040
+iter 27: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ2732/F88903494 memory_alias_2__2_1=Δ2732/F88903494 value_alias_2__1_2=Δ8092/F234237132
+iter 28: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1742/F88905236 memory_alias_2__2_1=Δ1742/F88905236 value_alias_2__1_2=Δ264/F234237396
+iter 29: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ52/F88905288 memory_alias_2__2_1=Δ52/F88905288 value_alias_2__1_2=Δ212/F234237608
+iter 30: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ54/F88905342 memory_alias_2__2_1=Δ54/F88905342 value_alias_2__1_2=Δ0/F234237608
+iter 31: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ0/F88905342 memory_alias_2__2_1=Δ0/F88905342 value_alias_2__1_2=Δ0/F234237608
+fixpoint reached after 31 iterations
+analysis scc time: 17299.3 ms
+assign_2__2_1 full size: 362799
+dereference_2__1_2 full size: 1147612
+value_flow_2__1_2 full size: 1365306
+value_flow_2__2_1 full size: 1365306
+memory_alias_2__1_2 full size: 88905342
+memory_alias_2__2_1 full size: 88905342
+value_alias_2__1_2 full size: 234237608
+---
+end-to-end time: 17599.0 ms
+iterations: init=3 analysis=31
+host-device protocol: submits=2984 waits=555 readbacks=544
+peak tracked GPU memory: 16.62 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+join:op-wall                    |   9277.900 |          — |           — |    268
+lie:merge-wall                  |   7497.400 |          — |           — |     34
+lie:merge-full                  |          — |    782.824 |           — |    610
+copy:op-wall                    |    544.000 |          — |           — |     54
+join:sort                       |          — |    280.306 |           — |   2300
+lie:set-diff                    |          — |    264.202 |           — |    488
+load:sort                       |    215.400 |      1.835 |     213.565 |      3
+join:fetch-result               |          — |    109.671 |           — |    880
+join:merge                      |          — |    100.078 |           — |    515
+join:compute-size               |          — |     73.731 |           — |    889
+join:reduce-scan                |          — |     40.996 |           — |    999
+join:unique                     |          — |     33.819 |           — |    230
+load:unique                     |     25.200 |      0.262 |      24.938 |      3
+lie:init-delta                  |     10.600 |      0.697 |       9.903 |      4
+copy:project                    |          — |      2.580 |           — |     54
+

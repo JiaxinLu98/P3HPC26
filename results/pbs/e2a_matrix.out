@@ -2,3 +2,267 @@
 NVIDIA A100-SXM4-40GB, 570.124.06, 40960 MiB
 dev server http_code=200
 ===== bench linux [v0] Thu Jul 16 09:12:26 PM UTC 2026 =====
+warmup 1/2: analysis=11114.4 ms, e2e=11930.3 ms
+cooldown 60s ...
+warmup 2/2: analysis=11318.6 ms, e2e=12003.3 ms
+cooldown 60s ...
+run 1/5: analysis=11281.4 ms, e2e=11960.5 ms
+cooldown 60s ...
+run 2/5: analysis=11068.7 ms, e2e=11671.4 ms
+cooldown 60s ...
+run 3/5: analysis=11189.9 ms, e2e=11790.2 ms
+cooldown 60s ...
+run 4/5: analysis=10844 ms, e2e=11436.1 ms
+cooldown 60s ...
+run 5/5: analysis=10886.4 ms, e2e=11473.1 ms
+
+===== protocol summary =====
+{
+  "date": "2026-07-16T21:20:10.141Z",
+  "dataset": "linux",
+  "variant": "v0",
+  "warmupRuns": 2,
+  "measuredRuns": 5,
+  "cooldownSec": 60,
+  "headed": false,
+  "adapter": "vendor=nvidia architecture=ampere device= description=",
+  "countsStable": true,
+  "counts": {
+    "assign_2__2_1": 1981258,
+    "dereference_2__1_2": 7502955,
+    "value_flow_2__1_2": 5509641,
+    "value_flow_2__2_1": 5509641,
+    "memory_alias_2__1_2": 13777625,
+    "memory_alias_2__2_1": 13777625,
+    "value_alias_2__1_2": 30938106
+  },
+  "coldStart": {
+    "analysisMs": 11114.4,
+    "endToEndMs": 11930.3
+  },
+  "analysisMs": {
+    "median": 11068.7,
+    "min": 10844,
+    "max": 11281.4,
+    "runs": [
+      11281.4,
+      11068.7,
+      11189.9,
+      10844,
+      10886.4
+    ]
+  },
+  "endToEndMs": {
+    "median": 11671.4,
+    "min": 11436.1,
+    "max": 11960.5,
+    "runs": [
+      11960.5,
+      11671.4,
+      11790.2,
+      11436.1,
+      11473.1
+    ]
+  }
+}
+archived: results/bench/2026-07-16-linux-v0-headless.{json,log}
+exit=0 for [v0]
+===== bench linux [v1] Thu Jul 16 09:20:10 PM UTC 2026 =====
+warmup 1/2: analysis=5473.6 ms, e2e=6084.9 ms
+cooldown 60s ...
+warmup 2/2: analysis=5513 ms, e2e=6117.3 ms
+cooldown 60s ...
+run 1/5: analysis=5433.2 ms, e2e=6041.2 ms
+cooldown 60s ...
+run 2/5: analysis=5398.4 ms, e2e=5900.2 ms
+cooldown 60s ...
+run 3/5: analysis=5432.7 ms, e2e=5940 ms
+cooldown 60s ...
+run 4/5: analysis=5435 ms, e2e=5940.5 ms
+cooldown 60s ...
+run 5/5: analysis=5413.5 ms, e2e=5921 ms
+
+===== protocol summary =====
+{
+  "date": "2026-07-16T21:27:09.051Z",
+  "dataset": "linux",
+  "variant": "v1",
+  "warmupRuns": 2,
+  "measuredRuns": 5,
+  "cooldownSec": 60,
+  "headed": false,
+  "adapter": "vendor=nvidia architecture=ampere device= description=",
+  "countsStable": true,
+  "counts": {
+    "assign_2__2_1": 1981258,
+    "dereference_2__1_2": 7502955,
+    "value_flow_2__1_2": 5509641,
+    "value_flow_2__2_1": 5509641,
+    "memory_alias_2__1_2": 13777625,
+    "memory_alias_2__2_1": 13777625,
+    "value_alias_2__1_2": 30938106
+  },
+  "coldStart": {
+    "analysisMs": 5473.6,
+    "endToEndMs": 6084.9
+  },
+  "analysisMs": {
+    "median": 5432.7,
+    "min": 5398.4,
+    "max": 5435,
+    "runs": [
+      5433.2,
+      5398.4,
+      5432.7,
+      5435,
+      5413.5
+    ]
+  },
+  "endToEndMs": {
+    "median": 5940,
+    "min": 5900.2,
+    "max": 6041.2,
+    "runs": [
+      6041.2,
+      5900.2,
+      5940,
+      5940.5,
+      5921
+    ]
+  }
+}
+archived: results/bench/2026-07-16-linux-v1-headless.{json,log}
+exit=0 for [v1]
+===== bench linux [v1&sortbits=auto] Thu Jul 16 09:27:09 PM UTC 2026 =====
+warmup 1/2: analysis=5363.2 ms, e2e=5968.1 ms
+cooldown 60s ...
+warmup 2/2: analysis=5274.5 ms, e2e=5885.4 ms
+cooldown 60s ...
+run 1/5: analysis=5396.2 ms, e2e=6003.4 ms
+cooldown 60s ...
+run 2/5: analysis=5416.7 ms, e2e=5920.3 ms
+cooldown 60s ...
+run 3/5: analysis=5427.8 ms, e2e=5919.3 ms
+cooldown 60s ...
+run 4/5: analysis=5382.6 ms, e2e=5877.5 ms
+cooldown 60s ...
+run 5/5: analysis=5350.7 ms, e2e=5847.9 ms
+
+===== protocol summary =====
+{
+  "date": "2026-07-16T21:34:07.912Z",
+  "dataset": "linux",
+  "variant": "v1&sortbits=auto",
+  "warmupRuns": 2,
+  "measuredRuns": 5,
+  "cooldownSec": 60,
+  "headed": false,
+  "adapter": "vendor=nvidia architecture=ampere device= description=",
+  "countsStable": true,
+  "counts": {
+    "assign_2__2_1": 1981258,
+    "dereference_2__1_2": 7502955,
+    "value_flow_2__1_2": 5509641,
+    "value_flow_2__2_1": 5509641,
+    "memory_alias_2__1_2": 13777625,
+    "memory_alias_2__2_1": 13777625,
+    "value_alias_2__1_2": 30938106
+  },
+  "coldStart": {
+    "analysisMs": 5363.2,
+    "endToEndMs": 5968.1
+  },
+  "analysisMs": {
+    "median": 5396.2,
+    "min": 5350.7,
+    "max": 5427.8,
+    "runs": [
+      5396.2,
+      5416.7,
+      5427.8,
+      5382.6,
+      5350.7
+    ]
+  },
+  "endToEndMs": {
+    "median": 5919.3,
+    "min": 5847.9,
+    "max": 6003.4,
+    "runs": [
+      6003.4,
+      5920.3,
+      5919.3,
+      5877.5,
+      5847.9
+    ]
+  }
+}
+archived: results/bench/2026-07-16-linux-v1-sortbits-auto-headless.{json,log}
+exit=0 for [v1&sortbits=auto]
+===== bench linux [v1&join=bs] Thu Jul 16 09:34:07 PM UTC 2026 =====
+warmup 1/2: analysis=4722.6 ms, e2e=5301.7 ms
+cooldown 60s ...
+warmup 2/2: analysis=4705.7 ms, e2e=5286.1 ms
+cooldown 60s ...
+run 1/5: analysis=4743.2 ms, e2e=5325.2 ms
+cooldown 60s ...
+run 2/5: analysis=4730.8 ms, e2e=5207.5 ms
+cooldown 60s ...
+run 3/5: analysis=4629.2 ms, e2e=5105.4 ms
+cooldown 60s ...
+run 4/5: analysis=4752.1 ms, e2e=5230.2 ms
+cooldown 60s ...
+run 5/5: analysis=4680.1 ms, e2e=5153.8 ms
+
+===== protocol summary =====
+{
+  "date": "2026-07-16T21:40:59.767Z",
+  "dataset": "linux",
+  "variant": "v1&join=bs",
+  "warmupRuns": 2,
+  "measuredRuns": 5,
+  "cooldownSec": 60,
+  "headed": false,
+  "adapter": "vendor=nvidia architecture=ampere device= description=",
+  "countsStable": true,
+  "counts": {
+    "assign_2__2_1": 1981258,
+    "dereference_2__1_2": 7502955,
+    "value_flow_2__1_2": 5509641,
+    "value_flow_2__2_1": 5509641,
+    "memory_alias_2__1_2": 13777625,
+    "memory_alias_2__2_1": 13777625,
+    "value_alias_2__1_2": 30938106
+  },
+  "coldStart": {
+    "analysisMs": 4722.6,
+    "endToEndMs": 5301.7
+  },
+  "analysisMs": {
+    "median": 4730.8,
+    "min": 4629.2,
+    "max": 4752.1,
+    "runs": [
+      4743.2,
+      4730.8,
+      4629.2,
+      4752.1,
+      4680.1
+    ]
+  },
+  "endToEndMs": {
+    "median": 5207.5,
+    "min": 5105.4,
+    "max": 5325.2,
+    "runs": [
+      5325.2,
+      5207.5,
+      5105.4,
+      5230.2,
+      5153.8
+    ]
+  }
+}
+archived: results/bench/2026-07-16-linux-v1-join-bs-headless.{json,log}
+exit=0 for [v1&join=bs]
+===== e2a end: Thu Jul 16 09:40:59 PM UTC 2026 =====
