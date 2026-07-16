@@ -4,6 +4,12 @@
 **Code:** measure-v1 frozen kernels, `native/` C++ port (eclat-style, eliemichel WebGPU-distribution `wgpu-v24.0.0.2`, backend switchable to Dawn via `-DWEBGPU_BACKEND=DAWN`)
 **Device:** NVIDIA GeForce RTX 3060 Laptop GPU (6GB), driver 592.27, Windows 11
 **Protocol:** 7 process-level runs, discard first 2, median of last 5. Counts gate on every run.
+Protocol deltas vs the browser bench (footnotes for the paper): inter-run gap
+5 s instead of 60 s (single light config, ~5.4 s/run, 2 GB working set; no
+monotonic drift in the measured 5 — max spread 1.3%); each run is a fresh
+process, so pipelines compile cold every run but *before* the timers start
+(`pipelines ready` precedes t0), whereas the browser warmups also warm Dawn's
+pipeline cache.
 
 ## Purpose
 
@@ -11,17 +17,31 @@ Isolate the **browser tax** at end-to-end scale: the same V0 faithful engine
 (identical WGSL kernels byte-for-byte, identical control flow — submit+wait per
 stage, readback at every decision point) run natively instead of in Chrome.
 
-## Result
+## Result (three-runtime column, same binary source, same WGSL)
 
-| runtime | end-to-end (linux) | vs CUDA gdlog (6568 ms) |
-|---|---|---|
-| Chrome V0 (formal median) | 7533 ms | 0.87× |
-| **native V0 (this)** | **5423 ms** | **1.21×** |
+| runtime | WebGPU impl / driver backend | end-to-end (linux) | vs CUDA gdlog (6568 ms) |
+|---|---|---|---|
+| Chrome V0 (formal median) | Dawn / D3D12, browser process model | 7533 ms | 0.87× |
+| native V0, wgpu backend | wgpu-native v24 / Vulkan | 5423 ms | 1.21× |
+| **native V0, Dawn backend** | **Dawn 7187 / Vulkan** | **5207 ms** | **1.26×** |
 
-Measured runs (ms, end-to-end): warmup 5418, 5412 · measured 5417, 5379, 5423, 5450, 5514 → **median 5423** (spread <1.3%).
-init scc ≈ 152 ms, analysis scc ≈ 5264 ms. Correctness: PASS all 7 runs
-(VF=5,509,641 / VA=30,938,106 / MA=13,777,625, exact Souffle match).
-Protocol counters: submits=3675, waits=3671, readbacks=1157 (matches browser V0 stats).
+wgpu runs (ms, end-to-end): warmup 5418, 5412 · measured 5417, 5379, 5423, 5450, 5514 → **median 5423** (spread <1.3%).
+Dawn runs (ms, end-to-end): warmup 5208, 5240 · measured 5207, 5194, 5213, 5168, 5230 → **median 5207** (spread <1.2%); analysis median 5029 ms.
+init scc ≈ 152 ms (wgpu) / 178 ms (Dawn), analysis scc ≈ 5264 / 5029 ms.
+Correctness: PASS all 14 runs (VF=5,509,641 / VA=30,938,106 / MA=13,777,625, exact Souffle match).
+Protocol counters: submits=3675, waits=3671, readbacks=1157 on both (matches browser V0 stats).
+
+Backend note: both native columns run on **Vulkan** (the Dawn 7187 prebuilt's
+D3D12 backend is unavailable — "DXC dlls were built, but are not available" —
+and wgpu-native also selects Vulkan on this machine). That makes the
+wgpu-vs-Dawn pair a clean same-driver comparison of the WebGPU implementation
+layer (Dawn 4% faster). Chrome runs Dawn over **D3D12**, so Chrome-vs-native-Dawn
+(7533 → 5207 ms, **2.33 s / 31%**) is the browser-tax bound including the
+D3D12/Vulkan difference; Chrome-vs-native-wgpu gives 2.11 s / 28%. Either way,
+the browser process model — not the WebGPU API — is the dominant tax.
+Dawn's blocking fence here is OnSubmittedWorkDone + ProcessEvents (no
+wgpuDevicePoll in Dawn's C API — another API-surface divergence), which is
+also exactly the browser V0's wait primitive.
 
 ## Interpretation
 
@@ -57,4 +77,7 @@ Protocol counters: submits=3675, waits=3671, readbacks=1157 (matches browser V0 
 ```
 cd native && cmake -S . -B build && cmake --build build --config Release
 cd build/Release && ./cspa_native.exe linux <repo>/public/data/cspa
+# Dawn column:
+cmake -S . -B build-dawn -DWEBGPU_BACKEND=DAWN && cmake --build build-dawn --config Release
+cd build-dawn/Release && ./cspa_native.exe linux <repo>/public/data/cspa
 ```

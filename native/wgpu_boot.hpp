@@ -4,7 +4,9 @@
 // as the blocking fence, WGPUNativeFeature_Subgroup for the DPI kernel.
 #pragma once
 #include <webgpu/webgpu.h>
+#ifdef WEBGPU_BACKEND_WGPU
 #include <webgpu/wgpu.h>
+#endif
 
 #include <cstdint>
 #include <cstdio>
@@ -45,7 +47,26 @@ inline void onMap(WGPUMapAsyncStatus s, WGPUStringView m, void*, void*) {
     if (s != WGPUMapAsyncStatus_Success) { fprintf(stderr, "map: %.*s\n", (int)m.length, m.data); exit(1); }
     mapDone = true;
 }
+inline bool workDone = false;
+inline void onWorkDone(WGPUQueueWorkDoneStatus, void*, void*) { workDone = true; }
 } // namespace boot_detail
+
+// Backend-split blocking fence. wgpu-native has wgpuDevicePoll(wait=true);
+// Dawn's C API has no poll — the equivalent is OnSubmittedWorkDone +
+// ProcessEvents, which is also exactly what the browser V0 does.
+inline void gpuBlock(Gpu& g) {
+#ifdef WEBGPU_BACKEND_WGPU
+    wgpuDevicePoll(g.device, true, nullptr);
+#else
+    using namespace boot_detail;
+    workDone = false;
+    WGPUQueueWorkDoneCallbackInfo wi{};
+    wi.mode = WGPUCallbackMode_AllowProcessEvents;
+    wi.callback = onWorkDone;
+    wgpuQueueOnSubmittedWorkDone(g.queue, wi);
+    while (!workDone) wgpuInstanceProcessEvents(g.instance);
+#endif
+}
 
 inline Gpu bootGpu() {
     using namespace boot_detail;
@@ -66,6 +87,7 @@ inline Gpu bootGpu() {
     // Environment archive (P3 methodology; mirrors app.ts).
     WGPUAdapterInfo ai{};
     wgpuAdapterGetInfo(g.adapter, &ai);
+    printf("backendType: %d (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)\n", (int)ai.backendType);
     printf("adapter: %.*s | %.*s\n",
         (int)ai.device.length, ai.device.data ? ai.device.data : "?",
         (int)ai.description.length, ai.description.data ? ai.description.data : "?");
@@ -81,15 +103,22 @@ inline Gpu bootGpu() {
     printf("maxBufferSize: %llu, maxWorkgroupStorage: %u\n",
         (unsigned long long)lim.maxBufferSize, lim.maxComputeWorkgroupStorageSize);
 
+    // Subgroups: a wgpu-native extension enum vs a core Dawn feature —
+    // same capability, two different C identifiers (implementation-axis note).
+#ifdef WEBGPU_BACKEND_WGPU
+    const WGPUFeatureName SG_FEATURE = (WGPUFeatureName)WGPUNativeFeature_Subgroup;
+#else
+    const WGPUFeatureName SG_FEATURE = WGPUFeatureName_Subgroups;
+#endif
     bool hasTQ = wgpuAdapterHasFeature(g.adapter, WGPUFeatureName_TimestampQuery);
-    bool hasSG = wgpuAdapterHasFeature(g.adapter, (WGPUFeatureName)WGPUNativeFeature_Subgroup);
-    printf("features: timestamp-query=%d subgroups(native)=%d, subgroupSize=%u\n",
+    bool hasSG = wgpuAdapterHasFeature(g.adapter, SG_FEATURE);
+    printf("features: timestamp-query=%d subgroups=%d, subgroupSize=%u\n",
         hasTQ ? 1 : 0, hasSG ? 1 : 0, g.subgroupSize);
     if (!hasSG) {
         fprintf(stderr, "FATAL: subgroups unavailable (required by the balanced-path DPI kernel).\n");
         exit(1);
     }
-    std::vector<WGPUFeatureName> feats{ (WGPUFeatureName)WGPUNativeFeature_Subgroup };
+    std::vector<WGPUFeatureName> feats{ SG_FEATURE };
 
     WGPUDeviceDescriptor dd{};
     dd.label = sv("cspa-native");
@@ -198,7 +227,7 @@ inline void submitEncoder(Gpu& g, WGPUCommandEncoder enc) {
 inline void submitAndWait(Gpu& g, WGPUCommandEncoder enc) {
     submitEncoder(g, enc);
     g.waits++;
-    wgpuDevicePoll(g.device, true, nullptr);
+    gpuBlock(g);
 }
 
 /** Host readback of numWords u32s (browser: Ctx.readU32s). */
@@ -216,7 +245,11 @@ inline std::vector<uint32_t> readU32s(Gpu& g, WGPUBuffer src, uint32_t numWords,
     mi.mode = WGPUCallbackMode_AllowProcessEvents;
     mi.callback = onMap;
     wgpuBufferMapAsync(staging, WGPUMapMode_Read, 0, (size_t)numWords * 4, mi);
+#ifdef WEBGPU_BACKEND_WGPU
     while (!mapDone) wgpuDevicePoll(g.device, true, nullptr);
+#else
+    while (!mapDone) wgpuInstanceProcessEvents(g.instance);
+#endif
     const uint32_t* p = (const uint32_t*)wgpuBufferGetConstMappedRange(staging, 0, (size_t)numWords * 4);
     std::vector<uint32_t> out(p, p + numWords);
     wgpuBufferUnmap(staging);

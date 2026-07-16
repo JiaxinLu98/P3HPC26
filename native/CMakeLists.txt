@@ -9,10 +9,18 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # `enable subgroups;` — unlike Deno 2.9's bundled Naga). Switch backend
 # with -DWEBGPU_BACKEND=DAWN for the native-Dawn column.
 include(FetchContent)
+# wgpu backend: pinned prebuilt tag (identical to eclat_cpp / Polaris).
+# Dawn backend: the dual-backend distribution tag (Dawn built from source,
+# needs Python 3): cmake -B build-dawn -DWEBGPU_BACKEND=DAWN
+if(WEBGPU_BACKEND STREQUAL "DAWN")
+    set(WEBGPU_DIST_TAG "v0.3.0-gamma")
+else()
+    set(WEBGPU_DIST_TAG "wgpu-v24.0.0.2")
+endif()
 FetchContent_Declare(
     webgpu
     GIT_REPOSITORY https://github.com/eliemichel/WebGPU-distribution
-    GIT_TAG        wgpu-v24.0.0.2
+    GIT_TAG        ${WEBGPU_DIST_TAG}
     GIT_SHALLOW    TRUE
 )
 FetchContent_MakeAvailable(webgpu)

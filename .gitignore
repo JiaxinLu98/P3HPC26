@@ -8,4 +8,4 @@ tools/raw/
 # Souffle reference binary (WSL build)
 tools/cspa_souffle
 # Native build tree (CMake + fetched wgpu-native)
-native/build/
+native/build*/
