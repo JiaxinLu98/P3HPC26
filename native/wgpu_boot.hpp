@@ -103,10 +103,16 @@ inline Gpu bootGpu() {
     // Sentinel trap: u64::MAX in an adapter *report* means "unlimited", but
     // the same value in a device *request* is WGPU_LIMIT_U64_UNDEFINED =
     // "use spec default" (256MB maxBufferSize) — which crashed httpd on
-    // Polaris. Clamp to 2^31, the same 2GB cap the browser build lives with.
-    const uint64_t CAP = 1ull << 31;
+    // Polaris. Clamp to 4GB (NVIDIA Vulkan maxStorageBufferRange): the 2GB
+    // browser-parity cap rejected httpd v2's VA full container (234M rows
+    // ×1.3 growth ×8B = 2.63GB single allocation). Binding size stays
+    // u32-addressable (4GB−4). Override with CSPA_MAX_BUFFER if a platform
+    // needs the old cap back.
+    uint64_t CAP = 4294967296ull;
+    if (const char* env = getenv("CSPA_MAX_BUFFER")) CAP = strtoull(env, nullptr, 10);
+    const uint64_t BIND_CAP = CAP > 4294967292ull ? 4294967292ull : CAP;
     if (lim.maxBufferSize > CAP) lim.maxBufferSize = CAP;
-    if (lim.maxStorageBufferBindingSize > CAP) lim.maxStorageBufferBindingSize = CAP;
+    if (lim.maxStorageBufferBindingSize > BIND_CAP) lim.maxStorageBufferBindingSize = BIND_CAP;
     printf("maxBufferSize: %llu, maxWorkgroupStorage: %u\n",
         (unsigned long long)lim.maxBufferSize, lim.maxComputeWorkgroupStorageSize);
 
