@@ -10,9 +10,14 @@ P3HPC论文：WebGPU移植CUDA Datalog引擎gdlog的CSPA分析，仿CRK-HACC两�
 A100（40GB/Linux）两列已有/在测；M4 Pro是§5平台图第3列，代表**第三种内存
 哲学：UMA统一内存 + Metal + 移动级功耗**。
 
-**代码指纹**：repo纯本地git（无remote），用带来的最新main（`git log
---oneline -1`应≥`ca99742`）。**禁止改动src/引擎代码**；兼容性修复单独
-commit并在结果文档记录。
+**获取代码**：
+```
+git clone <GitHub仓库URL>   # cspa-webgpu
+cd cspa-webgpu && git checkout -b m4-run measure-v1.1
+```
+**必须用`measure-v1.1` tag**（native/与Naga修复在measure-v1之后）。数据集
+不在repo里：`bash tools/fetch_data.sh`获取转换。**禁止改动src/引擎代码**；
+兼容性修复在`m4-run`分支单独commit并在结果文档记录。
 
 ## 1. 铁律
 

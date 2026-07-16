@@ -11,10 +11,16 @@ P3HPC论文：WebGPU移植CUDA Datalog引擎gdlog的CSPA分析，仿CRK-HACC SYC
 dispatch→V2批量读回）×**内核轴**（4个可切换knob）。本机（RTX 3060 Laptop
 6GB）矩阵已全部完成；A100是§5平台图第2列，且承担本机跑不了的大数据集。
 
-**代码指纹**：repo为纯本地git（无remote）。用带来的最新main（含native/、
-`prefix_sum.wgsl`的`0u`修复；`git log --oneline -1`应≥`ca99742`）。日志自带
-`code: measure-v1`指纹。**禁止改动src/下的引擎代码**——如遇兼容问题必须修
-复，单独commit并在结果文档中记录diff。
+**获取代码**：
+```
+git clone <GitHub仓库URL>   # cspa-webgpu
+cd cspa-webgpu && git checkout measure-v1.1
+```
+**必须用`measure-v1.1` tag**，不要用`measure-v1`（native/与`prefix_sum.wgsl`
+的Naga修复在v1之后）。日志自带`code: measure-v1`指纹。数据集不在repo里：
+`bash tools/fetch_data.sh`获取转换。**禁止改动src/下的引擎代码**——如遇兼容
+问题必须修复，单独commit并在结果文档中记录diff（新commit基于tag建分支，如
+`git checkout -b a100-run measure-v1.1`）。
 
 ## 1. 铁律
 
