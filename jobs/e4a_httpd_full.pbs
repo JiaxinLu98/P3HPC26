@@ -1,0 +1,38 @@
+#!/bin/bash
+#PBS -N e4a_httpd
+#PBS -A dist_relational_alg
+#PBS -q debug
+#PBS -l select=1:system=polaris
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=home
+#PBS -j oe
+#PBS -o /home/jiaxin98/P3HPC26/results/pbs/e4a_httpd.out
+
+# E4 formal, httpd: V0 / V1 all-knobs / V2+knobs, 2+5 each.
+# Pool calibrated from e4cal (max join total 84.99M x1.1 = 94371840).
+set -u
+cd /home/jiaxin98/P3HPC26
+
+export CUDA_VISIBLE_DEVICES=0
+export TMPDIR=/tmp
+export CHROME_PATH=$(echo $HOME/chrome/chrome/linux-*/chrome-linux64/chrome)
+export CHROME_FLAGS="--use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan,WebGPU --disable-vulkan-surface --enable-gpu --disable-dev-shm-usage"
+
+echo "===== e4a start: $(date) on $(hostname) ====="
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader | head -1
+
+(npx webpack serve --port 8080 >/tmp/serve.log 2>&1 &)
+for i in $(seq 1 60); do
+    code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/ || true)
+    [ "$code" = "200" ] && break
+    sleep 2
+done
+echo "dev server http_code=$code"
+[ "$code" != "200" ] && { echo "SERVER FAILED"; tail -50 /tmp/serve.log; exit 1; }
+
+for variant in 'v0' 'v1&join=bs&fused=1&sortbits=auto' 'v2&join=bs&fused=1&sortbits=auto&pool=94371840'; do
+    echo "===== bench httpd [$variant] $(date) ====="
+    node tools/bench.js httpd "$variant" 2 5 60 1200
+    echo "exit=$? for [$variant]"
+done
+echo "===== e4a end: $(date) ====="
