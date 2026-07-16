@@ -19,8 +19,8 @@ fn reduce_downsweep(@builtin(num_workgroups) num_groups: vec3<u32>,
     // Load input to shared memory
     let workgroup_size = 256u;
     var block_size = atomicLoad(&newT_size);
-    temp[element_tid] = select(0, valid_flags[element_gid], element_gid < block_size);
-    temp[element_tid + 1] = select(0, valid_flags[element_gid + 1], element_gid + 1 < block_size);
+    temp[element_tid] = select(0u, valid_flags[element_gid], element_gid < block_size);
+    temp[element_tid + 1] = select(0u, valid_flags[element_gid + 1], element_gid + 1 < block_size);
 
     var offset: u32 = 1;
 
