@@ -103,8 +103,15 @@ inline Gpu bootGpu() {
     // Sentinel trap: u64::MAX in an adapter *report* means "unlimited", but
     // the same value in a device *request* is WGPU_LIMIT_U64_UNDEFINED =
     // "use spec default" (256MB maxBufferSize) — which crashed httpd on
-    // Polaris. Clamp to 2^31, the same 2GB cap the browser build lives with.
-    const uint64_t CAP = 1ull << 31;
+    // Polaris. Clamp to concrete values.
+    //
+    // Ceiling choice (2026-07-16): the browser column lives under a hard
+    // 2GB cap, which makes httpd's V2 shape structurally infeasible there
+    // (VA full 234.2M rows + newt capacity > 268.4M-row/2GB buffer). The
+    // NATIVE deployment is not bound by the browser's ceiling — take the
+    // adapter's true limits up to 4GB-4 (the u32-indexing ceiling). The
+    // ceiling belongs to the host, not to WGSL.
+    const uint64_t CAP = 0xFFFFFFFCull; // 4GB - 4
     if (lim.maxBufferSize > CAP) lim.maxBufferSize = CAP;
     if (lim.maxStorageBufferBindingSize > CAP) lim.maxStorageBufferBindingSize = CAP;
     printf("maxBufferSize: %llu, maxWorkgroupStorage: %u\n",

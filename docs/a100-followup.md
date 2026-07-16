@@ -48,6 +48,17 @@ RTX 3060参照（analysis中位）：v0 5264 / v1 3862 / **v2 1360ms**。
    postgresql: VF=3,712,452/VA=223,793,861/MA=89,475,479）。
 4. 对照E5同卡CUDA：httpd 5956ms / postgresql 6109ms。
 
+### N4b. httpd native v2重试（2026-07-16主机侧已解除2GB钳制）
+
+`git merge origin/main`重编译后，native的limits钳制从2^31放宽到min(adapter,
+4GB−4)。**先看boot打印的`maxStorageBufferBindingSize`**：
+- 若≈4294967292（NVIDIA Linux Vulkan常见4GB−1）→ httpd v2的VA合并目标
+  （234.2M行+newtCap≈2.3GB）可绑定，重跑httpd v2×2+5；
+- 若仍是2147483648（adapter自身2GB上限）→ httpd v2确认为**双层结构性不可行**
+  （浏览器2GB硬上限+该adapter binding上限），写成发现，不再重试。
+无论哪种结果，把boot打印的两个limit值记进结果文档（"同一limit逐平台漂移"
+数据点：RTX Windows的binding上限实测就是2GB）。
+
 ### N5. （可选，1小时内）nsys profile
 原生Linux上nsys能拿kernel级trace（WSL2拿不到）：对CUDA gdlog linux跑一次
 `nsys profile --stats=true ./CSPA ~/gdlog数据/linux`，把"gdlog设备侧~4.7s、
