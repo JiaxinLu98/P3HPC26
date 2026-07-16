@@ -100,6 +100,13 @@ inline Gpu bootGpu() {
 
     WGPULimits lim{};
     wgpuAdapterGetLimits(g.adapter, &lim);
+    // Sentinel trap: u64::MAX in an adapter *report* means "unlimited", but
+    // the same value in a device *request* is WGPU_LIMIT_U64_UNDEFINED =
+    // "use spec default" (256MB maxBufferSize) — which crashed httpd on
+    // Polaris. Clamp to 2^31, the same 2GB cap the browser build lives with.
+    const uint64_t CAP = 1ull << 31;
+    if (lim.maxBufferSize > CAP) lim.maxBufferSize = CAP;
+    if (lim.maxStorageBufferBindingSize > CAP) lim.maxStorageBufferBindingSize = CAP;
     printf("maxBufferSize: %llu, maxWorkgroupStorage: %u\n",
         (unsigned long long)lim.maxBufferSize, lim.maxComputeWorkgroupStorageSize);
 
@@ -135,6 +142,18 @@ inline Gpu bootGpu() {
     while (!done) wgpuInstanceProcessEvents(g.instance);
     g.device = dev;
     g.queue = wgpuDeviceGetQueue(g.device);
+    // Verify the limits actually granted — httpd/postgresql need >256MB
+    // buffers; a device silently at spec defaults must be a fatal error,
+    // not a mid-run validation crash (seen on Polaris E6b, 2026-07-16).
+    WGPULimits dlim{};
+    wgpuDeviceGetLimits(g.device, &dlim);
+    printf("device limits: maxBufferSize=%llu maxStorageBufferBindingSize=%llu\n",
+        (unsigned long long)dlim.maxBufferSize, (unsigned long long)dlim.maxStorageBufferBindingSize);
+    if (dlim.maxBufferSize < lim.maxBufferSize) {
+        fprintf(stderr, "FATAL: device maxBufferSize %llu < adapter %llu — requiredLimits not honored\n",
+            (unsigned long long)dlim.maxBufferSize, (unsigned long long)lim.maxBufferSize);
+        exit(1);
+    }
     return g;
 }
 
