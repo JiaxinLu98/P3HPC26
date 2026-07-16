@@ -1,5 +1,10 @@
 # A100实验任务书（B1 · Polaris/ALCF）— 给远端Claude Code的完整指令
 
+> ⚠️ **2026-07-16改版：本文档的浏览器实验（E2剩余/E3/E4）已按用户决策取消**
+> ——Polaris是超算，浏览器不是其真实部署形态，A100列只测native。
+> **现行任务书是 `docs/a100-followup.md`（v2）**，本文档仅保留E1/E5的
+> 环境与协议细节供参照。
+
 > 你在一台配备 **NVIDIA A100（40GB）** 的Linux机器上（Argonne Polaris）。
 > 本文档是完整任务书；环境搭建细节（Apptainer+Chrome、传输、probe）见
 > `docs/polaris-runbook.md`。逐条执行，**每个实验完成后立刻写结果文档**。
