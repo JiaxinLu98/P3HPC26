@@ -1,0 +1,90 @@
+num of sm 108 num of thread per block 1024
+using 18446744073709551615 as empty hash entry
+Input assign rows: 362799
+reversing assign ... 
+Input dereference rows: 1147612
+reversing dereference ... 
+Build hash table time: 0.0142182
+ memory alloc time: 0.000505856 ; Join time: 0.0123263 ; merge full time: 0.000842752 ; rebuild full time: 0.00375296 ; rebuild delta time: 0.00283648 ; set diff time: 0.00155398
+Rebuild relation detail time : rebuild rel sort time: 0 ; rebuild rel unique time: 0 ; rebuild rel index time: 0.00449946
+init scc time: 0.0270838
+init scc time (chono): 27
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ memory alloc time: 1.18026 ; Join time: 1.44439 ; merge full time: 0.159121 ; rebuild full time: 0.488189 ; rebuild delta time: 0.0793497 ; set diff time: 0.318154
+Rebuild relation detail time : rebuild rel sort time: 0 ; rebuild rel unique time: 0 ; rebuild rel index time: 0.319259
+analysis scc time: 5.95606
+analysis scc time (chono): 5956
+value_flow_2__1_2 full size: 1365306
+value_flow_2__2_1 full size: 1365306
+memory_alias_2__1_2 full size: 88905342
+memory_alias_2__2_1 full size: 88905342
+value_alias_2__1_2 full size: 234237608
+join detail: 
+compute size time:  0.0957297
+reduce + scan time: 0.0540908
+fetch result time:  0.215352
+sort time:          1.04995
+build index time:   0
+merge time:         0.0212695
+unique time:        0.13481
