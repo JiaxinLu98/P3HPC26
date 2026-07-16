@@ -1,0 +1,37 @@
+#!/bin/bash
+#PBS -N e3_wg_sweep
+#PBS -A dist_relational_alg
+#PBS -q debug
+#PBS -l select=1:system=polaris
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=home
+#PBS -j oe
+#PBS -o /home/jiaxin98/P3HPC26/results/pbs/e3_wg_sweep.out
+
+# E3: wg sweep replication — wg=64|128|256 x {hash, bs}, linux V1, 2+5 each.
+set -u
+cd /home/jiaxin98/P3HPC26
+
+export CUDA_VISIBLE_DEVICES=0
+export TMPDIR=/tmp
+export CHROME_PATH=$(echo $HOME/chrome/chrome/linux-*/chrome-linux64/chrome)
+export CHROME_FLAGS="--use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-dev-shm-usage"
+
+echo "===== e3 start: $(date) on $(hostname) ====="
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader | head -1
+
+(npx webpack serve --port 8080 >/tmp/serve.log 2>&1 &)
+for i in $(seq 1 60); do
+    code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/ || true)
+    [ "$code" = "200" ] && break
+    sleep 2
+done
+echo "dev server http_code=$code"
+[ "$code" != "200" ] && { echo "SERVER FAILED"; tail -50 /tmp/serve.log; exit 1; }
+
+for variant in 'v1&wg=64' 'v1&wg=128' 'v1&wg=256' 'v1&join=bs&wg=64' 'v1&join=bs&wg=128' 'v1&join=bs&wg=256'; do
+    echo "===== bench linux [$variant] $(date) ====="
+    node tools/bench.js linux "$variant" 2 5 60 600
+    echo "exit=$? for [$variant]"
+done
+echo "===== e3 end: $(date) ====="

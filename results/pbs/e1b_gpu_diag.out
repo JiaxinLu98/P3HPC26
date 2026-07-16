@@ -1,0 +1,70 @@
+===== e1b start: Thu Jul 16 06:40:24 PM UTC 2026 on x3205c0s19b0n0 =====
+NVIDIA A100-SXM4-40GB, 570.124.06
+===== [1] wgpu-native adapter test (toy) =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+code: measure-v1 native V0 (frozen kernels)
+dataset: toy
+backendType: 6 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+adapter: NVIDIA A100-SXM4-40GB | 570.124.06
+subgroup size (assumed, no v24 C-API query): 32
+maxBufferSize: 18446744073709551615, maxWorkgroupStorage: 49152
+features: timestamp-query=1 subgroups=1, subgroupSize=32
+pipelines ready
+---
+Input assign rows: 40
+Input dereference rows: 40
+fixpoint reached after 3 iterations
+init scc time: 32.1 ms
+fixpoint reached after 5 iterations
+analysis scc time: 264.8 ms
+---
+assign_2__2_1 full size: 23
+dereference_2__1_2 full size: 24
+value_flow_2__1_2 full size: 57
+value_flow_2__2_1 full size: 57
+memory_alias_2__1_2 full size: 42
+memory_alias_2__2_1 full size: 42
+value_alias_2__1_2 full size: 114
+end-to-end time: 297.0 ms
+host-device protocol: submits=349 waits=345 readbacks=110
+CORRECTNESS: PASS
+cspa_native exit=0
+===== [2] chrome://gpu dump (current flags) =====
+===== [3] flag combos vs adapter line =====
+dev server http_code=200
+----- combo [baseline]: --use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-dev-shm-usage  env:  -----
+[console +6.068s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:0-1
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,1)
+[console +6.069s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:2-7
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,3)
+[console +6.069s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:8-17
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,9)
+----- combo [use-vulkan-native]: --use-vulkan=native --use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-vulkan-surface --disable-dev-shm-usage  env:  -----
+[console +5.850s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:0-1
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,1)
+[console +5.850s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:2-7
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,3)
+[console +5.850s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:8-17
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,9)
+----- combo [ignore-blocklist]: --use-vulkan=native --use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-vulkan-surface --ignore-gpu-blocklist --disable-gpu-driver-bug-workarounds --disable-dev-shm-usage  env:  -----
+[console +5.807s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:0-1
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,1)
+[console +5.808s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:2-7
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,3)
+[console +5.808s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:8-17
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,9)
+----- combo [icd-env]: --use-vulkan=native --use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-vulkan-surface --disable-dev-shm-usage  env: VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.x86_64.json -----
+[console +5.809s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:0-1
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,1)
+[console +5.810s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:2-7
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,3)
+[console +5.810s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:8-17
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,9)
+----- combo [angle-only]: --use-angle=vulkan --enable-unsafe-webgpu --disable-dev-shm-usage  env:  -----
+[console +5.747s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:0-1
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,1)
+[console +5.747s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:2-7
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,3)
+[console +5.747s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:8-17
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,9)
+----- combo [vulkan-loader-debug]: --use-vulkan=native --enable-features=Vulkan,WebGPU --disable-vulkan-surface --enable-logging=stderr --v=1 --disable-dev-shm-usage  env: VK_LOADER_DEBUG=error,warn -----

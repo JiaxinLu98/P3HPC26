@@ -1,0 +1,191 @@
+===== E1 probe job start: Thu Jul 16 06:29:49 PM UTC 2026 on x3001c0s1b1n0 =====
+
+===== host =====
+x3001c0s1b1n0
+Linux 6.4.0-150600.23.109-default x86_64
+PRETTY_NAME="SUSE Linux Enterprise Server 15 SP6"
+ldd (GNU libc) 2.38
+
+===== GPU / driver =====
+NVIDIA A100-SXM4-40GB, 570.124.06, 40960 MiB
+NVIDIA A100-SXM4-40GB, 570.124.06, 40960 MiB
+NVIDIA A100-SXM4-40GB, 570.124.06, 40960 MiB
+NVIDIA A100-SXM4-40GB, 570.124.06, 40960 MiB
+
+===== Vulkan ICD (THE gating check — all WebGPU paths need it) =====
+nvidia_icd.x86_64.json
+libvulkan not in ldconfig
+vulkaninfo not installed (ICD file check above is authoritative)
+VERDICT: NVIDIA Vulkan ICD PRESENT
+
+===== Deno (Path A) =====
+deno not found. Install (login node, has internet):
+  curl -fsSL https://deno.land/install.sh | sh   # lands in ~/.deno/bin
+
+===== Apptainer / Chrome (Path B) =====
+apptainer/singularity not found (try: module load apptainer)
+no system chrome (expected; use the container)
+
+===== Node / build tools =====
+v22.22.2
+git version 2.51.0
+cmake version 4.3.0
+Build cuda_12.9.r12.9/compiler.35813241_0
+
+===== verdict summary =====
+1. Vulkan ICD present?      -> gates Path A and B entirely
+2. deno subgroups: true?    -> Path A viable (engine runs as-is via thin shim)
+3. apptainer available?     -> Path B viable (browser-on-A100 data point)
+4. nvcc available?          -> CUDA gdlog baseline viable regardless
+===== chrome version =====
+Google Chrome for Testing 151.0.7922.34 
+===== starting dev server =====
+dev server http_code=200 after 5 tries
+===== toy correctness gate: v0 =====
+/home/jiaxin98/P3HPC26/node_modules/@puppeteer/browsers/lib/cjs/launch.js:350
+                reject(new Error([
+                       ^
+
+Error: Failed to launch the browser process:  Code: null
+
+stderr:
+[641795:641795:0716/183012.562837:FATAL:chrome/browser/process_singleton_posix.cc:313] Socket path too long: /var/tmp/pbs.7259219.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/org.chromium.Chromium.SDSe0j/SingletonSocket.
+[0716/183012.564469:ERROR:third_party/crashpad/crashpad/snapshot/elf/elf_dynamic_array_reader.h:64] tag not found
+[0716/183012.571803:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq: No such file or directory (2)
+[0716/183012.571830:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq: No such file or directory (2)
+Received signal 6
+#0 0x55645f9ff6f3 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x69f56f2)
+#1 0x5564644770e4 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0xb46d0e3)
+#2 0x146985e42980 (/lib64/libc.so.6+0x5797f)
+#3 0x146985e93e7c (/lib64/libc.so.6+0xa8e7b)
+#4 0xb3d064a959708d00 <unknown>
+#5 0x55645c9e9507 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x39df506)
+#6 0x55646446eea5 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0xb464ea4)
+#7 0x556464431e3d (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0xb427e3c)
+#8 0x556464431dce (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0xb427dcd)
+#9 0x55645f6902a8 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x66862a7)
+#10 0x55645eca5eb9 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x5c9beb8)
+#11 0x55645e6a9496 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x569f495)
+#12 0x55645f707e33 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x66fde32)
+#13 0x55645f707de4 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x66fdde3)
+#14 0x55645f12178b (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x611778a)
+#15 0x55645f120aa3 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x6116aa2)
+#16 0x55645f11cba6 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x6112ba5)
+#17 0x55645f11c1ce (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x61121cd)
+#18 0x55645f11b8a5 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x61118a4)
+#19 0x146985e2beec (/lib64/libc.so.6+0x40eeb)
+  r8: 00001e900005829a  r9: 0000000000000001 r10: 0000000000000008 r11: 0000000000000246
+ r12: 00007fff61869fd8 r13: 0000000000000006 r14: 00000000000000da r15: 00007fff6186a500
+  di: 000000000009cb03  si: 000000000009cb03  bp: 0000146985c0b340  bx: 000000000009cb03
+  dx: 0000000000000006  ax: 0000000000000000  cx: 0000146985e93e7c  sp: 00007fff61869e60
+  ip: 0000146985e93e7c efl: 0000000000000246 cgf: 002b000000000033 erf: 0000000000000000
+ trp: 0000000000000000 msk: 0000000000000000 cr2: 0000000000000000
+[end of stack trace]
+
+TROUBLESHOOTING: https://pptr.dev/troubleshooting
+
+    at ChildProcess.onClose (/home/jiaxin98/P3HPC26/node_modules/@puppeteer/browsers/lib/cjs/launch.js:350:24)
+    at ChildProcess.emit (node:events:531:35)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+
+Node.js v22.22.2
+toy v0 exit=1
+===== toy correctness gate: v1 full knobs =====
+/home/jiaxin98/P3HPC26/node_modules/@puppeteer/browsers/lib/cjs/launch.js:350
+                reject(new Error([
+                       ^
+
+Error: Failed to launch the browser process:  Code: null
+
+stderr:
+[641926:641926:0716/183017.343175:FATAL:chrome/browser/process_singleton_posix.cc:313] Socket path too long: /var/tmp/pbs.7259219.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/org.chromium.Chromium.y5TZAf/SingletonSocket.
+[0716/183017.344776:ERROR:third_party/crashpad/crashpad/snapshot/elf/elf_dynamic_array_reader.h:64] tag not found
+[0716/183017.352077:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq: No such file or directory (2)
+[0716/183017.352107:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq: No such file or directory (2)
+Received signal 6
+#0 0x55c6e99da6f3 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x69f56f2)
+#1 0x55c6ee4520e4 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0xb46d0e3)
+#2 0x152a76a42980 (/lib64/libc.so.6+0x5797f)
+#3 0x152a76a93e7c (/lib64/libc.so.6+0xa8e7b)
+#4 0x82b2cbfc7c4d5800 <unknown>
+#5 0x55c6e69c4507 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x39df506)
+#6 0x55c6ee449ea5 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0xb464ea4)
+#7 0x55c6ee40ce3d (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0xb427e3c)
+#8 0x55c6ee40cdce (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0xb427dcd)
+#9 0x55c6e966b2a8 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x66862a7)
+#10 0x55c6e8c80eb9 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x5c9beb8)
+#11 0x55c6e8684496 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x569f495)
+#12 0x55c6e96e2e33 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x66fde32)
+#13 0x55c6e96e2de4 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x66fdde3)
+#14 0x55c6e90fc78b (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x611778a)
+#15 0x55c6e90fbaa3 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x6116aa2)
+#16 0x55c6e90f7ba6 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x6112ba5)
+#17 0x55c6e90f71ce (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x61121cd)
+#18 0x55c6e90f68a5 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x61118a4)
+#19 0x152a76a2beec (/lib64/libc.so.6+0x40eeb)
+  r8: 000010b80005829a  r9: 0000000000000001 r10: 0000000000000008 r11: 0000000000000246
+ r12: 00007ffc137f7468 r13: 0000000000000006 r14: 00000000000000da r15: 00007ffc137f7990
+  di: 000000000009cb86  si: 000000000009cb86  bp: 0000152a7620c340  bx: 000000000009cb86
+  dx: 0000000000000006  ax: 0000000000000000  cx: 0000152a76a93e7c  sp: 00007ffc137f72f0
+  ip: 0000152a76a93e7c efl: 0000000000000246 cgf: 002b000000000033 erf: 0000000000000000
+ trp: 0000000000000000 msk: 0000000000000000 cr2: 0000000000000000
+[end of stack trace]
+
+TROUBLESHOOTING: https://pptr.dev/troubleshooting
+
+    at ChildProcess.onClose (/home/jiaxin98/P3HPC26/node_modules/@puppeteer/browsers/lib/cjs/launch.js:350:24)
+    at ChildProcess.emit (node:events:531:35)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+
+Node.js v22.22.2
+toy v1 exit=1
+===== toy correctness gate: v2+knobs =====
+/home/jiaxin98/P3HPC26/node_modules/@puppeteer/browsers/lib/cjs/launch.js:350
+                reject(new Error([
+                       ^
+
+Error: Failed to launch the browser process:  Code: null
+
+stderr:
+[642203:642203:0716/183022.101948:FATAL:chrome/browser/process_singleton_posix.cc:313] Socket path too long: /var/tmp/pbs.7259219.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/org.chromium.Chromium.ITLeFQ/SingletonSocket.
+[0716/183022.103798:ERROR:third_party/crashpad/crashpad/snapshot/elf/elf_dynamic_array_reader.h:64] tag not found
+[0716/183022.110555:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq: No such file or directory (2)
+[0716/183022.110584:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq: No such file or directory (2)
+Received signal 6
+#0 0x563c06afd6f3 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x69f56f2)
+#1 0x563c0b5750e4 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0xb46d0e3)
+#2 0x151d5a442980 (/lib64/libc.so.6+0x5797f)
+#3 0x151d5a493e7c (/lib64/libc.so.6+0xa8e7b)
+#4 0x809a1ce66d783400 <unknown>
+#5 0x563c03ae7507 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x39df506)
+#6 0x563c0b56cea5 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0xb464ea4)
+#7 0x563c0b52fe3d (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0xb427e3c)
+#8 0x563c0b52fdce (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0xb427dcd)
+#9 0x563c0678e2a8 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x66862a7)
+#10 0x563c05da3eb9 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x5c9beb8)
+#11 0x563c057a7496 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x569f495)
+#12 0x563c06805e33 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x66fde32)
+#13 0x563c06805de4 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x66fdde3)
+#14 0x563c0621f78b (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x611778a)
+#15 0x563c0621eaa3 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x6116aa2)
+#16 0x563c0621aba6 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x6112ba5)
+#17 0x563c0621a1ce (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x61121cd)
+#18 0x563c062198a5 (/home/jiaxin98/chrome/chrome/linux-151.0.7922.34/chrome-linux64/chrome+0x61118a4)
+#19 0x151d5a42beec (/lib64/libc.so.6+0x40eeb)
+  r8: 000015580005829a  r9: 0000000000000001 r10: 0000000000000008 r11: 0000000000000246
+ r12: 00007ffefbda0528 r13: 0000000000000006 r14: 00000000000000da r15: 00007ffefbda0a50
+  di: 000000000009cc9b  si: 000000000009cc9b  bp: 0000151d5a810340  bx: 000000000009cc9b
+  dx: 0000000000000006  ax: 0000000000000000  cx: 0000151d5a493e7c  sp: 00007ffefbda03b0
+  ip: 0000151d5a493e7c efl: 0000000000000246 cgf: 002b000000000033 erf: 0000000000000000
+ trp: 0000000000000000 msk: 0000000000000000 cr2: 0000000000000000
+[end of stack trace]
+
+TROUBLESHOOTING: https://pptr.dev/troubleshooting
+
+    at ChildProcess.onClose (/home/jiaxin98/P3HPC26/node_modules/@puppeteer/browsers/lib/cjs/launch.js:350:24)
+    at ChildProcess.emit (node:events:531:35)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+
+Node.js v22.22.2
+toy v2 exit=1
+===== E1 probe job end: Thu Jul 16 06:30:22 PM UTC 2026 =====

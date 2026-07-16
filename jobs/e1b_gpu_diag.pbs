@@ -1,0 +1,61 @@
+#!/bin/bash
+#PBS -N e1b_gpu_diag
+#PBS -A dist_relational_alg
+#PBS -q debug
+#PBS -l select=1:system=polaris
+#PBS -l walltime=00:30:00
+#PBS -l filesystems=home
+#PBS -j oe
+#PBS -o /home/jiaxin98/P3HPC26/results/pbs/e1b_gpu_diag.out
+
+# E1b: why did Chrome land on SwiftShader? Test the Vulkan stack bottom-up:
+# 1) wgpu-native (cspa_native) — Vulkan without Chrome;
+# 2) chrome://gpu dump; 3) chrome flag combos, grepping the adapter line.
+set -u
+cd /home/jiaxin98/P3HPC26
+
+export CUDA_VISIBLE_DEVICES=0
+export TMPDIR=/tmp
+export CHROME_PATH=$(echo $HOME/chrome/chrome/linux-*/chrome-linux64/chrome)
+
+echo "===== e1b start: $(date) on $(hostname) ====="
+nvidia-smi --query-gpu=name,driver_version --format=csv,noheader | head -1
+
+echo "===== [1] wgpu-native adapter test (toy) ====="
+cd native/build
+timeout 300 ./cspa_native toy ../../public/data/cspa 2>&1 | head -30
+echo "cspa_native exit=$?"
+cd /home/jiaxin98/P3HPC26
+
+echo "===== [2] chrome://gpu dump (current flags) ====="
+"$CHROME_PATH" --headless=new --no-sandbox --disable-dev-shm-usage \
+  --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU --use-angle=vulkan \
+  --dump-dom chrome://gpu 2>/dev/null | \
+  sed -n 's/<[^>]*>//g;p' | grep -iE "vulkan|webgpu|gl_renderer|angle|swiftshader|device" | sort -u | head -40
+
+echo "===== [3] flag combos vs adapter line ====="
+(npx webpack serve --port 8080 >/tmp/serve.log 2>&1 &)
+for i in $(seq 1 60); do
+    code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/ || true)
+    [ "$code" = "200" ] && break
+    sleep 2
+done
+echo "dev server http_code=$code"
+
+try_flags() {
+    local name="$1"; shift
+    local flags="$1"; shift
+    local envs="${1:-}"
+    echo "----- combo [$name]: $flags  env: $envs -----"
+    env $envs CHROME_FLAGS="$flags" node tools/smoke_test.js toy 120 v0 2>&1 | \
+        grep -E "adapter:|subgroupSize|CORRECTNESS|pageerror|ERROR" | head -6
+}
+
+try_flags baseline "--use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-dev-shm-usage"
+try_flags use-vulkan-native "--use-vulkan=native --use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-vulkan-surface --disable-dev-shm-usage"
+try_flags ignore-blocklist "--use-vulkan=native --use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-vulkan-surface --ignore-gpu-blocklist --disable-gpu-driver-bug-workarounds --disable-dev-shm-usage"
+try_flags icd-env "--use-vulkan=native --use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-vulkan-surface --disable-dev-shm-usage" "VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.x86_64.json"
+try_flags angle-only "--use-angle=vulkan --enable-unsafe-webgpu --disable-dev-shm-usage"
+try_flags vulkan-loader-debug "--use-vulkan=native --enable-features=Vulkan,WebGPU --disable-vulkan-surface --enable-logging=stderr --v=1 --disable-dev-shm-usage" "VK_LOADER_DEBUG=error,warn"
+
+echo "===== e1b end: $(date) ====="

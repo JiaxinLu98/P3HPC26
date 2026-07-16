@@ -1,0 +1,38 @@
+#!/bin/bash
+#PBS -N e2b_matrix
+#PBS -A dist_relational_alg
+#PBS -q debug
+#PBS -l select=1:system=polaris
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=home
+#PBS -j oe
+#PBS -o /home/jiaxin98/P3HPC26/results/pbs/e2b_matrix.out
+
+# E2 part B: configs 5-8 (V1+fused / V1 all-knobs / plain V2 / V2+knobs).
+# Plain V2 is THE pre-registered hypothesis config (no 6GB inversion on 40GB).
+set -u
+cd /home/jiaxin98/P3HPC26
+
+export CUDA_VISIBLE_DEVICES=0
+export TMPDIR=/tmp
+export CHROME_PATH=$(echo $HOME/chrome/chrome/linux-*/chrome-linux64/chrome)
+export CHROME_FLAGS="--use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-dev-shm-usage"
+
+echo "===== e2b start: $(date) on $(hostname) ====="
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader | head -1
+
+(npx webpack serve --port 8080 >/tmp/serve.log 2>&1 &)
+for i in $(seq 1 60); do
+    code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/ || true)
+    [ "$code" = "200" ] && break
+    sleep 2
+done
+echo "dev server http_code=$code"
+[ "$code" != "200" ] && { echo "SERVER FAILED"; tail -50 /tmp/serve.log; exit 1; }
+
+for variant in 'v1&fused=1' 'v1&join=bs&fused=1&sortbits=auto' 'v2&pool=27262976' 'v2&join=bs&fused=1&sortbits=auto&pool=27262976'; do
+    echo "===== bench linux [$variant] $(date) ====="
+    node tools/bench.js linux "$variant" 2 5 60 600
+    echo "exit=$? for [$variant]"
+done
+echo "===== e2b end: $(date) ====="

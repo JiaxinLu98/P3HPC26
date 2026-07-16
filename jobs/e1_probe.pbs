@@ -1,0 +1,50 @@
+#!/bin/bash
+#PBS -N e1_probe
+#PBS -A dist_relational_alg
+#PBS -q debug
+#PBS -l select=1:system=polaris
+#PBS -l walltime=00:30:00
+#PBS -l filesystems=home
+#PBS -j oe
+#PBS -o /home/jiaxin98/P3HPC26/results/pbs/e1_probe.out
+
+# E1: environment probe + toy correctness gate on an A100 compute node.
+set -u
+cd /home/jiaxin98/P3HPC26
+
+export CUDA_VISIBLE_DEVICES=0
+# PBS sets TMPDIR to a very long /var/tmp/pbs.<jobid>... path; Chrome's
+# SingletonSocket is a unix socket (108-char limit) inside TMPDIR -> FATAL.
+export TMPDIR=/tmp
+export CHROME_PATH=$(echo $HOME/chrome/chrome/linux-*/chrome-linux64/chrome)
+export CHROME_FLAGS="--use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-dev-shm-usage"
+
+echo "===== E1 probe job start: $(date) on $(hostname) ====="
+bash tools/polaris_probe.sh
+
+echo "===== chrome version ====="
+"$CHROME_PATH" --version --no-sandbox --headless=new 2>&1 | head -2
+
+echo "===== starting dev server ====="
+(npx webpack serve --port 8080 >/tmp/serve.log 2>&1 &)
+for i in $(seq 1 60); do
+    code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/ || true)
+    [ "$code" = "200" ] && break
+    sleep 2
+done
+echo "dev server http_code=$code after ${i} tries"
+[ "$code" != "200" ] && { echo "SERVER FAILED"; tail -50 /tmp/serve.log; exit 1; }
+
+echo "===== toy correctness gate: v0 ====="
+node tools/smoke_test.js toy 180 v0
+echo "toy v0 exit=$?"
+
+echo "===== toy correctness gate: v1 full knobs ====="
+node tools/smoke_test.js toy 180 'v1&join=bs&fused=1&sortbits=auto'
+echo "toy v1 exit=$?"
+
+echo "===== toy correctness gate: v2+knobs ====="
+node tools/smoke_test.js toy 240 'v2&join=bs&fused=1&sortbits=auto'
+echo "toy v2 exit=$?"
+
+echo "===== E1 probe job end: $(date) ====="
