@@ -1,0 +1,388 @@
+[console +5.798s] [webpack-dev-server] Server started: Hot Module Replacement enabled, Live Reloading enabled, Progress disabled, Overlay enabled.
+[console +5.799s] [HMR] Waiting for update signal from WDS...
+[console +5.807s] [webpack-dev-server] Errors while compiling. Reload prevented.
+[console +5.807s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:0-1
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,1)
+      TS1127: Invalid character.
+[console +5.807s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:2-7
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,3)
+      TS1005: ';' expected.
+[console +5.807s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:8-17
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,9)
+      TS1434: Unexpected keyword or identifier.
+[console +5.808s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:24-26
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,25)
+      TS1434: Unexpected keyword or identifier.
+[console +5.808s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:27-30
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,28)
+      TS1434: Unexpected keyword or identifier.
+[console +5.808s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:0-1
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,1)
+      TS1127: Invalid character.
+[console +5.808s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:2-11
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,3)
+      TS1005: ';' expected.
+[console +5.808s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:12-16
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,13)
+      TS1434: Unexpected keyword or identifier.
+[console +5.809s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:21-29
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,22)
+      TS1005: '(' expected.
+[console +5.809s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:30-39
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,31)
+      TS1005: ';' expected.
+[console +5.809s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:40-52
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,41)
+      TS1005: ';' expected.
+[console +5.809s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:53-63
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,54)
+      TS1005: ')' expected.
+[console +5.809s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:68-79
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,69)
+      TS1005: '(' expected.
+[console +5.809s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:80
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,81)
+      TS1003: Identifier expected.
+[console +5.809s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:80
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,81)
+      TS1109: Expression expected.
+[console +5.810s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 3:0
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(3,1)
+      TS1005: ')' expected.
+[console +5.810s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 3:0
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(3,1)
+      TS1005: ';' expected.
+[console +5.810s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:2-7
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,3)
+      TS2304: Cannot find name 'CMAKE'.
+[console +5.810s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:8-17
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,9)
+      TS2304: Cannot find name 'generated'.
+[console +5.810s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:24-26
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,25)
+      TS2304: Cannot find name 'DO'.
+[console +5.810s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:27-30
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,28)
+      TS2304: Cannot find name 'NOT'.
+[console +5.810s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:31-35
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,32)
+      TS2304: Cannot find name 'EDIT'.
+[console +5.811s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:2-11
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,3)
+      TS2304: Cannot find name 'Timestamp'.
+[console +5.811s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:12-16
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,13)
+      TS2552: Cannot find name 'file'. Did you mean 'File'?
+[console +5.811s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:21-29
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,22)
+      TS2304: Cannot find name 'compiler'.
+[console +5.811s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:30-39
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,31)
+      TS2304: Cannot find name 'generated'.
+[console +5.811s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:40-52
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,41)
+      TS2304: Cannot find name 'dependencies'.
+[console +5.811s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:53-63
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,54)
+      TS2304: Cannot find name 'management'.
+[console +5.811s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 2:68-79
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(2,69)
+      TS2304: Cannot find name 'cspa_native'.
+[console +5.812s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:0-1
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,1)
+      TS1127: Invalid character.
+[console +5.812s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:2-7
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,3)
+      TS1005: ';' expected.
+[console +5.812s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:8-17
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,9)
+      TS1434: Unexpected keyword or identifier.
+[console +5.812s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:24-26
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,25)
+      TS1434: Unexpected keyword or identifier.
+[console +5.812s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:27-30
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,28)
+      TS1434: Unexpected keyword or identifier.
+[console +5.812s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:0-1
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,1)
+      TS1127: Invalid character.
+[console +5.812s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:2-11
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,3)
+      TS1005: ';' expected.
+[console +5.812s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:12-16
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,13)
+      TS1434: Unexpected keyword or identifier.
+[console +5.812s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:21-27
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,22)
+      TS1005: '(' expected.
+[console +5.812s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:28-36
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,29)
+      TS1005: ';' expected.
+[console +5.813s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:37-49
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,38)
+      TS1005: ';' expected.
+[console +5.813s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:50-60
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,51)
+      TS1005: ')' expected.
+[console +5.813s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:65-71
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,66)
+      TS1005: '(' expected.
+[console +5.813s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:81
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,82)
+      TS1003: Identifier expected.
+[console +5.813s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:81
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,82)
+      TS1109: Expression expected.
+[console +5.813s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 3:0
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(3,1)
+      TS1005: ')' expected.
+[console +5.813s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 3:0
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(3,1)
+      TS1005: ';' expected.
+[console +5.813s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:2-7
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,3)
+      TS2304: Cannot find name 'CMAKE'.
+[console +5.813s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:8-17
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,9)
+      TS2304: Cannot find name 'generated'.
+[console +5.814s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:24-26
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,25)
+      TS2304: Cannot find name 'DO'.
+[console +5.814s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:27-30
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,28)
+      TS2304: Cannot find name 'NOT'.
+[console +5.814s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 1:31-35
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(1,32)
+      TS2304: Cannot find name 'EDIT'.
+[console +5.814s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:2-11
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,3)
+      TS2304: Cannot find name 'Timestamp'.
+[console +5.814s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:12-16
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,13)
+      TS2304: Cannot find name 'file'.
+[console +5.814s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:21-27
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,22)
+      TS2304: Cannot find name 'custom'.
+[console +5.814s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:28-36
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,29)
+      TS2304: Cannot find name 'commands'.
+[console +5.814s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:37-49
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,38)
+      TS2304: Cannot find name 'dependencies'.
+[console +5.814s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:50-60
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,51)
+      TS2304: Cannot find name 'management'.
+[console +5.814s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:65-71
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,66)
+      TS2304: Cannot find name 'webgpu'.
+[console +5.815s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts 2:72-80
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/webgpu-subbuild/CMakeFiles/webgpu-populate.dir/compiler_depend.ts(2,73)
+      TS2304: Cannot find name 'populate'.
+[console +5.815s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:0-1
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,1)
+      TS1127: Invalid character.
+[console +5.815s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:2-7
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,3)
+      TS1005: ';' expected.
+[console +5.815s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:8-17
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,9)
+      TS1434: Unexpected keyword or identifier.
+[console +5.815s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:24-26
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,25)
+      TS1434: Unexpected keyword or identifier.
+[console +5.815s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:27-30
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,28)
+      TS1434: Unexpected keyword or identifier.
+[console +5.815s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:0-1
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,1)
+      TS1127: Invalid character.
+[console +5.815s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:2-11
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,3)
+      TS1005: ';' expected.
+[console +5.815s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:12-16
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,13)
+      TS1434: Unexpected keyword or identifier.
+[console +5.815s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:21-27
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,22)
+      TS1005: '(' expected.
+[console +5.815s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:28-36
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,29)
+      TS1005: ';' expected.
+[console +5.816s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:37-49
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,38)
+      TS1005: ';' expected.
+[console +5.816s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:50-60
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,51)
+      TS1005: ')' expected.
+[console +5.816s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:65-69
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,66)
+      TS1005: '(' expected.
+[console +5.816s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:100
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,101)
+      TS1003: Identifier expected.
+[console +5.816s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:100
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,101)
+      TS1109: Expression expected.
+[console +5.816s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 3:0
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(3,1)
+      TS1005: ')' expected.
+[console +5.817s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 3:0
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(3,1)
+      TS1005: ';' expected.
+[console +5.817s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:2-7
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,3)
+      TS2304: Cannot find name 'CMAKE'.
+[console +5.817s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:8-17
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,9)
+      TS2304: Cannot find name 'generated'.
+[console +5.817s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:24-26
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,25)
+      TS2304: Cannot find name 'DO'.
+[console +5.817s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:27-30
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,28)
+      TS2304: Cannot find name 'NOT'.
+[console +5.817s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 1:31-35
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(1,32)
+      TS2304: Cannot find name 'EDIT'.
+[console +5.817s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:2-11
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,3)
+      TS2304: Cannot find name 'Timestamp'.
+[console +5.817s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:12-16
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,13)
+      TS2304: Cannot find name 'file'.
+[console +5.817s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:21-27
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,22)
+      TS2304: Cannot find name 'custom'.
+[console +5.817s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:28-36
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,29)
+      TS2304: Cannot find name 'commands'.
+[console +5.818s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:37-49
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,38)
+      TS2304: Cannot find name 'dependencies'.
+[console +5.818s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:50-60
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,51)
+      TS2304: Cannot find name 'management'.
+[console +5.818s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:65-69
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,66)
+      TS2304: Cannot find name 'wgpu'.
+[console +5.818s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:70-75
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,71)
+      TS2304: Cannot find name 'linux'.
+[console +5.818s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:76-82
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,77)
+      TS2304: Cannot find name 'x86_64'.
+[console +5.818s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:83-90
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,84)
+      TS2304: Cannot find name 'release'.
+[console +5.818s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts 2:91-99
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/_deps/wgpu-linux-x86_64-release-subbuild/CMakeFiles/wgpu-linux-x86_64-release-populate.dir/compiler_depend.ts(2,92)
+      TS2304: Cannot find name 'populate'.
+[console +5.821s] Failed to load resource: the server responded with a status of 404 (Not Found)
+[console +5.956s] code: measure-v1 (frozen 2026-07-15)
+[console +5.956s] date: 2026-07-16T21:42:53.176Z
+[console +5.956s] userAgent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36
+[console +5.957s] adapter: vendor=nvidia architecture=ampere device= description=
+[console +5.957s] subgroupSize: min=32 max=32
+[console +5.957s] features: subgroups, timestamp-query
+[console +5.957s] maxStorageBufferBindingSize: 2147483644
+[console +5.957s] maxBufferSize: 4294967292
+[console +5.957s] dataset: postgresql
+[console +5.957s] variant: v0
+[console +5.957s] ---
+[console +7.163s] sortBits: 32 (dataset max id 5203418)
+[console +7.164s] joinMode: hash
+[console +7.164s] joinWg: 256
+[console +7.164s] fused: 0
+[console +7.164s] soa: 0
+[console +7.167s] Input assign rows: 1209597
+[console +7.168s] Input dereference rows: 3468946
+[console +7.694s] fixpoint reached after 3 iterations
+[console +7.695s] init scc time: 195.5 ms
+[console +36.958s] fixpoint reached after 34 iterations
+[console +36.960s] analysis scc time: 29263.7 ms
+[console +36.960s] assign_2__2_1 full size: 1209597
+[console +36.960s] dereference_2__1_2 full size: 3468946
+[console +36.960s] value_flow_2__1_2 full size: 3712452
+[console +36.960s] value_flow_2__2_1 full size: 3712452
+[console +36.960s] memory_alias_2__1_2 full size: 89475479
+[console +36.961s] memory_alias_2__2_1 full size: 89475479
+[console +36.961s] value_alias_2__1_2 full size: 223793861
+[console +36.961s] ---
+[console +36.961s] end-to-end time: 29791.5 ms
+[console +36.961s] iterations: init=3 analysis=34
+[console +36.961s] host-device protocol: submits=5092 waits=5092 readbacks=1509
+[console +36.962s] peak tracked GPU memory: 10.84 GB
+[console +36.962s] === join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-full                  |   6468.300 |    890.487 |    5577.813 |    142
+join:compute-size               |   4879.800 |     74.734 |    4805.066 |    318
+lie:index-full                  |   3759.200 |    164.505 |    3594.695 |    110
+lie:set-diff                    |   3197.300 |    392.023 |    2805.277 |    141
+join:fetch-result               |   2524.500 |     70.956 |    2453.544 |    299
+lie:rebuild-delta               |   2056.000 |     19.189 |    2036.811 |    142
+join:unique                     |   1838.700 |     32.366 |    1806.334 |    261
+join:sort                       |   1334.300 |    318.502 |    1015.798 |    261
+join:reduce-scan                |   1453.300 |     39.841 |    1413.459 |    318
+join:merge                      |   1404.200 |     77.083 |    1327.117 |    115
+copy:project                    |    265.300 |      2.801 |     262.499 |     62
+load:sort                       |    242.000 |      4.822 |     237.178 |      3
+join:build-index                |    186.800 |      4.895 |     181.905 |     55
+load:unique                     |     28.100 |      0.555 |      27.545 |      3
+lie:init-delta                  |     15.100 |      1.880 |      13.220 |      4
+load:index                      |     12.600 |      2.421 |      10.179 |      3
+===== #log =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-16T21:42:53.176Z
+userAgent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36
+adapter: vendor=nvidia architecture=ampere device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 2147483644
+maxBufferSize: 4294967292
+dataset: postgresql
+variant: v0
+---
+sortBits: 32 (dataset max id 5203418)
+joinMode: hash
+joinWg: 256
+fused: 0
+soa: 0
+Input assign rows: 1209597
+Input dereference rows: 3468946
+fixpoint reached after 3 iterations
+init scc time: 195.5 ms
+fixpoint reached after 34 iterations
+analysis scc time: 29263.7 ms
+assign_2__2_1 full size: 1209597
+dereference_2__1_2 full size: 3468946
+value_flow_2__1_2 full size: 3712452
+value_flow_2__2_1 full size: 3712452
+memory_alias_2__1_2 full size: 89475479
+memory_alias_2__2_1 full size: 89475479
+value_alias_2__1_2 full size: 223793861
+---
+end-to-end time: 29791.5 ms
+iterations: init=3 analysis=34
+host-device protocol: submits=5092 waits=5092 readbacks=1509
+peak tracked GPU memory: 10.84 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-full                  |   6468.300 |    890.487 |    5577.813 |    142
+join:compute-size               |   4879.800 |     74.734 |    4805.066 |    318
+lie:index-full                  |   3759.200 |    164.505 |    3594.695 |    110
+lie:set-diff                    |   3197.300 |    392.023 |    2805.277 |    141
+join:fetch-result               |   2524.500 |     70.956 |    2453.544 |    299
+lie:rebuild-delta               |   2056.000 |     19.189 |    2036.811 |    142
+join:unique                     |   1838.700 |     32.366 |    1806.334 |    261
+join:sort                       |   1334.300 |    318.502 |    1015.798 |    261
+join:reduce-scan                |   1453.300 |     39.841 |    1413.459 |    318
+join:merge                      |   1404.200 |     77.083 |    1327.117 |    115
+copy:project                    |    265.300 |      2.801 |     262.499 |     62
+load:sort                       |    242.000 |      4.822 |     237.178 |      3
+join:build-index                |    186.800 |      4.895 |     181.905 |     55
+load:unique                     |     28.100 |      0.555 |      27.545 |      3
+lie:init-delta                  |     15.100 |      1.880 |      13.220 |      4
+load:index                      |     12.600 |      2.421 |      10.179 |      3
+
