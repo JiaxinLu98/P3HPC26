@@ -9,3 +9,4 @@ tools/raw/
 tools/cspa_souffle
 # Native build tree (CMake + fetched wgpu-native)
 native/build*/
+__pycache__/

@@ -31,7 +31,7 @@ const variant = process.argv[4] ?? 'v0';
         ],
     });
     const page = await browser.newPage();
-    page.on('console', msg => console.log('[console]', msg.text()));
+    page.on('console', msg => console.log(`[console +${(performance.now() / 1000).toFixed(3)}s]`, msg.text()));
     page.on('pageerror', err => console.log('[pageerror]', err.message));
 
     if (process.env.LIE_DEBUG) {

@@ -1,0 +1,174 @@
+[console +1.030s] [webpack-dev-server] Server started: Hot Module Replacement enabled, Live Reloading enabled, Progress disabled, Overlay enabled.
+[console +1.032s] [HMR] Waiting for update signal from WDS...
+[console +1.045s] Failed to load resource: the server responded with a status of 404 (Not Found)
+[console +1.081s] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127
+[console +1.567s] code: measure-v1 (frozen 2026-07-15)
+[console +1.567s] date: 2026-07-16T05:57:03.217Z
+[console +1.567s] userAgent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+[console +1.568s] adapter: vendor=nvidia architecture=ampere device= description=
+[console +1.568s] subgroupSize: min=32 max=128
+[console +1.569s] features: subgroups, timestamp-query
+[console +1.569s] maxStorageBufferBindingSize: 2147483644
+[console +1.570s] maxBufferSize: 2147483648
+[console +1.570s] dataset: linux
+[console +1.570s] variant: v0
+[console +1.570s] ---
+[console +6.048s] sortBits: 32 (dataset max id 11254433)
+[console +6.048s] joinMode: hash
+[console +6.048s] joinWg: 256
+[console +6.048s] fused: 0
+[console +6.048s] soa: 0
+[console +6.051s] Input assign rows: 1981259
+[console +6.051s] Input dereference rows: 7502956
+[console +7.704s] iter 1: value_flow_2__1_2=Δ5062637/F5062637 value_flow_2__2_1=Δ0/F0 memory_alias_2__1_2=Δ3081534/F3081534 memory_alias_2__2_1=Δ0/F0 | mem=0.60GB peak=0.60GB
+[console +7.836s] iter 2: value_flow_2__1_2=Δ0/F5062637 value_flow_2__2_1=Δ5062637/F5062637 memory_alias_2__1_2=Δ0/F3081534 memory_alias_2__2_1=Δ3081534/F3081534 | mem=0.75GB peak=0.75GB
+[console +7.837s] iter 3: value_flow_2__1_2=Δ0/F5062637 value_flow_2__2_1=Δ0/F5062637 memory_alias_2__1_2=Δ0/F3081534 memory_alias_2__2_1=Δ0/F3081534 | mem=0.60GB peak=0.75GB
+[console +7.837s] fixpoint reached after 3 iterations
+[console +7.837s] init scc time: 349.3 ms
+[console +9.285s] iter 1: value_flow_2__1_2=Δ218436/F5281073 value_flow_2__2_1=Δ218436/F5281073 memory_alias_2__1_2=Δ0/F3081534 memory_alias_2__2_1=Δ0/F3081534 value_alias_2__1_2=Δ9615428/F9615428 | mem=0.86GB peak=1.69GB
+[console +10.010s] iter 2: value_flow_2__1_2=Δ22767/F5303840 value_flow_2__2_1=Δ22767/F5303840 memory_alias_2__1_2=Δ5910714/F8992248 memory_alias_2__2_1=Δ5910714/F8992248 value_alias_2__1_2=Δ472076/F10087504 | mem=1.12GB peak=1.69GB
+[console +10.795s] iter 3: value_flow_2__1_2=Δ146118/F5449958 value_flow_2__2_1=Δ146118/F5449958 memory_alias_2__1_2=Δ280712/F9272960 memory_alias_2__2_1=Δ280712/F9272960 value_alias_2__1_2=Δ11374512/F21462016 | mem=1.23GB peak=1.69GB
+[console +11.531s] iter 4: value_flow_2__1_2=Δ42817/F5492775 value_flow_2__2_1=Δ42817/F5492775 memory_alias_2__1_2=Δ3220622/F12493582 memory_alias_2__2_1=Δ3220622/F12493582 value_alias_2__1_2=Δ2765352/F24227368 | mem=1.31GB peak=1.87GB
+[console +12.196s] iter 5: value_flow_2__1_2=Δ11373/F5504148 value_flow_2__2_1=Δ11373/F5504148 memory_alias_2__1_2=Δ102017/F12595599 memory_alias_2__2_1=Δ102017/F12595599 value_alias_2__1_2=Δ3759440/F27986808 | mem=1.25GB peak=1.89GB
+[console +12.824s] iter 6: value_flow_2__1_2=Δ2636/F5506784 value_flow_2__2_1=Δ2636/F5506784 memory_alias_2__1_2=Δ583302/F13178901 memory_alias_2__2_1=Δ583302/F13178901 value_alias_2__1_2=Δ1156445/F29143253 | mem=1.25GB peak=1.94GB
+[console +13.422s] iter 7: value_flow_2__1_2=Δ566/F5507350 value_flow_2__2_1=Δ566/F5507350 memory_alias_2__1_2=Δ196144/F13375045 memory_alias_2__2_1=Δ196144/F13375045 value_alias_2__1_2=Δ1055196/F30198449 | mem=1.25GB peak=1.97GB
+[console +14.001s] iter 8: value_flow_2__1_2=Δ388/F5507738 value_flow_2__2_1=Δ388/F5507738 memory_alias_2__1_2=Δ217366/F13592411 memory_alias_2__2_1=Δ217366/F13592411 value_alias_2__1_2=Δ221481/F30419930 | mem=1.25GB peak=1.98GB
+[console +14.574s] iter 9: value_flow_2__1_2=Δ124/F5507862 value_flow_2__2_1=Δ124/F5507862 memory_alias_2__1_2=Δ75310/F13667721 memory_alias_2__2_1=Δ75310/F13667721 value_alias_2__1_2=Δ253577/F30673507 | mem=1.25GB peak=1.98GB
+[console +15.114s] iter 10: value_flow_2__1_2=Δ432/F5508294 value_flow_2__2_1=Δ432/F5508294 memory_alias_2__1_2=Δ53824/F13721545 memory_alias_2__2_1=Δ53824/F13721545 value_alias_2__1_2=Δ73487/F30746994 | mem=1.25GB peak=1.98GB
+[console +15.649s] iter 11: value_flow_2__1_2=Δ804/F5509098 value_flow_2__2_1=Δ804/F5509098 memory_alias_2__1_2=Δ15246/F13736791 memory_alias_2__2_1=Δ15246/F13736791 value_alias_2__1_2=Δ109227/F30856221 | mem=1.25GB peak=1.99GB
+[console +16.209s] iter 12: value_flow_2__1_2=Δ389/F5509487 value_flow_2__2_1=Δ389/F5509487 memory_alias_2__1_2=Δ21216/F13758007 memory_alias_2__2_1=Δ21216/F13758007 value_alias_2__1_2=Δ25514/F30881735 | mem=1.25GB peak=1.99GB
+[console +16.701s] iter 13: value_flow_2__1_2=Δ4/F5509491 value_flow_2__2_1=Δ4/F5509491 memory_alias_2__1_2=Δ5308/F13763315 memory_alias_2__2_1=Δ5308/F13763315 value_alias_2__1_2=Δ25083/F30906818 | mem=1.25GB peak=1.99GB
+[console +17.157s] iter 14: value_flow_2__1_2=Δ0/F5509491 value_flow_2__2_1=Δ0/F5509491 memory_alias_2__1_2=Δ5932/F13769247 memory_alias_2__2_1=Δ5932/F13769247 value_alias_2__1_2=Δ5686/F30912504 | mem=1.25GB peak=1.99GB
+[console +17.516s] iter 15: value_flow_2__1_2=Δ38/F5509529 value_flow_2__2_1=Δ38/F5509529 memory_alias_2__1_2=Δ1444/F13770691 memory_alias_2__2_1=Δ1444/F13770691 value_alias_2__1_2=Δ11766/F30924270 | mem=1.25GB peak=1.99GB
+[console +18.020s] iter 16: value_flow_2__1_2=Δ60/F5509589 value_flow_2__2_1=Δ60/F5509589 memory_alias_2__1_2=Δ3560/F13774251 memory_alias_2__2_1=Δ3560/F13774251 value_alias_2__1_2=Δ3451/F30927721 | mem=1.25GB peak=1.99GB
+[console +18.510s] iter 17: value_flow_2__1_2=Δ12/F5509601 value_flow_2__2_1=Δ12/F5509601 memory_alias_2__1_2=Δ664/F13774915 memory_alias_2__2_1=Δ664/F13774915 value_alias_2__1_2=Δ5324/F30933045 | mem=1.25GB peak=1.99GB
+[console +18.946s] iter 18: value_flow_2__1_2=Δ0/F5509601 value_flow_2__2_1=Δ0/F5509601 memory_alias_2__1_2=Δ1106/F13776021 memory_alias_2__2_1=Δ1106/F13776021 value_alias_2__1_2=Δ908/F30933953 | mem=1.25GB peak=1.99GB
+[console +19.183s] iter 19: value_flow_2__1_2=Δ0/F5509601 value_flow_2__2_1=Δ0/F5509601 memory_alias_2__1_2=Δ332/F13776353 memory_alias_2__2_1=Δ332/F13776353 value_alias_2__1_2=Δ3420/F30937373 | mem=1.25GB peak=1.99GB
+[console +19.524s] iter 20: value_flow_2__1_2=Δ12/F5509613 value_flow_2__2_1=Δ12/F5509613 memory_alias_2__1_2=Δ1202/F13777555 memory_alias_2__2_1=Δ1202/F13777555 value_alias_2__1_2=Δ12/F30937385 | mem=1.25GB peak=1.99GB
+[console +20.065s] iter 21: value_flow_2__1_2=Δ20/F5509633 value_flow_2__2_1=Δ20/F5509633 memory_alias_2__1_2=Δ2/F13777557 memory_alias_2__2_1=Δ2/F13777557 value_alias_2__1_2=Δ318/F30937703 | mem=1.25GB peak=1.99GB
+[console +20.530s] iter 22: value_flow_2__1_2=Δ2/F5509635 value_flow_2__2_1=Δ2/F5509635 memory_alias_2__1_2=Δ18/F13777575 memory_alias_2__2_1=Δ18/F13777575 value_alias_2__1_2=Δ212/F30937915 | mem=1.25GB peak=1.99GB
+[console +20.970s] iter 23: value_flow_2__1_2=Δ0/F5509635 value_flow_2__2_1=Δ0/F5509635 memory_alias_2__1_2=Δ8/F13777583 memory_alias_2__2_1=Δ8/F13777583 value_alias_2__1_2=Δ80/F30937995 | mem=1.25GB peak=1.99GB
+[console +21.148s] iter 24: value_flow_2__1_2=Δ0/F5509635 value_flow_2__2_1=Δ0/F5509635 memory_alias_2__1_2=Δ30/F13777613 memory_alias_2__2_1=Δ30/F13777613 value_alias_2__1_2=Δ0/F30937995 | mem=1.25GB peak=1.99GB
+[console +21.370s] iter 25: value_flow_2__1_2=Δ4/F5509639 value_flow_2__2_1=Δ4/F5509639 memory_alias_2__1_2=Δ0/F13777613 memory_alias_2__2_1=Δ0/F13777613 value_alias_2__1_2=Δ40/F30938035 | mem=1.25GB peak=1.99GB
+[console +21.821s] iter 26: value_flow_2__1_2=Δ2/F5509641 value_flow_2__2_1=Δ2/F5509641 memory_alias_2__1_2=Δ12/F13777625 memory_alias_2__2_1=Δ12/F13777625 value_alias_2__1_2=Δ39/F30938074 | mem=1.25GB peak=1.99GB
+[console +22.117s] iter 27: value_flow_2__1_2=Δ0/F5509641 value_flow_2__2_1=Δ0/F5509641 memory_alias_2__1_2=Δ0/F13777625 memory_alias_2__2_1=Δ0/F13777625 value_alias_2__1_2=Δ32/F30938106 | mem=1.25GB peak=1.99GB
+[console +22.134s] iter 28: value_flow_2__1_2=Δ0/F5509641 value_flow_2__2_1=Δ0/F5509641 memory_alias_2__1_2=Δ0/F13777625 memory_alias_2__2_1=Δ0/F13777625 value_alias_2__1_2=Δ0/F30938106 | mem=1.25GB peak=1.99GB
+[console +22.135s] fixpoint reached after 28 iterations
+[console +22.135s] analysis scc time: 14298.0 ms
+[console +22.135s] assign_2__2_1 full size: 1981258
+[console +22.135s] dereference_2__1_2 full size: 7502955
+[console +22.135s] value_flow_2__1_2 full size: 5509641
+[console +22.135s] value_flow_2__2_1 full size: 5509641
+[console +22.135s] memory_alias_2__1_2 full size: 13777625
+[console +22.135s] memory_alias_2__2_1 full size: 13777625
+[console +22.135s] value_alias_2__1_2 full size: 30938106
+[console +22.135s] ---
+[console +22.135s] end-to-end time: 16083.8 ms
+[console +22.135s] iterations: init=3 analysis=28
+[console +22.135s] host-device protocol: submits=3440 waits=3440 readbacks=1157
+[console +22.135s] peak tracked GPU memory: 1.99 GB
+[console +22.138s] === join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-full                  |   2604.400 |    585.020 |    2019.380 |    120
+join:sort                       |   1704.600 |    934.733 |     769.867 |    228
+join:reduce-scan                |   2207.500 |     76.076 |    2131.424 |    282
+lie:set-diff                    |   1639.700 |    270.772 |    1368.928 |    123
+load:sort                       |   1223.100 |    389.862 |     833.238 |      3
+lie:index-full                  |    959.800 |    496.849 |     462.951 |     94
+join:unique                     |   1347.500 |     25.970 |    1321.530 |    228
+join:compute-size               |   1244.200 |     45.321 |    1198.879 |    282
+join:fetch-result               |   1190.300 |     46.223 |    1144.077 |    265
+join:merge                      |    967.000 |     54.666 |     912.334 |    100
+lie:rebuild-delta               |    365.100 |     33.974 |     331.126 |    120
+copy:project                    |    155.400 |      3.793 |     151.607 |     56
+join:build-index                |    148.900 |      8.386 |     140.514 |     49
+load:index                      |     65.900 |     45.907 |      19.993 |      3
+load:unique                     |     54.500 |      8.687 |      45.813 |      3
+lie:init-delta                  |     33.500 |     16.268 |      17.232 |      4
+===== #log =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-16T05:57:03.217Z
+userAgent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+adapter: vendor=nvidia architecture=ampere device= description=
+subgroupSize: min=32 max=128
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 2147483644
+maxBufferSize: 2147483648
+dataset: linux
+variant: v0
+---
+sortBits: 32 (dataset max id 11254433)
+joinMode: hash
+joinWg: 256
+fused: 0
+soa: 0
+Input assign rows: 1981259
+Input dereference rows: 7502956
+iter 1: value_flow_2__1_2=Δ5062637/F5062637 value_flow_2__2_1=Δ0/F0 memory_alias_2__1_2=Δ3081534/F3081534 memory_alias_2__2_1=Δ0/F0 | mem=0.60GB peak=0.60GB
+iter 2: value_flow_2__1_2=Δ0/F5062637 value_flow_2__2_1=Δ5062637/F5062637 memory_alias_2__1_2=Δ0/F3081534 memory_alias_2__2_1=Δ3081534/F3081534 | mem=0.75GB peak=0.75GB
+iter 3: value_flow_2__1_2=Δ0/F5062637 value_flow_2__2_1=Δ0/F5062637 memory_alias_2__1_2=Δ0/F3081534 memory_alias_2__2_1=Δ0/F3081534 | mem=0.60GB peak=0.75GB
+fixpoint reached after 3 iterations
+init scc time: 349.3 ms
+iter 1: value_flow_2__1_2=Δ218436/F5281073 value_flow_2__2_1=Δ218436/F5281073 memory_alias_2__1_2=Δ0/F3081534 memory_alias_2__2_1=Δ0/F3081534 value_alias_2__1_2=Δ9615428/F9615428 | mem=0.86GB peak=1.69GB
+iter 2: value_flow_2__1_2=Δ22767/F5303840 value_flow_2__2_1=Δ22767/F5303840 memory_alias_2__1_2=Δ5910714/F8992248 memory_alias_2__2_1=Δ5910714/F8992248 value_alias_2__1_2=Δ472076/F10087504 | mem=1.12GB peak=1.69GB
+iter 3: value_flow_2__1_2=Δ146118/F5449958 value_flow_2__2_1=Δ146118/F5449958 memory_alias_2__1_2=Δ280712/F9272960 memory_alias_2__2_1=Δ280712/F9272960 value_alias_2__1_2=Δ11374512/F21462016 | mem=1.23GB peak=1.69GB
+iter 4: value_flow_2__1_2=Δ42817/F5492775 value_flow_2__2_1=Δ42817/F5492775 memory_alias_2__1_2=Δ3220622/F12493582 memory_alias_2__2_1=Δ3220622/F12493582 value_alias_2__1_2=Δ2765352/F24227368 | mem=1.31GB peak=1.87GB
+iter 5: value_flow_2__1_2=Δ11373/F5504148 value_flow_2__2_1=Δ11373/F5504148 memory_alias_2__1_2=Δ102017/F12595599 memory_alias_2__2_1=Δ102017/F12595599 value_alias_2__1_2=Δ3759440/F27986808 | mem=1.25GB peak=1.89GB
+iter 6: value_flow_2__1_2=Δ2636/F5506784 value_flow_2__2_1=Δ2636/F5506784 memory_alias_2__1_2=Δ583302/F13178901 memory_alias_2__2_1=Δ583302/F13178901 value_alias_2__1_2=Δ1156445/F29143253 | mem=1.25GB peak=1.94GB
+iter 7: value_flow_2__1_2=Δ566/F5507350 value_flow_2__2_1=Δ566/F5507350 memory_alias_2__1_2=Δ196144/F13375045 memory_alias_2__2_1=Δ196144/F13375045 value_alias_2__1_2=Δ1055196/F30198449 | mem=1.25GB peak=1.97GB
+iter 8: value_flow_2__1_2=Δ388/F5507738 value_flow_2__2_1=Δ388/F5507738 memory_alias_2__1_2=Δ217366/F13592411 memory_alias_2__2_1=Δ217366/F13592411 value_alias_2__1_2=Δ221481/F30419930 | mem=1.25GB peak=1.98GB
+iter 9: value_flow_2__1_2=Δ124/F5507862 value_flow_2__2_1=Δ124/F5507862 memory_alias_2__1_2=Δ75310/F13667721 memory_alias_2__2_1=Δ75310/F13667721 value_alias_2__1_2=Δ253577/F30673507 | mem=1.25GB peak=1.98GB
+iter 10: value_flow_2__1_2=Δ432/F5508294 value_flow_2__2_1=Δ432/F5508294 memory_alias_2__1_2=Δ53824/F13721545 memory_alias_2__2_1=Δ53824/F13721545 value_alias_2__1_2=Δ73487/F30746994 | mem=1.25GB peak=1.98GB
+iter 11: value_flow_2__1_2=Δ804/F5509098 value_flow_2__2_1=Δ804/F5509098 memory_alias_2__1_2=Δ15246/F13736791 memory_alias_2__2_1=Δ15246/F13736791 value_alias_2__1_2=Δ109227/F30856221 | mem=1.25GB peak=1.99GB
+iter 12: value_flow_2__1_2=Δ389/F5509487 value_flow_2__2_1=Δ389/F5509487 memory_alias_2__1_2=Δ21216/F13758007 memory_alias_2__2_1=Δ21216/F13758007 value_alias_2__1_2=Δ25514/F30881735 | mem=1.25GB peak=1.99GB
+iter 13: value_flow_2__1_2=Δ4/F5509491 value_flow_2__2_1=Δ4/F5509491 memory_alias_2__1_2=Δ5308/F13763315 memory_alias_2__2_1=Δ5308/F13763315 value_alias_2__1_2=Δ25083/F30906818 | mem=1.25GB peak=1.99GB
+iter 14: value_flow_2__1_2=Δ0/F5509491 value_flow_2__2_1=Δ0/F5509491 memory_alias_2__1_2=Δ5932/F13769247 memory_alias_2__2_1=Δ5932/F13769247 value_alias_2__1_2=Δ5686/F30912504 | mem=1.25GB peak=1.99GB
+iter 15: value_flow_2__1_2=Δ38/F5509529 value_flow_2__2_1=Δ38/F5509529 memory_alias_2__1_2=Δ1444/F13770691 memory_alias_2__2_1=Δ1444/F13770691 value_alias_2__1_2=Δ11766/F30924270 | mem=1.25GB peak=1.99GB
+iter 16: value_flow_2__1_2=Δ60/F5509589 value_flow_2__2_1=Δ60/F5509589 memory_alias_2__1_2=Δ3560/F13774251 memory_alias_2__2_1=Δ3560/F13774251 value_alias_2__1_2=Δ3451/F30927721 | mem=1.25GB peak=1.99GB
+iter 17: value_flow_2__1_2=Δ12/F5509601 value_flow_2__2_1=Δ12/F5509601 memory_alias_2__1_2=Δ664/F13774915 memory_alias_2__2_1=Δ664/F13774915 value_alias_2__1_2=Δ5324/F30933045 | mem=1.25GB peak=1.99GB
+iter 18: value_flow_2__1_2=Δ0/F5509601 value_flow_2__2_1=Δ0/F5509601 memory_alias_2__1_2=Δ1106/F13776021 memory_alias_2__2_1=Δ1106/F13776021 value_alias_2__1_2=Δ908/F30933953 | mem=1.25GB peak=1.99GB
+iter 19: value_flow_2__1_2=Δ0/F5509601 value_flow_2__2_1=Δ0/F5509601 memory_alias_2__1_2=Δ332/F13776353 memory_alias_2__2_1=Δ332/F13776353 value_alias_2__1_2=Δ3420/F30937373 | mem=1.25GB peak=1.99GB
+iter 20: value_flow_2__1_2=Δ12/F5509613 value_flow_2__2_1=Δ12/F5509613 memory_alias_2__1_2=Δ1202/F13777555 memory_alias_2__2_1=Δ1202/F13777555 value_alias_2__1_2=Δ12/F30937385 | mem=1.25GB peak=1.99GB
+iter 21: value_flow_2__1_2=Δ20/F5509633 value_flow_2__2_1=Δ20/F5509633 memory_alias_2__1_2=Δ2/F13777557 memory_alias_2__2_1=Δ2/F13777557 value_alias_2__1_2=Δ318/F30937703 | mem=1.25GB peak=1.99GB
+iter 22: value_flow_2__1_2=Δ2/F5509635 value_flow_2__2_1=Δ2/F5509635 memory_alias_2__1_2=Δ18/F13777575 memory_alias_2__2_1=Δ18/F13777575 value_alias_2__1_2=Δ212/F30937915 | mem=1.25GB peak=1.99GB
+iter 23: value_flow_2__1_2=Δ0/F5509635 value_flow_2__2_1=Δ0/F5509635 memory_alias_2__1_2=Δ8/F13777583 memory_alias_2__2_1=Δ8/F13777583 value_alias_2__1_2=Δ80/F30937995 | mem=1.25GB peak=1.99GB
+iter 24: value_flow_2__1_2=Δ0/F5509635 value_flow_2__2_1=Δ0/F5509635 memory_alias_2__1_2=Δ30/F13777613 memory_alias_2__2_1=Δ30/F13777613 value_alias_2__1_2=Δ0/F30937995 | mem=1.25GB peak=1.99GB
+iter 25: value_flow_2__1_2=Δ4/F5509639 value_flow_2__2_1=Δ4/F5509639 memory_alias_2__1_2=Δ0/F13777613 memory_alias_2__2_1=Δ0/F13777613 value_alias_2__1_2=Δ40/F30938035 | mem=1.25GB peak=1.99GB
+iter 26: value_flow_2__1_2=Δ2/F5509641 value_flow_2__2_1=Δ2/F5509641 memory_alias_2__1_2=Δ12/F13777625 memory_alias_2__2_1=Δ12/F13777625 value_alias_2__1_2=Δ39/F30938074 | mem=1.25GB peak=1.99GB
+iter 27: value_flow_2__1_2=Δ0/F5509641 value_flow_2__2_1=Δ0/F5509641 memory_alias_2__1_2=Δ0/F13777625 memory_alias_2__2_1=Δ0/F13777625 value_alias_2__1_2=Δ32/F30938106 | mem=1.25GB peak=1.99GB
+iter 28: value_flow_2__1_2=Δ0/F5509641 value_flow_2__2_1=Δ0/F5509641 memory_alias_2__1_2=Δ0/F13777625 memory_alias_2__2_1=Δ0/F13777625 value_alias_2__1_2=Δ0/F30938106 | mem=1.25GB peak=1.99GB
+fixpoint reached after 28 iterations
+analysis scc time: 14298.0 ms
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+---
+end-to-end time: 16083.8 ms
+iterations: init=3 analysis=28
+host-device protocol: submits=3440 waits=3440 readbacks=1157
+peak tracked GPU memory: 1.99 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-full                  |   2604.400 |    585.020 |    2019.380 |    120
+join:sort                       |   1704.600 |    934.733 |     769.867 |    228
+join:reduce-scan                |   2207.500 |     76.076 |    2131.424 |    282
+lie:set-diff                    |   1639.700 |    270.772 |    1368.928 |    123
+load:sort                       |   1223.100 |    389.862 |     833.238 |      3
+lie:index-full                  |    959.800 |    496.849 |     462.951 |     94
+join:unique                     |   1347.500 |     25.970 |    1321.530 |    228
+join:compute-size               |   1244.200 |     45.321 |    1198.879 |    282
+join:fetch-result               |   1190.300 |     46.223 |    1144.077 |    265
+join:merge                      |    967.000 |     54.666 |     912.334 |    100
+lie:rebuild-delta               |    365.100 |     33.974 |     331.126 |    120
+copy:project                    |    155.400 |      3.793 |     151.607 |     56
+join:build-index                |    148.900 |      8.386 |     140.514 |     49
+load:index                      |     65.900 |     45.907 |      19.993 |      3
+load:unique                     |     54.500 |      8.687 |      45.813 |      3
+lie:init-delta                  |     33.500 |     16.268 |      17.232 |      4
+

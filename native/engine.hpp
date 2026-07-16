@@ -6,6 +6,7 @@
 #include "primitives.hpp"
 #include <map>
 #include <algorithm>
+#include <chrono>
 #include <string>
 
 static constexpr double LOAD_FACTOR = 0.8;
@@ -363,6 +364,10 @@ struct LIE {
         Gpu& g = *ctx.g;
         for (auto* rel : updateRelations) copyContainer(ctx, rel->delta, rel->full);
 
+        // CSPA_ITER_LOG=1: per-iteration wall + delta sizes (mirrors the
+        // browser LIE_DEBUG record; used by the protocol-tax figure).
+        const bool iterLog = getenv("CSPA_ITER_LOG") != nullptr;
+        auto iterT0 = std::chrono::high_resolution_clock::now();
         int iteration = 0;
         while (true) {
             for (auto& op : raOps) {
@@ -421,6 +426,15 @@ struct LIE {
                 }
             }
             iteration++;
+            if (iterLog) {
+                auto now = std::chrono::high_resolution_clock::now();
+                printf("iter %d: wall=%.1fms", iteration,
+                    std::chrono::duration<double, std::milli>(now - iterT0).count());
+                for (auto* rel : updateRelations)
+                    printf(" %s.delta=%u", rel->name.c_str(), rel->delta.count);
+                printf("\n");
+                iterT0 = now;
+            }
             if (fixpoint) break;
         }
         return iteration;
