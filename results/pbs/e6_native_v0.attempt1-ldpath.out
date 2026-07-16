@@ -1,0 +1,26 @@
+===== e6 start: Thu Jul 16 06:52:17 PM UTC 2026 on x3204c0s1b0n0 =====
+NVIDIA A100-SXM4-40GB, 570.124.06, 40960 MiB
+===== native V0 linux warmup 1/2 Thu Jul 16 06:52:17 PM UTC 2026 =====
+./cspa_native: error while loading shared libraries: libwgpu_native.so: cannot open shared object file: No such file or directory
+exit=0
+===== native V0 linux warmup 2/2 Thu Jul 16 06:53:17 PM UTC 2026 =====
+./cspa_native: error while loading shared libraries: libwgpu_native.so: cannot open shared object file: No such file or directory
+exit=0
+===== native V0 linux run 1/5 Thu Jul 16 06:54:17 PM UTC 2026 =====
+./cspa_native: error while loading shared libraries: libwgpu_native.so: cannot open shared object file: No such file or directory
+exit=0
+===== native V0 linux run 2/5 Thu Jul 16 06:55:17 PM UTC 2026 =====
+./cspa_native: error while loading shared libraries: libwgpu_native.so: cannot open shared object file: No such file or directory
+exit=0
+===== native V0 linux run 3/5 Thu Jul 16 06:56:17 PM UTC 2026 =====
+./cspa_native: error while loading shared libraries: libwgpu_native.so: cannot open shared object file: No such file or directory
+exit=0
+===== native V0 linux run 4/5 Thu Jul 16 06:57:17 PM UTC 2026 =====
+./cspa_native: error while loading shared libraries: libwgpu_native.so: cannot open shared object file: No such file or directory
+exit=0
+===== native V0 linux run 5/5 Thu Jul 16 06:58:17 PM UTC 2026 =====
+./cspa_native: error while loading shared libraries: libwgpu_native.so: cannot open shared object file: No such file or directory
+exit=0
+===== native V0 linux CSPA_ITER_LOG run (delta-tax figure) Thu Jul 16 06:58:17 PM UTC 2026 =====
+exit=127
+===== e6 end: Thu Jul 16 06:59:17 PM UTC 2026 =====

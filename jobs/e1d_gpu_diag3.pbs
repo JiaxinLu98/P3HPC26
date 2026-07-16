@@ -1,0 +1,51 @@
+#!/bin/bash
+#PBS -N e1d_gpu_diag3
+#PBS -A dist_relational_alg
+#PBS -q debug-scaling
+#PBS -l select=1:system=polaris
+#PBS -l walltime=00:30:00
+#PBS -l filesystems=home
+#PBS -j oe
+#PBS -o /home/jiaxin98/P3HPC26/results/pbs/e1d_gpu_diag3.out
+
+# E1d: Chrome adapter diagnosis round 3 — the combos e1c never reached.
+# wgpu-native reaches the A100, so this is Chrome-side adapter selection only.
+set -u
+cd /home/jiaxin98/P3HPC26
+LOGD=/home/jiaxin98/P3HPC26/results/pbs/e1d_logs
+mkdir -p "$LOGD"
+
+export CUDA_VISIBLE_DEVICES=0
+export TMPDIR=/tmp
+export CHROME_PATH=$(echo $HOME/chrome/chrome/linux-*/chrome-linux64/chrome)
+
+echo "===== e1d start: $(date) on $(hostname) ====="
+nvidia-smi --query-gpu=name,driver_version --format=csv,noheader | head -1
+
+(npx webpack serve --port 8080 >/tmp/serve.log 2>&1 &)
+for i in $(seq 1 60); do
+    code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/ || true)
+    [ "$code" = "200" ] && break
+    sleep 2
+done
+echo "dev server http_code=$code"
+[ "$code" != "200" ] && { echo "SERVER FAILED"; tail -30 /tmp/serve.log; exit 1; }
+
+try_flags() {
+    local name="$1" flags="$2" envs="${3:-}"
+    echo "----- combo [$name] -----"
+    env $envs CHROME_FLAGS="$flags" node tools/smoke_test.js toy 120 v0 \
+        > "$LOGD/$name.log" 2>&1
+    echo "exit=$?"
+    grep -E "adapter:|subgroupSize:|CORRECTNESS" "$LOGD/$name.log" | grep -v console | head -4
+}
+
+try_flags full-native "--use-vulkan=native --use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-vulkan-surface --enable-gpu --disable-gpu-sandbox --ignore-gpu-blocklist --disable-gpu-driver-bug-workarounds --disable-dev-shm-usage"
+try_flags angle-default-vk "--use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan,WebGPU --disable-vulkan-surface --enable-gpu --disable-dev-shm-usage"
+try_flags vk-only-no-angle "--use-vulkan=native --enable-features=Vulkan,WebGPU --disable-vulkan-surface --disable-gpu-sandbox --disable-dev-shm-usage"
+try_flags loader-debug "--use-vulkan=native --use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-vulkan-surface --enable-gpu --disable-gpu-sandbox --enable-logging=stderr --v=2 --disable-dev-shm-usage" "VK_LOADER_DEBUG=all"
+
+echo "===== loader-debug: vulkan/icd/gpu-process lines ====="
+grep -iaE "icd|vkCreateInstance|vulkan.*(fail|error|unavail|disable)|swiftshader|InitializeVulkan|gpu process" "$LOGD/loader-debug.log" | grep -v "console" | head -50
+
+echo "===== e1d end: $(date) ====="
