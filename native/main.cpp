@@ -92,7 +92,12 @@ int main(int argc, char** argv) {
         numPasses = bits / 8;
         printf("sortBits: %d (dataset max id %u)\n", bits, maxId);
     }
-    uint32_t poolRows = dataset == "toy" ? (1u << 22) : 27262976u;
+    // Per-dataset pool defaults: max join total ×~1.1 (linux from RTX
+    // calibration; httpd/postgresql from A100 e4cal LIE_DEBUG 2026-07-16).
+    uint32_t poolRows = dataset == "toy"        ? (1u << 22)
+                      : dataset == "httpd"      ? 94371840u
+                      : dataset == "postgresql" ? 44040192u
+                      :                           27262976u;
     if (const char* env = getenv("CSPA_POOL")) poolRows = (uint32_t)strtoul(env, nullptr, 10);
 
     Ctx ctxV0;
@@ -109,6 +114,24 @@ int main(int argc, char** argv) {
                 { "memory_alias_2__1_2", 7400000u }, { "memory_alias_2__2_1", 7400000u },
                 { "value_alias_2__1_2", 12800000u },
                 { "tmp_rel_def", 1u << 24 }, { "tmp_rel_ma1", 1u << 24 }, { "tmp_rel_ma2", 1u << 24 },
+            };
+        } else if (dataset == "httpd") {
+            // A100 e4cal LIE_DEBUG peaks ×~1.1 (same source as app.ts):
+            // VA 46.54M, MA 18.73M, VF 0.90M; tmp join totals ≤29.5M → 2^25.
+            ctx2.newtCapInit = {
+                { "value_flow_2__1_2", 1000000u }, { "value_flow_2__2_1", 1000000u },
+                { "memory_alias_2__1_2", 20700000u }, { "memory_alias_2__2_1", 20700000u },
+                { "value_alias_2__1_2", 51200000u },
+                { "tmp_rel_def", 1u << 25 }, { "tmp_rel_ma1", 1u << 25 }, { "tmp_rel_ma2", 1u << 25 },
+            };
+        } else if (dataset == "postgresql") {
+            // A100 e4cal: VA 30.06M, MA 9.14M, VF 2.97M ×~1.1; tmp ≤16.3M
+            // → 2^25 (2^24 leaves <3% headroom).
+            ctx2.newtCapInit = {
+                { "value_flow_2__1_2", 3300000u }, { "value_flow_2__2_1", 3300000u },
+                { "memory_alias_2__1_2", 10100000u }, { "memory_alias_2__2_1", 10100000u },
+                { "value_alias_2__1_2", 33100000u },
+                { "tmp_rel_def", 1u << 25 }, { "tmp_rel_ma1", 1u << 25 }, { "tmp_rel_ma2", 1u << 25 },
             };
         } else if (dataset == "toy") {
             for (const char* nm : { "value_flow_2__1_2", "value_flow_2__2_1",
