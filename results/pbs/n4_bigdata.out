@@ -1,0 +1,104 @@
+===== n4 start: Thu Jul 16 10:48:54 PM UTC 2026 on x3004c0s37b1n0 =====
+NVIDIA A100-SXM4-40GB, 570.124.06, 40960 MiB
+===== [httpd] v2 calibration probe (iterlog) Thu Jul 16 10:48:54 PM UTC 2026 =====
+FATAL: V2 capacity overflow (flags=2: 1=pool 2=union 4=tmp)
+device limits: maxBufferSize=2147483648 maxStorageBufferBindingSize=2147483648
+pool: 27262976 rows
+probe exit=1
+[httpd] v2 probe FAILED gate — formal v2 runs SKIPPED (calibrate first)
+===== [postgresql] v2 calibration probe (iterlog) Thu Jul 16 10:49:57 PM UTC 2026 =====
+FATAL: V2 capacity overflow (flags=2: 1=pool 2=union 4=tmp)
+device limits: maxBufferSize=2147483648 maxStorageBufferBindingSize=2147483648
+pool: 27262976 rows
+probe exit=1
+[postgresql] v2 probe FAILED gate — formal v2 runs SKIPPED (calibrate first)
+===== n4 end: Thu Jul 16 10:50:58 PM UTC 2026 =====
+===== n4 start: Thu Jul 16 10:51:26 PM UTC 2026 on x3004c0s37b1n0 =====
+NVIDIA A100-SXM4-40GB, 570.124.06, 40960 MiB
+===== [httpd] v2 calibration probe (iterlog) Thu Jul 16 10:51:26 PM UTC 2026 =====
+FATAL: set-op scratch too small (a=58581614/126914491 b=120870943/99090432 out=58581614/188425185)
+device limits: maxBufferSize=2147483648 maxStorageBufferBindingSize=2147483648
+pool: 94371840 rows
+probe exit=1
+[httpd] v2 probe FAILED gate — formal v2 runs SKIPPED (calibrate first)
+===== [postgresql] v2 calibration probe (iterlog) Thu Jul 16 10:52:28 PM UTC 2026 =====
+FATAL: set-op scratch too small (a=33100000/55156700 b=52530190/46242202 out=33100000/89911700)
+device limits: maxBufferSize=2147483648 maxStorageBufferBindingSize=2147483648
+pool: 44040192 rows
+probe exit=1
+[postgresql] v2 probe FAILED gate — formal v2 runs SKIPPED (calibrate first)
+===== n4 end: Thu Jul 16 10:53:30 PM UTC 2026 =====
+===== n4 start: Thu Jul 16 10:55:09 PM UTC 2026 on x3005c0s31b1n0 =====
+NVIDIA A100-SXM4-40GB, 570.124.06, 40960 MiB
+===== [httpd] v2 calibration probe (iterlog) Thu Jul 16 10:55:09 PM UTC 2026 =====
+/var/spool/pbs/mom_priv/jobs/7259660.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 31: 1654371 Aborted                 CSPA_ITER_LOG=1 timeout 1800 ./cspa_native "$ds" "$DATA" v2 > "$OUT/$(date +%F)-native-v2-$ds-a100-iterlog.log" 2>&1
+probe exit=134
+[httpd] v2 probe FAILED gate — formal v2 runs SKIPPED (calibrate first)
+===== [postgresql] v2 calibration probe (iterlog) Thu Jul 16 10:56:14 PM UTC 2026 =====
+/var/spool/pbs/mom_priv/jobs/7259660.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 31: 1654838 Aborted                 CSPA_ITER_LOG=1 timeout 1800 ./cspa_native "$ds" "$DATA" v2 > "$OUT/$(date +%F)-native-v2-$ds-a100-iterlog.log" 2>&1
+probe exit=134
+grep: /home/jiaxin98/P3HPC26/results/bench/2026-07-16-native-v2-postgresql-a100-iterlog.log: No such file or directory
+[postgresql] v2 probe FAILED gate — formal v2 runs SKIPPED (calibrate first)
+===== n4 end: Thu Jul 16 10:57:19 PM UTC 2026 =====
+===== n4 start: Thu Jul 16 10:57:33 PM UTC 2026 on x3005c0s31b1n0 =====
+NVIDIA A100-SXM4-40GB, 570.124.06, 40960 MiB
+===== [httpd] v2 calibration probe (iterlog) Thu Jul 16 10:57:33 PM UTC 2026 =====
+/var/spool/pbs/mom_priv/jobs/7259663.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 31: 1656414 Aborted                 CSPA_ITER_LOG=1 timeout 1800 ./cspa_native "$ds" "$DATA" v2 > "$OUT/$(date +%F)-native-v2-$ds-a100-iterlog.log" 2>&1
+probe exit=134
+[httpd] v2 probe FAILED gate — formal v2 runs SKIPPED (calibrate first)
+===== [postgresql] v2 calibration probe (iterlog) Thu Jul 16 10:58:38 PM UTC 2026 =====
+/var/spool/pbs/mom_priv/jobs/7259663.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 31: 1656879 Aborted                 CSPA_ITER_LOG=1 timeout 1800 ./cspa_native "$ds" "$DATA" v2 > "$OUT/$(date +%F)-native-v2-$ds-a100-iterlog.log" 2>&1
+probe exit=134
+[postgresql] v2 probe FAILED gate — formal v2 runs SKIPPED (calibrate first)
+===== n4 end: Thu Jul 16 10:59:43 PM UTC 2026 =====
+===== n4 start: Thu Jul 16 11:00:49 PM UTC 2026 on x3005c0s1b1n0 =====
+NVIDIA A100-SXM4-40GB, 570.124.06, 40960 MiB
+===== [httpd] v2 calibration probe (iterlog) Thu Jul 16 11:00:50 PM UTC 2026 =====
+device limits: maxBufferSize=4294967296 maxStorageBufferBindingSize=2147483648
+FATAL: relation full container needs 271842306 rows (2.17 GB) — exceeds single storage binding limit 2147483648 (268435456 rows). Dataset beyond V2 single-binding capacity.
+pool: 94371840 rows
+probe exit=1
+[httpd] v2 probe FAILED gate — formal v2 runs SKIPPED (calibrate first)
+===== [postgresql] v2 calibration probe (iterlog) Thu Jul 16 11:01:55 PM UTC 2026 =====
+device limits: maxBufferSize=4294967296 maxStorageBufferBindingSize=2147483648
+pool: 44040192 rows
+analysis scc time: 4478.4 ms
+end-to-end time: 4571.9 ms
+CORRECTNESS: PASS
+probe exit=0
+===== native v2 postgresql warmup 1/2 Thu Jul 16 11:03:00 PM UTC 2026 =====
+analysis scc time: 4467.5 ms
+end-to-end time: 4561.3 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 postgresql warmup 2/2 Thu Jul 16 11:04:06 PM UTC 2026 =====
+analysis scc time: 4440.3 ms
+end-to-end time: 4534.9 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 postgresql run 1/5 Thu Jul 16 11:05:12 PM UTC 2026 =====
+analysis scc time: 4479.2 ms
+end-to-end time: 4573.3 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 postgresql run 2/5 Thu Jul 16 11:06:18 PM UTC 2026 =====
+analysis scc time: 4493.7 ms
+end-to-end time: 4587.5 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 postgresql run 3/5 Thu Jul 16 11:07:23 PM UTC 2026 =====
+analysis scc time: 4502.3 ms
+end-to-end time: 4595.2 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 postgresql run 4/5 Thu Jul 16 11:08:29 PM UTC 2026 =====
+analysis scc time: 4482.8 ms
+end-to-end time: 4576.3 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 postgresql run 5/5 Thu Jul 16 11:09:35 PM UTC 2026 =====
+analysis scc time: 4481.7 ms
+end-to-end time: 4575.1 ms
+CORRECTNESS: PASS
+exit=0
+===== n4 end: Thu Jul 16 11:10:41 PM UTC 2026 =====

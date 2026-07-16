@@ -1,0 +1,199 @@
+WARNING: Device-side CUDA Event completion trace is currently enabled.
+         This may increase runtime overhead and the likelihood of false
+         dependencies across CUDA Streams. If you wish to avoid this, please
+         disable the feature with --cuda-event-trace=false.
+num of sm 108 num of thread per block 1024
+using 18446744073709551615 as empty hash entry
+Input assign rows: 1981259
+reversing assign ... 
+Input dereference rows: 7502956
+reversing dereference ... 
+Build hash table time: 0.0452855
+ memory alloc time: 0.000615392 ; Join time: 0.0243121 ; merge full time: 0.00111523 ; rebuild full time: 0.00926275 ; rebuild delta time: 0.0074281 ; set diff time: 0.00265632
+Rebuild relation detail time : rebuild rel sort time: 0 ; rebuild rel unique time: 0 ; rebuild rel index time: 0.0132621
+init scc time: 0.0565213
+init scc time (chono): 56
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ memory alloc time: 0.0368278 ; Join time: 0.423949 ; merge full time: 0.0327845 ; rebuild full time: 0.0212067 ; rebuild delta time: 0.0271378 ; set diff time: 0.0694237
+Rebuild relation detail time : rebuild rel sort time: 0 ; rebuild rel unique time: 0 ; rebuild rel index time: 0.0305969
+analysis scc time: 0.85576
+analysis scc time (chono): 855
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+join detail: 
+compute size time:  0.0378004
+reduce + scan time: 0.0376047
+fetch result time:  0.0497306
+sort time:          0.167652
+build index time:   0
+merge time:         0.010971
+unique time:        0.0464923
+Collecting data...
+Generating '/tmp/nsys-report-0983.qdstrm'
+[1/8] [0%                          ] n5-cuda-gdlog-linux.nsys-rep[1/8] [0%                          ] n5-cuda-gdlog-linux.nsys-rep[1/8] [5%                          ] n5-cuda-gdlog-linux.nsys-rep[1/8] [5%                          ] n5-cuda-gdlog-linux.nsys-rep[1/8] [5%                          ] n5-cuda-gdlog-linux.nsys-rep[1/8] [8%                          ] n5-cuda-gdlog-linux.nsys-rep[1/8] [=16%                        ] n5-cuda-gdlog-linux.nsys-rep[1/8] [====25%                     ] n5-cuda-gdlog-linux.nsys-rep[1/8] [=======39%                  ] n5-cuda-gdlog-linux.nsys-rep[1/8] [===========53%              ] n5-cuda-gdlog-linux.nsys-rep[1/8] [================68%         ] n5-cuda-gdlog-linux.nsys-rep[1/8] [=================73%        ] n5-cuda-gdlog-linux.nsys-rep[1/8] [========================100%] n5-cuda-gdlog-linux.nsys-rep[1/8] [========================100%] n5-cuda-gdlog-linux.nsys-rep
+[2/8] [0%                          ] n5-cuda-gdlog-linux.sqlite[2/8] [1%                          ] n5-cuda-gdlog-linux.sqlite[2/8] [2%                          ] n5-cuda-gdlog-linux.sqlite[2/8] [3%                          ] n5-cuda-gdlog-linux.sqlite[2/8] [4%                          ] n5-cuda-gdlog-linux.sqlite[2/8] [5%                          ] n5-cuda-gdlog-linux.sqlite[2/8] [6%                          ] n5-cuda-gdlog-linux.sqlite[2/8] [7%                          ] n5-cuda-gdlog-linux.sqlite[2/8] [8%                          ] n5-cuda-gdlog-linux.sqlite[2/8] [9%                          ] n5-cuda-gdlog-linux.sqlite[2/8] [10%                         ] n5-cuda-gdlog-linux.sqlite[2/8] [11%                         ] n5-cuda-gdlog-linux.sqlite[2/8] [12%                         ] n5-cuda-gdlog-linux.sqlite[2/8] [13%                         ] n5-cuda-gdlog-linux.sqlite[2/8] [14%                         ] n5-cuda-gdlog-linux.sqlite[2/8] [=15%                        ] n5-cuda-gdlog-linux.sqlite[2/8] [=16%                        ] n5-cuda-gdlog-linux.sqlite[2/8] [=17%                        ] n5-cuda-gdlog-linux.sqlite[2/8] [==18%                       ] n5-cuda-gdlog-linux.sqlite[2/8] [==19%                       ] n5-cuda-gdlog-linux.sqlite[2/8] [==20%                       ] n5-cuda-gdlog-linux.sqlite[2/8] [==21%                       ] n5-cuda-gdlog-linux.sqlite[2/8] [===22%                      ] n5-cuda-gdlog-linux.sqlite[2/8] [===23%                      ] n5-cuda-gdlog-linux.sqlite[2/8] [===24%                      ] n5-cuda-gdlog-linux.sqlite[2/8] [====25%                     ] n5-cuda-gdlog-linux.sqlite[2/8] [====26%                     ] n5-cuda-gdlog-linux.sqlite[2/8] [====27%                     ] n5-cuda-gdlog-linux.sqlite[2/8] [====28%                     ] n5-cuda-gdlog-linux.sqlite[2/8] [=====29%                    ] n5-cuda-gdlog-linux.sqlite[2/8] [=====30%                    ] n5-cuda-gdlog-linux.sqlite[2/8] [=====31%                    ] n5-cuda-gdlog-linux.sqlite[2/8] [=====32%                    ] n5-cuda-gdlog-linux.sqlite[2/8] [======33%                   ] n5-cuda-gdlog-linux.sqlite[2/8] [======34%                   ] n5-cuda-gdlog-linux.sqlite[2/8] [======35%                   ] n5-cuda-gdlog-linux.sqlite[2/8] [=======36%                  ] n5-cuda-gdlog-linux.sqlite[2/8] [=======37%                  ] n5-cuda-gdlog-linux.sqlite[2/8] [=======38%                  ] n5-cuda-gdlog-linux.sqlite[2/8] [=======39%                  ] n5-cuda-gdlog-linux.sqlite[2/8] [========40%                 ] n5-cuda-gdlog-linux.sqlite[2/8] [========41%                 ] n5-cuda-gdlog-linux.sqlite[2/8] [========42%                 ] n5-cuda-gdlog-linux.sqlite[2/8] [=========43%                ] n5-cuda-gdlog-linux.sqlite[2/8] [=========44%                ] n5-cuda-gdlog-linux.sqlite[2/8] [=========45%                ] n5-cuda-gdlog-linux.sqlite[2/8] [=========46%                ] n5-cuda-gdlog-linux.sqlite[2/8] [==========47%               ] n5-cuda-gdlog-linux.sqlite[2/8] [==========48%               ] n5-cuda-gdlog-linux.sqlite[2/8] [==========49%               ] n5-cuda-gdlog-linux.sqlite[2/8] [===========50%              ] n5-cuda-gdlog-linux.sqlite[2/8] [===========51%              ] n5-cuda-gdlog-linux.sqlite[2/8] [===========52%              ] n5-cuda-gdlog-linux.sqlite[2/8] [===========53%              ] n5-cuda-gdlog-linux.sqlite[2/8] [============54%             ] n5-cuda-gdlog-linux.sqlite[2/8] [============55%             ] n5-cuda-gdlog-linux.sqlite[2/8] [============56%             ] n5-cuda-gdlog-linux.sqlite[2/8] [============57%             ] n5-cuda-gdlog-linux.sqlite[2/8] [=============58%            ] n5-cuda-gdlog-linux.sqlite[2/8] [=============59%            ] n5-cuda-gdlog-linux.sqlite[2/8] [=============60%            ] n5-cuda-gdlog-linux.sqlite[2/8] [==============61%           ] n5-cuda-gdlog-linux.sqlite[2/8] [==============62%           ] n5-cuda-gdlog-linux.sqlite[2/8] [==============63%           ] n5-cuda-gdlog-linux.sqlite[2/8] [==============64%           ] n5-cuda-gdlog-linux.sqlite[2/8] [===============65%          ] n5-cuda-gdlog-linux.sqlite[2/8] [===============66%          ] n5-cuda-gdlog-linux.sqlite[2/8] [===============67%          ] n5-cuda-gdlog-linux.sqlite[2/8] [================68%         ] n5-cuda-gdlog-linux.sqlite[2/8] [================69%         ] n5-cuda-gdlog-linux.sqlite[2/8] [================70%         ] n5-cuda-gdlog-linux.sqlite[2/8] [================71%         ] n5-cuda-gdlog-linux.sqlite[2/8] [=================72%        ] n5-cuda-gdlog-linux.sqlite[2/8] [=================73%        ] n5-cuda-gdlog-linux.sqlite[2/8] [=================74%        ] n5-cuda-gdlog-linux.sqlite[2/8] [==================75%       ] n5-cuda-gdlog-linux.sqlite[2/8] [==================76%       ] n5-cuda-gdlog-linux.sqlite[2/8] [==================77%       ] n5-cuda-gdlog-linux.sqlite[2/8] [==================78%       ] n5-cuda-gdlog-linux.sqlite[2/8] [===================79%      ] n5-cuda-gdlog-linux.sqlite[2/8] [===================80%      ] n5-cuda-gdlog-linux.sqlite[2/8] [===================81%      ] n5-cuda-gdlog-linux.sqlite[2/8] [===================82%      ] n5-cuda-gdlog-linux.sqlite[2/8] [====================83%     ] n5-cuda-gdlog-linux.sqlite[2/8] [====================84%     ] n5-cuda-gdlog-linux.sqlite[2/8] [====================85%     ] n5-cuda-gdlog-linux.sqlite[2/8] [=====================86%    ] n5-cuda-gdlog-linux.sqlite[2/8] [=====================87%    ] n5-cuda-gdlog-linux.sqlite[2/8] [=====================88%    ] n5-cuda-gdlog-linux.sqlite[2/8] [=====================89%    ] n5-cuda-gdlog-linux.sqlite[2/8] [======================90%   ] n5-cuda-gdlog-linux.sqlite[2/8] [======================91%   ] n5-cuda-gdlog-linux.sqlite[2/8] [======================92%   ] n5-cuda-gdlog-linux.sqlite[2/8] [=======================93%  ] n5-cuda-gdlog-linux.sqlite[2/8] [=======================94%  ] n5-cuda-gdlog-linux.sqlite[2/8] [=======================95%  ] n5-cuda-gdlog-linux.sqlite[2/8] [=======================96%  ] n5-cuda-gdlog-linux.sqlite[2/8] [========================97% ] n5-cuda-gdlog-linux.sqlite[2/8] [========================98% ] n5-cuda-gdlog-linux.sqlite[2/8] [========================99% ] n5-cuda-gdlog-linux.sqlite[2/8] [========================100%] n5-cuda-gdlog-linux.sqlite[2/8] [========================100%] n5-cuda-gdlog-linux.sqlite
+[3/8] Executing 'nvtx_sum' stats report
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)   Style               Range             
+ --------  ---------------  ---------  --------  --------  --------  --------  -----------  -------  ------------------------------
+    100.0        2,469,031        282   8,755.4   6,372.0     5,471    46,908      4,287.1  PushPop  CCCL:cub::DeviceReduce::Reduce
+
+[4/8] Executing 'osrt_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)      Med (ns)     Min (ns)   Max (ns)    StdDev (ns)            Name         
+ --------  ---------------  ---------  ------------  -------------  --------  -----------  ------------  ----------------------
+     63.1    7,059,352,902         83  85,052,444.6  100,146,705.0     2,444  148,587,649  35,221,688.5  poll                  
+     32.8    3,672,207,604     18,575     197,696.2        3,477.0     1,363   16,925,994     478,519.5  read                  
+      3.8      429,420,513      7,826      54,871.0       20,493.5     1,062   31,980,012     416,604.3  ioctl                 
+      0.0        5,328,633         49     108,747.6        9,788.0     5,901    4,056,308     577,914.5  mmap64                
+      0.0        4,794,051         68      70,500.8        5,450.0     2,275    1,490,903     227,874.5  fopen                 
+      0.0        2,175,171        374       5,816.0        4,543.0     2,053      355,356      18,277.3  munmap                
+      0.0        1,583,865         12     131,988.8       70,937.5    40,235      820,146     217,205.9  sem_timedwait         
+      0.0        1,238,464        217       5,707.2        4,559.0     2,435      124,804       8,766.9  mmap                  
+      0.0          924,204         60      15,403.4        2,129.0     1,082      403,997      69,806.8  fclose                
+      0.0          553,285          7      79,040.7        5,971.0     3,296      516,528     192,924.6  open                  
+      0.0          458,695         76       6,035.5        5,626.0     3,427       15,239       1,554.4  open64                
+      0.0          372,478          2     186,239.0      186,239.0   127,158      245,320      83,553.2  pthread_create        
+      0.0          370,213         37      10,005.8        8,415.0     1,463       69,851      10,418.5  fgets                 
+      0.0          230,680         72       3,203.9        3,421.5     1,032        9,207       1,408.5  fflush                
+      0.0          179,876          1     179,876.0      179,876.0   179,876      179,876           0.0  pthread_cond_wait     
+      0.0           83,447         10       8,344.7        7,018.0     5,971       17,924       3,572.5  getline               
+      0.0           70,102          4      17,525.5       12,037.5     1,724       44,303      20,244.7  stat                  
+      0.0           33,073         13       2,544.1        2,545.0     1,794        3,366         454.1  write                 
+      0.0           19,717          2       9,858.5        9,858.5     8,065       11,652       2,536.4  fread                 
+      0.0           18,796          8       2,349.5        1,522.5     1,082        5,410       1,819.9  fwrite                
+      0.0           18,134          2       9,067.0        9,067.0     6,933       11,201       3,017.9  socket                
+      0.0           17,993          3       5,997.7        6,542.0     3,466        7,985       2,308.2  pipe2                 
+      0.0           11,942          1      11,942.0       11,942.0    11,942       11,942           0.0  fstat                 
+      0.0           11,762          1      11,762.0       11,762.0    11,762       11,762           0.0  connect               
+      0.0            5,049          1       5,049.0        5,049.0     5,049        5,049           0.0  pthread_cond_broadcast
+      0.0            2,494          2       1,247.0        1,247.0     1,092        1,402         219.2  fcntl                 
+      0.0            1,813          1       1,813.0        1,813.0     1,813        1,813           0.0  bind                  
+      0.0            1,032          1       1,032.0        1,032.0     1,032        1,032           0.0  getentropy            
+
+[5/8] Executing 'cuda_api_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls  Avg (ns)   Med (ns)  Min (ns)   Max (ns)    StdDev (ns)           Name         
+ --------  ---------------  ---------  ---------  --------  --------  -----------  -----------  ----------------------
+     27.1      300,770,376      3,713   81,004.7  10,670.0     1,753    3,225,151    289,318.1  cudaDeviceSynchronize 
+     21.4      237,630,497      2,314  102,692.5   7,869.5       651   11,995,349    444,205.3  cudaStreamSynchronize 
+     16.2      179,554,417      2,020   88,888.3     441.0       261  178,188,765  3,964,633.0  cudaEventCreate       
+     11.8      130,700,471      4,771   27,394.8   3,797.0        60      318,075     47,382.4  cudaMalloc            
+     11.3      125,136,482      4,692   26,670.2   4,669.0       210      407,213     47,115.3  cudaFree              
+      3.7       41,077,854      1,186   34,635.6   6,322.0        60    8,890,112    364,201.6  cudaMemcpy            
+      2.7       29,463,209      6,596    4,466.8   3,396.0     2,515    4,209,595     51,861.9  cudaLaunchKernel      
+      1.7       18,868,838      6,064    3,111.6   2,845.0     2,295       50,034      1,129.0  cudaEventRecord       
+      1.7       18,521,050      2,892    6,404.2   6,242.0       842       18,114      1,043.1  cudaEventSynchronize  
+      1.1       12,055,265        774   15,575.3  14,943.0    12,474       34,214      2,207.0  cudaMemcpyAsync       
+      1.0       10,672,718      1,942    5,495.7   4,338.0       100       28,042      3,112.7  cudaMemset            
+      0.3        3,239,822        240   13,499.3  12,979.5     9,337       22,882      3,802.2  cudaMemGetInfo        
+      0.1          760,027      2,020      376.3     281.0       210        6,502        216.9  cudaEventDestroy      
+      0.0          121,057          6   20,176.2  16,391.0    13,185       34,705      8,514.0  cudaMemcpyFromSymbol  
+      0.0              751          1      751.0     751.0       751          751          0.0  cuModuleGetLoadingMode
+
+[6/8] Executing 'cuda_gpu_kern_sum' stats report
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)   Med (ns)   Min (ns)  Max (ns)   StdDev (ns)                                                  Name                                                
+ --------  ---------------  ---------  ---------  ---------  --------  ---------  -----------  ----------------------------------------------------------------------------------------------------
+     34.9      178,249,232        279  638,886.1   82,623.0     5,760  3,219,272    778,420.0  calculate_index_hash(GHashRelContainer *, tuple_indexed_less)                                       
+     10.7       54,416,943        128  425,132.4  350,253.0    67,871  1,285,174    295,916.6  void thrust::THRUST_200802_SM_800_NS::cuda_cub::core::_kernel_agent<thrust::THRUST_200802_SM_800_NS…
+      9.8       50,287,561        256  196,435.8   57,104.0    15,168  5,180,121    519,898.5  void cub::CUB_200802_SM_800::DeviceMergeSortBlockSortKernel<cub::CUB_200802_SM_800::detail::merge_s…
+      8.7       44,491,650        909   48,945.7   13,600.0     4,000    794,746     78,467.2  void cub::CUB_200802_SM_800::DeviceMergeSortMergeKernel<cub::CUB_200802_SM_800::detail::merge_sort:…
+      6.6       33,738,752        228  147,977.0   74,095.5     3,616  1,093,176    186,391.8  void cub::CUB_200802_SM_800::detail::merge::device_merge_kernel<cub::CUB_200802_SM_800::detail::mer…
+      6.3       32,401,208        282  114,897.9   32,608.0     6,655  1,888,402    232,224.2  get_join_result(GHashRelContainer *, GHashRelContainer *, int, void (*)(unsigned long *, unsigned l…
+      6.2       31,544,895        282  111,861.3   38,592.0     8,256  1,746,003    235,461.9  get_join_result_size(GHashRelContainer *, GHashRelContainer *, int, void (*)(unsigned long *, unsig…
+      4.3       22,085,481        909   24,296.5   17,504.0     4,032     85,023     13,687.1  void cub::CUB_200802_SM_800::DeviceMergeSortPartitionKernel<unsigned long **, long, tuple_indexed_l…
+      3.4       17,446,910        279   62,533.7    7,232.0     5,696    523,868     80,052.7  init_index_map(GHashRelContainer *)                                                                 
+      2.9       14,915,630        364   40,977.0    5,679.5     3,360    919,577    114,812.5  void thrust::THRUST_200802_SM_800_NS::cuda_cub::core::_kernel_agent<thrust::THRUST_200802_SM_800_NS…
+      1.9        9,455,453        245   38,593.7    5,664.0     5,120  1,027,448    100,785.6  flatten_tuples_raw_data(unsigned long **, unsigned long *, unsigned long long, int)                 
+      1.0        4,997,100        565    8,844.4    5,312.0     5,088    167,007     13,096.3  init_tuples_unsorted(unsigned long **, unsigned long *, int, unsigned long long)                    
+      1.0        4,895,067        228   21,469.6   17,056.0     1,664     79,039     18,721.4  void cub::CUB_200802_SM_800::detail::merge::device_partition_merge_path_kernel<cub::CUB_200802_SM_8…
+      0.9        4,549,725        128   35,544.7   30,927.5     2,560     83,264     19,027.2  void thrust::THRUST_200802_SM_800_NS::cuda_cub::core::_kernel_agent<thrust::THRUST_200802_SM_800_NS…
+      0.5        2,688,523        282    9,533.8    3,616.0     2,304    152,895     21,495.8  void cub::CUB_200802_SM_800::DeviceScanKernel<cub::CUB_200802_SM_800::detail::scan::policy_hub<unsi…
+      0.3        1,375,670         56   24,565.5    5,360.0     5,184    220,767     45,198.0  get_copy_result(unsigned long **, unsigned long *, int, unsigned long long, void (*)(unsigned long …
+      0.2        1,225,975        120   10,216.5    3,504.0     2,784     76,352     15,199.2  void cub::CUB_200802_SM_800::DeviceReduceKernel<cub::CUB_200802_SM_800::detail::reduce::policy_hub<…
+      0.1          663,741        364    1,823.5    1,728.0     1,568      3,040        288.8  void thrust::THRUST_200802_SM_800_NS::cuda_cub::core::_kernel_agent<thrust::THRUST_200802_SM_800_NS…
+      0.1          498,620        282    1,768.2    1,728.0     1,600      2,784        171.3  void cub::CUB_200802_SM_800::DeviceScanInitKernel<cub::CUB_200802_SM_800::ScanTileState<unsigned lo…
+      0.1          406,778        162    2,511.0    2,384.0     2,016      3,872        345.1  void cub::CUB_200802_SM_800::DeviceReduceSingleTileKernel<cub::CUB_200802_SM_800::detail::reduce::p…
+      0.1          347,294        120    2,894.1    2,592.0     2,080      5,568        749.7  void cub::CUB_200802_SM_800::DeviceReduceSingleTileKernel<cub::CUB_200802_SM_800::detail::reduce::p…
+      0.0          251,807        128    1,967.2    1,920.0     1,696      2,784        205.9  void thrust::THRUST_200802_SM_800_NS::cuda_cub::core::_kernel_agent<thrust::THRUST_200802_SM_800_NS…
+
+[7/8] Executing 'cuda_gpu_mem_time_sum' stats report
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)  Med (ns)  Min (ns)  Max (ns)   StdDev (ns)            Operation           
+ --------  ---------------  -----  --------  --------  --------  ---------  -----------  ------------------------------
+     51.4       27,479,536  1,917  14,334.7   2,080.0     1,216    414,813     36,301.4  [CUDA memset]                 
+     39.2       20,966,883    846  24,783.5   1,312.0     1,216  8,834,879    426,360.3  [CUDA memcpy Host-to-Device]  
+      6.2        3,292,393    330   9,976.9   1,984.0     1,728    147,295     23,702.0  [CUDA memcpy Device-to-Device]
+      3.3        1,762,706    780   2,259.9   2,144.0     1,920      4,640        441.6  [CUDA memcpy Device-to-Host]  
+
+[8/8] Executing 'cuda_gpu_mem_size_sum' stats report
+
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)            Operation           
+ ----------  -----  --------  --------  --------  --------  -----------  ------------------------------
+ 35,612.334  1,917    18.577     0.055     0.000   618.762       54.360  [CUDA memset]                 
+  1,796.659    330     5.444     0.017     0.000    92.603       16.071  [CUDA memcpy Device-to-Device]
+    271.862    846     0.321     0.000     0.000   120.047        5.933  [CUDA memcpy Host-to-Device]  
+      0.004    780     0.000     0.000     0.000     0.000        0.000  [CUDA memcpy Device-to-Host]  
+
+Generated:
+	/home/jiaxin98/P3HPC26/results/pbs/n5-cuda-gdlog-linux.nsys-rep
+	/home/jiaxin98/P3HPC26/results/pbs/n5-cuda-gdlog-linux.sqlite

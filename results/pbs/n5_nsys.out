@@ -1,0 +1,12 @@
+===== n5 start: Thu Jul 16 11:14:17 PM UTC 2026 on x3002c0s7b1n0 =====
+NVIDIA A100-SXM4-40GB, 570.124.06
+exit=0
+analysis scc time: 0.85576
+analysis scc time (chono): 855
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+--- top kernels ---
+===== n5 end: Thu Jul 16 11:14:34 PM UTC 2026 =====
