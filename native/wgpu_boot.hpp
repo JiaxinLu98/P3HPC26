@@ -23,6 +23,9 @@ struct Gpu {
     WGPUDevice device = nullptr;
     WGPUQueue queue = nullptr;
     uint32_t subgroupSize = 32;
+    // Granted device limits (queried post-creation): single-binding ceiling
+    // governs the largest relation container V2 can merge without splitting.
+    uint64_t maxStorageBinding = 1ull << 31;
     // Host-device protocol counters (same semantics as the browser Ctx.stats).
     uint64_t submits = 0, waits = 0, readbacks = 0;
 };
@@ -155,6 +158,8 @@ inline Gpu bootGpu() {
     wgpuDeviceGetLimits(g.device, &dlim);
     printf("device limits: maxBufferSize=%llu maxStorageBufferBindingSize=%llu\n",
         (unsigned long long)dlim.maxBufferSize, (unsigned long long)dlim.maxStorageBufferBindingSize);
+    fflush(stdout);   // boot prints must survive a later abort (buffered stdout was lost on SIGABRT)
+    g.maxStorageBinding = dlim.maxStorageBufferBindingSize;
     if (dlim.maxBufferSize < lim.maxBufferSize) {
         fprintf(stderr, "FATAL: device maxBufferSize %llu < adapter %llu — requiredLimits not honored\n",
             (unsigned long long)dlim.maxBufferSize, (unsigned long long)lim.maxBufferSize);
