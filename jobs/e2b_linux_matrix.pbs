@@ -30,7 +30,9 @@ done
 echo "dev server http_code=$code"
 [ "$code" != "200" ] && { echo "SERVER FAILED"; tail -50 /tmp/serve.log; exit 1; }
 
-for variant in 'v1&fused=1' 'v1&join=bs&fused=1&sortbits=auto' 'v2&pool=27262976' 'v2&join=bs&fused=1&sortbits=auto&pool=27262976'; do
+# Plain V2 first: it is the pre-registered adjudication data point — make
+# sure it lands even if the job hits walltime.
+for variant in 'v2&pool=27262976' 'v2&join=bs&fused=1&sortbits=auto&pool=27262976' 'v1&fused=1' 'v1&join=bs&fused=1&sortbits=auto'; do
     echo "===== bench linux [$variant] $(date) ====="
     node tools/bench.js linux "$variant" 2 5 60 600
     echo "exit=$? for [$variant]"
