@@ -24,9 +24,9 @@ struct Ctx {
     std::map<std::string, WGPUComputePipeline> joinResultP;  // per JOIN projection
     std::map<std::string, WGPUComputePipeline> copyProjectP; // per COPY projection
 
-    void init(Gpu& gpu, uint64_t capacity, const std::string& wgslDir) {
+    void init(Gpu& gpu, uint64_t capacity, const std::string& wgslDir, int numPasses = 4) {
         g = &gpu;
-        sorter.init(gpu, gpu.subgroupSize, wgslDir);
+        sorter.init(gpu, gpu.subgroupSize, wgslDir, numPasses);
         sp.init(gpu, wgslDir);
         dedup.init(gpu, capacity, wgslDir);
         setDiff.init(gpu, gpu.subgroupSize, capacity, 1, wgslDir);

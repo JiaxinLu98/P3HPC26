@@ -14,13 +14,21 @@
 struct SortBuffers {
     WGPUBuffer keysA{}, keysB{}, payloadA{}, payloadB{}, internalMem{}, uniform{};
     WGPUBindGroup bindGroup{};
+    // Lex-sort second pass reads through a swapped bind group (keys role =
+    // payload buffers) — parity-dependent (sort.ts bindGroupSwapped[Odd]).
+    WGPUBindGroup bindGroupSwapped{}, bindGroupSwappedOdd{};
     uint32_t length = 0;
     WGPUBuffer finalKeys(int numPasses) const { return numPasses % 2 == 0 ? keysA : keysB; }
     WGPUBuffer finalValues(int numPasses) const { return numPasses % 2 == 0 ? payloadA : payloadB; }
+    WGPUBindGroup swappedFor(int numPasses) const {
+        return numPasses % 2 == 0 ? bindGroupSwapped : bindGroupSwappedOdd;
+    }
     void destroy() {
         releaseBuf(keysA); releaseBuf(keysB); releaseBuf(payloadA); releaseBuf(payloadB);
         releaseBuf(internalMem); releaseBuf(uniform);
         if (bindGroup) wgpuBindGroupRelease(bindGroup);
+        if (bindGroupSwapped) wgpuBindGroupRelease(bindGroupSwapped);
+        if (bindGroupSwappedOdd) wgpuBindGroupRelease(bindGroupSwappedOdd);
     }
 };
 
@@ -41,8 +49,12 @@ struct Sorter {
     WGPUBindGroupLayout bgl{};
     WGPUComputePipeline zeroP{}, histoP{}, prefixP{}, scatEvenP{}, scatOddP{};
 
-    void init(Gpu& gpu, uint32_t subgroupSize, const std::string& wgslDir) {
+    // numPassesIn: 4 = 32-bit keys (V0/V1 faithful), 3 = 24-bit, 2 = 16-bit
+    // (?sortbits=auto). Affects the histogram unroll, prefix dispatch width
+    // and scatter pass count only — buffer sizing stays at the 4-pass max.
+    void init(Gpu& gpu, uint32_t subgroupSize, const std::string& wgslDir, int numPassesIn = 4) {
         g = &gpu;
+        numPasses = numPassesIn;
         uint32_t sg = subgroupSize;
         uint32_t sweep0 = RS_RADIX_SIZE / sg, sweep1 = sweep0 / sg, sweep2 = sweep1 / sg;
         uint32_t memDwords = RS_RADIX_SIZE + RS_SCATTER_BLOCK_ROWS * SCATTER_WG_SIZE;
@@ -106,6 +118,12 @@ struct Sorter {
         sb.bindGroup = makeBindGroup(*g, bgl, {
             {0, sb.uniform}, {1, sb.internalMem},
             {2, sb.keysA}, {3, sb.keysB}, {4, sb.payloadA}, {5, sb.payloadB} });
+        sb.bindGroupSwapped = makeBindGroup(*g, bgl, {
+            {0, sb.uniform}, {1, sb.internalMem},
+            {2, sb.payloadA}, {3, sb.payloadB}, {4, sb.keysA}, {5, sb.keysB} });
+        sb.bindGroupSwappedOdd = makeBindGroup(*g, bgl, {
+            {0, sb.uniform}, {1, sb.internalMem},
+            {2, sb.payloadB}, {3, sb.payloadA}, {4, sb.keysB}, {5, sb.keysA} });
         return sb;
     }
 
@@ -137,6 +155,29 @@ inline void sorterSort(Gpu& g, Sorter& s, WGPUCommandEncoder enc, SortBuffers& s
     }
 }
 
+// Indirect radix sort (sort.ts sortIndirect): caller has stamped sb.uniform
+// via write_sort_args and prepared histo/scatter args buffers.
+inline void sorterPassIndirect(WGPUCommandEncoder enc, WGPUComputePipeline pipe, WGPUBindGroup bg,
+                               WGPUBuffer args) {
+    WGPUComputePassDescriptor pd{};
+    WGPUComputePassEncoder pass = wgpuCommandEncoderBeginComputePass(enc, &pd);
+    wgpuComputePassEncoderSetPipeline(pass, pipe);
+    wgpuComputePassEncoderSetBindGroup(pass, 0, bg, 0, nullptr);
+    wgpuComputePassEncoderDispatchWorkgroupsIndirect(pass, args, 0);
+    wgpuComputePassEncoderEnd(pass);
+    wgpuComputePassEncoderRelease(pass);
+}
+
+inline void sorterSortIndirect(Sorter& s, WGPUCommandEncoder enc, WGPUBindGroup bg,
+                               WGPUBuffer histoArgs, WGPUBuffer scatterArgs) {
+    sorterPassIndirect(enc, s.zeroP, bg, histoArgs);
+    sorterPassIndirect(enc, s.histoP, bg, histoArgs);
+    sorterPass(enc, s.prefixP, bg, (uint32_t)s.numPasses);
+    for (int p = 0; p < s.numPasses; p++) {
+        sorterPassIndirect(enc, p % 2 == 0 ? s.scatEvenP : s.scatOddP, bg, scatterArgs);
+    }
+}
+
 // ---------------------------------------------------------------------------
 // GPUSplit / GPUPack (radix_sort/split.ts, pack_pairs.ts) — host-count path.
 // ---------------------------------------------------------------------------
@@ -144,6 +185,8 @@ struct SplitPack {
     Gpu* g{};
     WGPUBindGroupLayout splitBGL{}, packBGL{};
     WGPUComputePipeline splitP{}, packP{};
+    // Persistent params for the indirect variants (count refreshed by B2B copy).
+    WGPUBuffer paramsIndirectKey1{}, paramsIndirectKey0{}, packParamsIndirect{};
 
     void init(Gpu& gpu, const std::string& wgslDir) {
         g = &gpu;
@@ -153,6 +196,25 @@ struct SplitPack {
             makeShader(*g, "split_pairs", readFileText(wgslDir + "/radix_sort/split_pairs.wgsl")), "split_pairs");
         packP = makePipelineWithLayout(*g, "pack_pairs", packBGL,
             makeShader(*g, "pack_pairs", readFileText(wgslDir + "/radix_sort/pack_pairs.wgsl")), "pack_pairs");
+        WGPUBufferUsage udc = (WGPUBufferUsage)(WGPUBufferUsage_Uniform | WGPUBufferUsage_CopyDst);
+        uint32_t one = 1, zero = 0;
+        paramsIndirectKey1 = makeBuf(*g, "split params ind k1", 8, udc);
+        wgpuQueueWriteBuffer(g->queue, paramsIndirectKey1, 4, &one, 4);
+        paramsIndirectKey0 = makeBuf(*g, "split params ind k0", 8, udc);
+        wgpuQueueWriteBuffer(g->queue, paramsIndirectKey0, 4, &zero, 4);
+        packParamsIndirect = makeBuf(*g, "pack params ind", 4, udc);
+    }
+
+    void recordSplitIndirect(WGPUCommandEncoder enc, WGPUBuffer pairs, WGPUBuffer keys, WGPUBuffer vals,
+                             WGPUBuffer countBuf, WGPUBuffer args, uint32_t keyIndex) {
+        WGPUBuffer params = keyIndex == 1 ? paramsIndirectKey1 : paramsIndirectKey0;
+        copyB2B(enc, countBuf, 0, params, 0, 4);
+        dispatchIndirect(*g, enc, splitP, { {0,pairs},{1,keys},{2,vals},{3,params} }, args, splitBGL);
+    }
+    void recordPackIndirect(WGPUCommandEncoder enc, WGPUBuffer xs, WGPUBuffer ys, WGPUBuffer pairs,
+                            WGPUBuffer countBuf, WGPUBuffer args) {
+        copyB2B(enc, countBuf, 0, packParamsIndirect, 0, 4);
+        dispatchIndirect(*g, enc, packP, { {0,xs},{1,ys},{2,pairs},{3,packParamsIndirect} }, args, packBGL);
     }
 
     /** Returns the ephemeral params buffer (caller releases after wait). */
@@ -322,6 +384,92 @@ struct ByKeyOp {
                 { {0,aKeys},{1,aVals},{2,bKeys},{3,bVals},{4,dpi},{5,outKeys},{6,outVals},
                   {7,aLen},{8,bLen},{9,numWg} }, lookbackArgs, opBGL);
         }
+    }
+};
+
+// ---------------------------------------------------------------------------
+// GPUArgsWriter (radix_sort/args_writer.ts): GPU-resident indirect-args.
+// ---------------------------------------------------------------------------
+struct ArgsWriter {
+    Gpu* g{};
+    WGPUBindGroupLayout sortBGL{}, simpleBGL{};
+    WGPUComputePipeline sortP{}, simpleP{};
+
+    void init(Gpu& gpu, const std::string& wgslDir) {
+        g = &gpu;
+        sortBGL = makeBGL(*g, { {0,'r'},{1,'s'},{2,'s'},{3,'s'},{4,'s'} });
+        sortP = makePipelineWithLayout(*g, "write_sort_args", sortBGL,
+            makeShader(*g, "write_sort_args", readFileText(wgslDir + "/radix_sort/write_sort_args.wgsl")), "write_sort_args");
+        simpleBGL = makeBGL(*g, { {0,'r'},{1,'s'} });
+        simpleP = makePipelineWithLayout(*g, "write_args_simple", simpleBGL,
+            makeShader(*g, "write_args_simple", readFileText(wgslDir + "/radix_sort/write_args_simple.wgsl")), "write_args_simple");
+    }
+    void recordSortArgs(WGPUCommandEncoder enc, WGPUBuffer countSrc, WGPUBuffer splitArgs,
+                        WGPUBuffer histoArgs, WGPUBuffer scatterArgs, WGPUBuffer sortUniform) {
+        dispatchRaw(*g, enc, sortP,
+            { {0,countSrc},{1,splitArgs},{2,histoArgs},{3,scatterArgs},{4,sortUniform} }, 1, 1, sortBGL);
+    }
+    void recordSimpleArgs(WGPUCommandEncoder enc, WGPUBuffer countSrc, WGPUBuffer argsDst) {
+        dispatchRaw(*g, enc, simpleP, { {0,countSrc},{1,argsDst} }, 1, 1, simpleBGL);
+    }
+};
+
+// Indirect lex sort (gpu_lex_sort.ts recordGPULexSortIndirect): shared
+// SortBuffers, swapped bind group for the 2nd pass, pack back to pairs.
+// Caller must have run argsWriter.recordSortArgs earlier in the encoder.
+inline void recordLexSortIndirect(Sorter& sorter, SplitPack& sp, WGPUCommandEncoder enc,
+                                  SortBuffers& sb, WGPUBuffer pairs, WGPUBuffer countBuf,
+                                  WGPUBuffer splitArgs, WGPUBuffer histoArgs, WGPUBuffer scatterArgs) {
+    sp.recordSplitIndirect(enc, pairs, sb.keysA, sb.payloadA, countBuf, splitArgs, 1);
+    sorterSortIndirect(sorter, enc, sb.bindGroup, histoArgs, scatterArgs);
+    sorterSortIndirect(sorter, enc, sb.swappedFor(sorter.numPasses), histoArgs, scatterArgs);
+    // After the swapped pass, sorted x = payloadA, y-in-x-order = keysA.
+    sp.recordPackIndirect(enc, sb.payloadA, sb.keysA, pairs, countBuf, splitArgs);
+}
+
+// ---------------------------------------------------------------------------
+// GPUFusedDedupSetDiff (set_ops/fused_dedup_setdiff.ts): dedup + set-diff in
+// one merge-walk kernel over split-form inputs, decoupled lookback.
+// ---------------------------------------------------------------------------
+struct FusedDedupSetDiff {
+    static constexpr uint32_t NV = 256 * 12;
+    Gpu* g{};
+    uint32_t maxNumWg = 1;
+    WGPUBindGroupLayout fusedBGL{}, argsBGL{};
+    WGPUComputePipeline fusedP{}, argsP{};
+    WGPUBuffer state{}, args{}, newTSizeU{}, fullSizeU{};
+
+    void init(Gpu& gpu, uint64_t maxCount, const std::string& wgslDir) {
+        g = &gpu;
+        maxNumWg = (uint32_t)((maxCount + NV - 1) / NV); if (maxNumWg < 1) maxNumWg = 1;
+        fusedBGL = makeBGL(*g, { {0,'r'},{1,'r'},{2,'u'},{3,'r'},{4,'r'},{5,'u'},{6,'s'},{7,'s'},{8,'s'},{9,'s'} });
+        fusedP = makePipelineWithLayout(*g, "fused_dedup_setdiff", fusedBGL,
+            makeShader(*g, "fused_dedup_setdiff",
+                readFileText(wgslDir + "/set_ops/fused_dedup_setdiff.wgsl")), "fused_dedup_setdiff");
+        argsBGL = makeBGL(*g, { {0,'r'},{1,'s'} });
+        argsP = makePipelineWithLayout(*g, "fused_args", argsBGL,
+            makeShader(*g, "fused_args", readFileText(wgslDir + "/update/dedup_ordered_args.wgsl")), "write_dedup_ordered_args");
+        state = makeBuf(*g, "fused state", (uint64_t)maxNumWg * 4,
+            (WGPUBufferUsage)(WGPUBufferUsage_Storage | WGPUBufferUsage_CopyDst));
+        args = makeBuf(*g, "fused args", 12,
+            (WGPUBufferUsage)(WGPUBufferUsage_Storage | WGPUBufferUsage_Indirect));
+        WGPUBufferUsage udc = (WGPUBufferUsage)(WGPUBufferUsage_Uniform | WGPUBufferUsage_CopyDst);
+        newTSizeU = makeBuf(*g, "fused newT size u", 4, udc);
+        fullSizeU = makeBuf(*g, "fused full size u", 4, udc);
+    }
+
+    /** Caller clears outSize beforehand. Inputs lex-sorted (a may have dups). */
+    void record(WGPUCommandEncoder enc,
+                WGPUBuffer aKeys, WGPUBuffer aVals, WGPUBuffer aSize,
+                WGPUBuffer bKeys, WGPUBuffer bVals, WGPUBuffer bSize,
+                WGPUBuffer outKeys, WGPUBuffer outVals, WGPUBuffer outSize) {
+        copyB2B(enc, aSize, 0, newTSizeU, 0, 4);
+        copyB2B(enc, bSize, 0, fullSizeU, 0, 4);
+        clearBuf(enc, state, 0, (uint64_t)maxNumWg * 4);
+        dispatchRaw(*g, enc, argsP, { {0,aSize},{1,args} }, 1, 1, argsBGL);
+        dispatchIndirect(*g, enc, fusedP,
+            { {0,aKeys},{1,aVals},{2,newTSizeU},{3,bKeys},{4,bVals},{5,fullSizeU},
+              {6,outKeys},{7,outVals},{8,outSize},{9,state} }, args, fusedBGL);
     }
 };
 

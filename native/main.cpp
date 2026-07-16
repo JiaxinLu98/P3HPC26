@@ -1,11 +1,15 @@
-// V0 faithful CSPA, native end-to-end (wgpu-native / switchable to Dawn).
-// Purpose: validate the browser-tax model prediction (V0-native ≈ GPU time
-// + waits × native sync cost) with a real measurement. Mirrors app.ts +
-// cspa.ts exactly; correctness gated on the known ground-truth counts
-// (toy: CPU-reference values; linux: Souffle).
+// Native CSPA, three protocol variants (wgpu-native / Dawn switchable):
+//   v0 — faithful (submit+wait per stage), hash join, 32-bit sort
+//   v1 — indirect dispatch (browser V1 defaults: hash join, 32-bit sort)
+//   v2 — batched readback CHAMPION config (bs join + fused merge + sortbits
+//        auto + calibrated capacity policy), mirrors the browser 2.996 s run
+// Mirrors app.ts + cspa.ts; correctness gated on known ground-truth counts.
 //
-// Usage: cspa_native <toy|linux|httpd|postgresql> [dataDir=../public/data/cspa]
-#include "engine.hpp"
+// Usage: cspa_native <toy|linux|httpd|postgresql> [dataDir] [v0|v1|v2]
+// Env:   CSPA_POOL=<rows>       V2 join-pool rows (default: linux champion 27262976)
+//        CSPA_ITER_LOG=1        per-iteration wall + delta log
+//        CSPA_SUBGROUP_SIZE=N   override assumed subgroup width (default 32)
+#include "engine_v2.hpp"
 #include <chrono>
 
 static std::vector<uint32_t> readPairsBin(const std::string& path) {
@@ -39,18 +43,35 @@ static void loadRelation(Ctx& ctx, Relation& rel, const std::vector<uint32_t>& h
     loadContainer(ctx, rel.full, pairs, rows, false, true);
 }
 
+// ---- shared program spec (cspa.ts registration order) ----------------------
+struct OpSpec {
+    char kind; // 'C' copy, 'J' join, 'A' acopy
+    Relation* a{}; Ver av{};   // copy src / join inner / acopy src
+    Relation* b{}; Ver bv{};   // join outer
+    Relation* out{};           // dest / output
+    const char* proj{};
+};
+
+template <typename Op, typename FC, typename FJ, typename FA>
+static std::vector<Op> buildOps(const std::vector<OpSpec>& spec, FC fc, FJ fj, FA fa) {
+    std::vector<Op> ops;
+    for (auto& s : spec) {
+        if (s.kind == 'C') ops.push_back(fc(s));
+        else if (s.kind == 'J') ops.push_back(fj(s));
+        else ops.push_back(fa(s));
+    }
+    return ops;
+}
+
 int main(int argc, char** argv) {
     std::string dataset = argc > 1 ? argv[1] : "toy";
     std::string dataDir = argc > 2 ? argv[2] : "../public/data/cspa";
-    std::string wgslDir = "wgsl"; // copied next to the binary by CMake
+    std::string variant = argc > 3 ? argv[3] : "v0";
+    std::string wgslDir = "wgsl";
     if (!std::ifstream(wgslDir + "/kernels/join_count.wgsl").good()) wgslDir = "../wgsl";
 
-    printf("code: measure-v1 native V0 (frozen kernels)\n");
+    printf("code: measure-v1 native %s (frozen kernels)\n", variant.c_str());
     printf("dataset: %s\n", dataset.c_str());
-    Gpu g = bootGpu();
-    Ctx ctx;
-    ctx.init(g, 1ull << 29, wgslDir);
-    printf("pipelines ready\n---\n");
 
     std::vector<uint32_t> assign, deref;
     if (dataset == "toy") makeToy(assign, deref);
@@ -58,77 +79,177 @@ int main(int argc, char** argv) {
         assign = readPairsBin(dataDir + "/" + dataset + "/assign.bin");
         deref = readPairsBin(dataDir + "/" + dataset + "/dereference.bin");
     }
+    uint32_t maxId = 0;
+    for (auto v : assign) maxId = std::max(maxId, v);
+    for (auto v : deref) maxId = std::max(maxId, v);
+
+    Gpu g = bootGpu();
+
+    // Engine setup per variant.
+    int numPasses = 4;
+    if (variant == "v2") {
+        int bits = maxId < (1u << 16) ? 16 : maxId < (1u << 24) ? 24 : 32;
+        numPasses = bits / 8;
+        printf("sortBits: %d (dataset max id %u)\n", bits, maxId);
+    }
+    uint32_t poolRows = dataset == "toy" ? (1u << 22) : 27262976u;
+    if (const char* env = getenv("CSPA_POOL")) poolRows = (uint32_t)strtoul(env, nullptr, 10);
+
+    Ctx ctxV0;
+    CtxV1 ctx1;
+    CtxV2 ctx2;
+    Ctx* ctx = nullptr;
+    if (variant == "v0") { ctxV0.init(g, 1ull << 29, wgslDir); ctx = &ctxV0; }
+    else if (variant == "v1") { ctx1.initV1(g, 1ull << 29, wgslDir); ctx = &ctx1; }
+    else if (variant == "v2") {
+        if (dataset == "linux") {
+            // Calibrated policy (browser app.ts, linux N-value logs ×~1.1).
+            ctx2.newtCapInit = {
+                { "value_flow_2__1_2", 5800000u }, { "value_flow_2__2_1", 5800000u },
+                { "memory_alias_2__1_2", 7400000u }, { "memory_alias_2__2_1", 7400000u },
+                { "value_alias_2__1_2", 12800000u },
+                { "tmp_rel_def", 1u << 24 }, { "tmp_rel_ma1", 1u << 24 }, { "tmp_rel_ma2", 1u << 24 },
+            };
+        } else if (dataset == "toy") {
+            for (const char* nm : { "value_flow_2__1_2", "value_flow_2__2_1",
+                                    "memory_alias_2__1_2", "memory_alias_2__2_1",
+                                    "value_alias_2__1_2", "tmp_rel_def", "tmp_rel_ma1", "tmp_rel_ma2" })
+                ctx2.newtCapInit[nm] = 1u << 20;
+        }
+        printf("pool: %u rows\n", poolRows);
+        ctx2.initV2(g, 1ull << 29, wgslDir, poolRows, numPasses);
+        ctx = &ctx2;
+    } else {
+        fprintf(stderr, "unknown variant %s\n", variant.c_str());
+        return 1;
+    }
+    printf("pipelines ready\n---\n");
     printf("Input assign rows: %zu\nInput dereference rows: %zu\n", assign.size() / 2, deref.size() / 2);
 
     auto revAssign = reversePairs(assign);
     auto revDeref = reversePairs(deref);
 
-    // ---- relations (cspa.ts, identical registration order) ----
     Relation assign_2__2_1{ "assign_2__2_1" };
     Relation dereference_2__1_2{ "dereference_2__1_2" };
     Relation dereference_2__2_1{ "dereference_2__2_1" };
-    loadRelation(ctx, assign_2__2_1, revAssign);
-    loadRelation(ctx, dereference_2__1_2, deref);
-    loadRelation(ctx, dereference_2__2_1, revDeref);
+    loadRelation(*ctx, assign_2__2_1, revAssign);
+    loadRelation(*ctx, dereference_2__1_2, deref);
+    loadRelation(*ctx, dereference_2__2_1, revDeref);
 
     Relation value_flow_2__1_2{ "value_flow_2__1_2" };
     Relation value_flow_2__2_1{ "value_flow_2__2_1" };
     Relation memory_alias_2__1_2{ "memory_alias_2__1_2" };
     Relation memory_alias_2__2_1{ "memory_alias_2__2_1" };
-
-    auto t0 = std::chrono::high_resolution_clock::now();
-    LIE init;
-    init.updateRelations = { &value_flow_2__1_2, &value_flow_2__2_1, &memory_alias_2__1_2, &memory_alias_2__2_1 };
-    auto mkCopy = [](Relation* s, Ver v, Relation* d, const char* p) {
-        RaOp op{}; op.kind = RaOp::Kind::Copy; op.copy = { s, v, d, p }; return op;
-    };
-    auto mkJoin = [](Relation* ir, Ver iv, Relation* orr, Ver ov, Relation* out, const char* p) {
-        RaOp op{}; op.kind = RaOp::Kind::Join; op.join = { ir, iv, orr, ov, out, p }; return op;
-    };
-    auto mkACopy = [](Relation* s, Relation* d, const char* p) {
-        RaOp op{}; op.kind = RaOp::Kind::ACopy; op.acopy = { s, d, p }; return op;
-    };
-    init.raOps = {
-        mkCopy(&assign_2__2_1, Ver::FULL, &value_flow_2__1_2, "cp_1"),
-        mkCopy(&assign_2__2_1, Ver::FULL, &value_flow_2__1_2, "cp_2"),
-        mkCopy(&assign_2__2_1, Ver::FULL, &value_flow_2__1_2, "cp_1_2"),
-        mkCopy(&assign_2__2_1, Ver::FULL, &memory_alias_2__1_2, "cp_1"),
-        mkCopy(&assign_2__2_1, Ver::FULL, &memory_alias_2__1_2, "cp_2"),
-        mkCopy(&value_flow_2__1_2, Ver::DELTA, &value_flow_2__2_1, "cp_1_2"),
-        mkCopy(&memory_alias_2__1_2, Ver::DELTA, &memory_alias_2__2_1, "cp_1_2"),
-    };
-    int initIters = init.fixpointLoop(ctx);
-    double initMs = std::chrono::duration<double, std::milli>(std::chrono::high_resolution_clock::now() - t0).count();
-    printf("fixpoint reached after %d iterations\ninit scc time: %.1f ms\n", initIters, initMs);
-
     Relation value_alias_2__1_2{ "value_alias_2__1_2" }; value_alias_2__1_2.indexFlag = false;
     Relation tmp_rel_def{ "tmp_rel_def" }; tmp_rel_def.indexFlag = false; tmp_rel_def.tmpFlag = true;
     Relation tmp_rel_ma1{ "tmp_rel_ma1" }; tmp_rel_ma1.indexFlag = false; tmp_rel_ma1.tmpFlag = true;
     Relation tmp_rel_ma2{ "tmp_rel_ma2" }; tmp_rel_ma2.indexFlag = false; tmp_rel_ma2.tmpFlag = true;
 
-    auto t1 = std::chrono::high_resolution_clock::now();
-    LIE ana;
-    ana.updateRelations = { &value_flow_2__1_2, &value_flow_2__2_1, &memory_alias_2__1_2,
-                            &memory_alias_2__2_1, &value_alias_2__1_2 };
-    ana.tmpRelations = { &tmp_rel_def, &tmp_rel_ma1, &tmp_rel_ma2 };
-    ana.raOps = {
-        mkJoin(&value_flow_2__1_2, Ver::FULL, &value_flow_2__2_1, Ver::DELTA, &value_flow_2__1_2, "join_10_11"),
-        mkJoin(&value_flow_2__2_1, Ver::FULL, &value_flow_2__1_2, Ver::DELTA, &value_flow_2__1_2, "join_01_11"),
-        mkJoin(&value_flow_2__1_2, Ver::FULL, &value_flow_2__1_2, Ver::DELTA, &value_alias_2__1_2, "join_01_11"),
-        mkJoin(&value_flow_2__1_2, Ver::FULL, &value_flow_2__1_2, Ver::DELTA, &value_alias_2__1_2, "join_10_11"),
-        mkJoin(&assign_2__2_1, Ver::FULL, &memory_alias_2__1_2, Ver::DELTA, &value_flow_2__1_2, "join_01_11"),
-        mkJoin(&dereference_2__1_2, Ver::FULL, &value_alias_2__1_2, Ver::DELTA, &tmp_rel_def, "join_10_11"),
-        mkJoin(&dereference_2__1_2, Ver::FULL, &tmp_rel_def, Ver::NEWT, &memory_alias_2__1_2, "join_10_11"),
-        mkJoin(&memory_alias_2__1_2, Ver::FULL, &value_flow_2__1_2, Ver::DELTA, &tmp_rel_ma1, "join_01_11"),
-        mkJoin(&value_flow_2__1_2, Ver::FULL, &memory_alias_2__1_2, Ver::DELTA, &tmp_rel_ma1, "join_10_11"),
-        mkJoin(&value_flow_2__1_2, Ver::FULL, &tmp_rel_ma1, Ver::NEWT, &value_alias_2__1_2, "join_10_11"),
-        mkJoin(&memory_alias_2__2_1, Ver::FULL, &value_flow_2__1_2, Ver::DELTA, &tmp_rel_ma2, "join_01_11"),
-        mkJoin(&value_flow_2__1_2, Ver::FULL, &tmp_rel_ma2, Ver::NEWT, &value_alias_2__1_2, "join_01_11"),
-        mkACopy(&value_flow_2__1_2, &value_flow_2__2_1, "cp_1_2"),
-        mkACopy(&memory_alias_2__1_2, &memory_alias_2__2_1, "cp_1_2"),
+    const std::vector<OpSpec> initSpec = {
+        { 'C', &assign_2__2_1, Ver::FULL, nullptr, Ver::FULL, &value_flow_2__1_2, "cp_1" },
+        { 'C', &assign_2__2_1, Ver::FULL, nullptr, Ver::FULL, &value_flow_2__1_2, "cp_2" },
+        { 'C', &assign_2__2_1, Ver::FULL, nullptr, Ver::FULL, &value_flow_2__1_2, "cp_1_2" },
+        { 'C', &assign_2__2_1, Ver::FULL, nullptr, Ver::FULL, &memory_alias_2__1_2, "cp_1" },
+        { 'C', &assign_2__2_1, Ver::FULL, nullptr, Ver::FULL, &memory_alias_2__1_2, "cp_2" },
+        { 'C', &value_flow_2__1_2, Ver::DELTA, nullptr, Ver::FULL, &value_flow_2__2_1, "cp_1_2" },
+        { 'C', &memory_alias_2__1_2, Ver::DELTA, nullptr, Ver::FULL, &memory_alias_2__2_1, "cp_1_2" },
     };
-    int anaIters = ana.fixpointLoop(ctx);
-    double anaMs = std::chrono::duration<double, std::milli>(std::chrono::high_resolution_clock::now() - t1).count();
+    const std::vector<Relation*> initUpdate = {
+        &value_flow_2__1_2, &value_flow_2__2_1, &memory_alias_2__1_2, &memory_alias_2__2_1 };
+
+    const std::vector<OpSpec> anaSpec = {
+        { 'J', &value_flow_2__1_2, Ver::FULL, &value_flow_2__2_1, Ver::DELTA, &value_flow_2__1_2, "join_10_11" },
+        { 'J', &value_flow_2__2_1, Ver::FULL, &value_flow_2__1_2, Ver::DELTA, &value_flow_2__1_2, "join_01_11" },
+        { 'J', &value_flow_2__1_2, Ver::FULL, &value_flow_2__1_2, Ver::DELTA, &value_alias_2__1_2, "join_01_11" },
+        { 'J', &value_flow_2__1_2, Ver::FULL, &value_flow_2__1_2, Ver::DELTA, &value_alias_2__1_2, "join_10_11" },
+        { 'J', &assign_2__2_1, Ver::FULL, &memory_alias_2__1_2, Ver::DELTA, &value_flow_2__1_2, "join_01_11" },
+        { 'J', &dereference_2__1_2, Ver::FULL, &value_alias_2__1_2, Ver::DELTA, &tmp_rel_def, "join_10_11" },
+        { 'J', &dereference_2__1_2, Ver::FULL, &tmp_rel_def, Ver::NEWT, &memory_alias_2__1_2, "join_10_11" },
+        { 'J', &memory_alias_2__1_2, Ver::FULL, &value_flow_2__1_2, Ver::DELTA, &tmp_rel_ma1, "join_01_11" },
+        { 'J', &value_flow_2__1_2, Ver::FULL, &memory_alias_2__1_2, Ver::DELTA, &tmp_rel_ma1, "join_10_11" },
+        { 'J', &value_flow_2__1_2, Ver::FULL, &tmp_rel_ma1, Ver::NEWT, &value_alias_2__1_2, "join_10_11" },
+        { 'J', &memory_alias_2__2_1, Ver::FULL, &value_flow_2__1_2, Ver::DELTA, &tmp_rel_ma2, "join_01_11" },
+        { 'J', &value_flow_2__1_2, Ver::FULL, &tmp_rel_ma2, Ver::NEWT, &value_alias_2__1_2, "join_01_11" },
+        { 'A', &value_flow_2__1_2, Ver::NEWT, nullptr, Ver::FULL, &value_flow_2__2_1, "cp_1_2" },
+        { 'A', &memory_alias_2__1_2, Ver::NEWT, nullptr, Ver::FULL, &memory_alias_2__2_1, "cp_1_2" },
+    };
+    const std::vector<Relation*> anaUpdate = {
+        &value_flow_2__1_2, &value_flow_2__2_1, &memory_alias_2__1_2,
+        &memory_alias_2__2_1, &value_alias_2__1_2 };
+    const std::vector<Relation*> anaTmp = { &tmp_rel_def, &tmp_rel_ma1, &tmp_rel_ma2 };
+
+    int initIters = 0, anaIters = 0;
+    double initMs = 0, anaMs = 0;
+    auto ms = [](auto t0) {
+        return std::chrono::duration<double, std::milli>(
+            std::chrono::high_resolution_clock::now() - t0).count();
+    };
+
+    if (variant == "v0") {
+        auto mk = [](const OpSpec& s) {
+            RaOp op{};
+            if (s.kind == 'C') { op.kind = RaOp::Kind::Copy; op.copy = { s.a, s.av, s.out, s.proj }; }
+            else if (s.kind == 'J') { op.kind = RaOp::Kind::Join; op.join = { s.a, s.av, s.b, s.bv, s.out, s.proj }; }
+            else { op.kind = RaOp::Kind::ACopy; op.acopy = { s.a, s.out, s.proj }; }
+            return op;
+        };
+        auto t0 = std::chrono::high_resolution_clock::now();
+        LIE init;
+        init.updateRelations = initUpdate;
+        for (auto& s : initSpec) init.raOps.push_back(mk(s));
+        initIters = init.fixpointLoop(ctxV0);
+        initMs = ms(t0);
+        auto t1 = std::chrono::high_resolution_clock::now();
+        LIE ana;
+        ana.updateRelations = anaUpdate;
+        ana.tmpRelations = anaTmp;
+        for (auto& s : anaSpec) ana.raOps.push_back(mk(s));
+        anaIters = ana.fixpointLoop(ctxV0);
+        anaMs = ms(t1);
+    } else if (variant == "v1") {
+        auto mk = [](const OpSpec& s) {
+            RaOpV1 op{};
+            if (s.kind == 'C') { op.kind = RaOpV1::Kind::Copy; op.copy = { s.a, s.av, s.out, s.proj }; }
+            else if (s.kind == 'J') { op.kind = RaOpV1::Kind::Join; op.join = { s.a, s.av, s.b, s.bv, s.out, s.proj }; }
+            else { op.kind = RaOpV1::Kind::ACopy; op.acopy = { s.a, s.out, s.proj }; }
+            return op;
+        };
+        auto t0 = std::chrono::high_resolution_clock::now();
+        LIEV1 init;
+        init.updateRelations = initUpdate;
+        for (auto& s : initSpec) init.raOps.push_back(mk(s));
+        initIters = init.fixpointLoop(ctx1);
+        initMs = ms(t0);
+        auto t1 = std::chrono::high_resolution_clock::now();
+        LIEV1 ana;
+        ana.updateRelations = anaUpdate;
+        ana.tmpRelations = anaTmp;
+        for (auto& s : anaSpec) ana.raOps.push_back(mk(s));
+        anaIters = ana.fixpointLoop(ctx1);
+        anaMs = ms(t1);
+    } else {
+        auto mk = [](const OpSpec& s) {
+            RaOpV2 op{};
+            if (s.kind == 'C') { op.kind = RaOpV2::Kind::Copy; op.copy = { s.a, s.av, s.out, s.proj }; }
+            else if (s.kind == 'J') { op.kind = RaOpV2::Kind::Join; op.join = { s.a, s.av, s.b, s.bv, s.out, s.proj }; }
+            else { op.kind = RaOpV2::Kind::ACopy; op.acopy = { s.a, s.out, s.proj }; }
+            return op;
+        };
+        auto t0 = std::chrono::high_resolution_clock::now();
+        LIEV2 init;
+        init.updateRelations = initUpdate;
+        for (auto& s : initSpec) init.raOps.push_back(mk(s));
+        initIters = init.fixpointLoop(ctx2);
+        initMs = ms(t0);
+        auto t1 = std::chrono::high_resolution_clock::now();
+        LIEV2 ana;
+        ana.updateRelations = anaUpdate;
+        ana.tmpRelations = anaTmp;
+        for (auto& s : anaSpec) ana.raOps.push_back(mk(s));
+        anaIters = ana.fixpointLoop(ctx2);
+        anaMs = ms(t1);
+    }
+    printf("fixpoint reached after %d iterations\ninit scc time: %.1f ms\n", initIters, initMs);
     printf("fixpoint reached after %d iterations\nanalysis scc time: %.1f ms\n", anaIters, anaMs);
 
     printf("---\n");
@@ -139,13 +260,12 @@ int main(int argc, char** argv) {
     printf("host-device protocol: submits=%llu waits=%llu readbacks=%llu\n",
         (unsigned long long)g.submits, (unsigned long long)g.waits, (unsigned long long)g.readbacks);
 
-    // ---- correctness gate against known ground truth ----
     struct Expect { const char* ds; uint32_t vf, va, ma; };
     const Expect table[] = {
-        { "toy", 57, 114, 42 },                         // CPU reference (app.ts)
-        { "linux", 5509641, 30938106, 13777625 },       // Souffle
-        { "httpd", 1365306, 234237608, 88905342 },      // Souffle
-        { "postgresql", 3712452, 223793861, 89475479 }, // Souffle
+        { "toy", 57, 114, 42 },
+        { "linux", 5509641, 30938106, 13777625 },
+        { "httpd", 1365306, 234237608, 88905342 },
+        { "postgresql", 3712452, 223793861, 89475479 },
     };
     for (auto& e : table) {
         if (dataset == e.ds) {

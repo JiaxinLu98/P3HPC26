@@ -42,6 +42,19 @@ Chrome用e1d验证过的`angle-default-vk`组合（已写进jobs脚本）。8配
   不是测量结果，放bench/会污染归档目录），移动也commit。
 - 写`results/<date>-a100-native-v0.md`。
 
+## 3.5 E7 native V1/V2（新增，2026-07-16主机侧移植完成）
+
+`git merge origin/main`后native支持三变体：
+```
+./cspa_native linux <dataDir> v1     # indirect dispatch（hash join）
+./cspa_native linux <dataDir> v2     # 冠军配置（bs+fused+sortbits auto+pool）
+```
+先toy门禁（`./cspa_native toy '' v1|v2`），再linux各2+5。RTX参照（analysis中位）：
+V1 3862ms / **V2 1360ms（同卡CUDA的4.83×）**。A100预期：native V2应逼近同卡
+CUDA的794ms——这是"native WebGPU在HPC卡上兑现硬件红利"的关键测量。
+httpd/postgresql的v2需先校准（CSPA_POOL env + main.cpp的newtCapInit表，
+用`CSPA_ITER_LOG=1`跑一次提N值，模式同E4.1）。
+
 ## 4. E3 wg扫描（矩阵之后，优先级最低）
 
 按任务书E3。并入matrix文档。
