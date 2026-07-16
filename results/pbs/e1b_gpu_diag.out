@@ -68,3 +68,10 @@ dev server http_code=200
 [console +5.747s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:8-17
 [tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,9)
 ----- combo [vulkan-loader-debug]: --use-vulkan=native --enable-features=Vulkan,WebGPU --disable-vulkan-surface --enable-logging=stderr --v=1 --disable-dev-shm-usage  env: VK_LOADER_DEBUG=error,warn -----
+[console +5.687s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:0-1
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,1)
+[console +5.687s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:2-7
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,3)
+[console +5.687s] [webpack-dev-server] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts 1:8-17
+[tsl] ERROR in /home/jiaxin98/P3HPC26/native/build/CMakeFiles/cspa_native.dir/compiler_depend.ts(1,9)
+===== e1b end: Thu Jul 16 06:41:24 PM UTC 2026 =====

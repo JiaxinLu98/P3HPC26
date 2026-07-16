@@ -1,0 +1,51 @@
+#!/bin/bash
+#PBS -N e4cal
+#PBS -A dist_relational_alg
+#PBS -q debug
+#PBS -l select=1:system=polaris
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=home
+#PBS -j oe
+#PBS -o /home/jiaxin98/P3HPC26/results/pbs/e4cal.out
+
+# E4 step 1: V2 capacity calibration inputs — LIE_DEBUG V1-full-knobs runs on
+# httpd + postgresql (per-iteration newt peaks + join totals), then single V0
+# probe runs to size the formal-run walltimes. Full logs archived.
+set -u
+cd /home/jiaxin98/P3HPC26
+LOGD=/home/jiaxin98/P3HPC26/results/pbs/e4cal_logs
+mkdir -p "$LOGD"
+
+export CUDA_VISIBLE_DEVICES=0
+export TMPDIR=/tmp
+export CHROME_PATH=$(echo $HOME/chrome/chrome/linux-*/chrome-linux64/chrome)
+# CHROME_FLAGS set per diagnosis (e1c) — filled by the wrapper below.
+export CHROME_FLAGS="${CHROME_FLAGS_OVERRIDE:---use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-dev-shm-usage}"
+
+echo "===== e4cal start: $(date) on $(hostname) ====="
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader | head -1
+
+(npx webpack serve --port 8080 >/tmp/serve.log 2>&1 &)
+for i in $(seq 1 60); do
+    code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/ || true)
+    [ "$code" = "200" ] && break
+    sleep 2
+done
+echo "dev server http_code=$code"
+[ "$code" != "200" ] && { echo "SERVER FAILED"; tail -30 /tmp/serve.log; exit 1; }
+
+for ds in httpd postgresql; do
+    echo "===== [$ds] V1 full knobs + LIE_DEBUG $(date) ====="
+    LIE_DEBUG=1 node tools/smoke_test.js "$ds" 1800 'v1&join=bs&fused=1&sortbits=auto' > "$LOGD/$ds-v1full-liedebug.log" 2>&1
+    echo "exit=$?"
+    grep -E "adapter:|full size:|analysis scc|end-to-end|peak=|ERROR|DEVICE LOST" "$LOGD/$ds-v1full-liedebug.log" | grep -v console | head -15
+done
+
+for ds in httpd postgresql; do
+    echo "===== [$ds] V0 single probe run $(date) ====="
+    node tools/smoke_test.js "$ds" 1500 v0 > "$LOGD/$ds-v0-probe.log" 2>&1
+    echo "exit=$?"
+    grep -E "adapter:|full size:|analysis scc|end-to-end|peak=|ERROR|DEVICE LOST" "$LOGD/$ds-v0-probe.log" | grep -v console | head -15
+done
+
+echo "===== e4cal end: $(date) ====="
