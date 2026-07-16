@@ -37,7 +37,7 @@ Aggregate tail cost: iterations ≥14 derive **0.11% of all tuples** but consume
    host-device protocol*, not of our kernels.
 2. **The browser-vs-native gap per iteration** (440 vs 167 ms on identical
    engine+kernels) localizes the browser tax at iteration granularity,
-   complementing the end-to-end 2.1 s (28%) and the 3 ms-per-roundtrip
+   complementing the end-to-end 10.1 s (65%) and the 3 ms-per-roundtrip
    microbench: three scales, one consistent story.
 3. The native floor (167 ms) is itself not GPU work (tail deltas are tens of
    rows): it is per-op fixed cost — API round trips plus size-independent

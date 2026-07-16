@@ -129,8 +129,9 @@ cmake -S . -B build-dawn -DWEBGPU_BACKEND=DAWN && cmake --build build-dawn --con
 ./build/Release/cspa_native linux ../public/data/cspa                # 各2+5
 ```
 注意：二进制在Mac上无`.exe`后缀；wgsl目录由CMake拷到二进制旁。两后端都过
-toy门禁再跑linux。对照同机Chrome V0 → M4的浏览器税（RTX上是2.1–2.3s/
-28–31%）。可选`CSPA_ITER_LOG=1`喂`tools/plot_delta_tax.py`。
+toy门禁再跑linux。对照同机Chrome V0 → M4的浏览器税（RTX上是10.1–10.3s/
+65–66%：Chrome V0 e2e 15550ms vs native 5423/5207ms）。
+可选`CSPA_ITER_LOG=1`喂`tools/plot_delta_tax.py`。
 
 ## 4. 交付物清单
 
