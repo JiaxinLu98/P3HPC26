@@ -1,0 +1,43 @@
+===== e1c start: Thu Jul 16 06:48:17 PM UTC 2026 on x3204c0s7b0n0 =====
+NVIDIA A100-SXM4-40GB, 570.124.06
+===== node graphics surface =====
+total 0
+drwxr-xr-x  3 root root        240 Jul  2 23:27 .
+drwxr-xr-x 21 root root       5600 Jul  3 02:18 ..
+drwxr-xr-x  2 root root        220 Jul  2 23:27 by-path
+crw-rw----  1 root video  226,   0 Jul  2 23:26 card0
+crw-rw----  1 root video  226,   1 Jul  2 23:27 card1
+crw-rw----  1 root video  226,   2 Jul  2 23:27 card2
+crw-rw----  1 root video  226,   3 Jul  2 23:27 card3
+crw-rw----  1 root video  226,   4 Jul  2 23:27 card4
+crw-rw-rw-  1 root render 226, 128 Jul  2 23:27 renderD128
+crw-rw-rw-  1 root render 226, 129 Jul  2 23:27 renderD129
+crw-rw-rw-  1 root render 226, 130 Jul  2 23:27 renderD130
+crw-rw-rw-  1 root render 226, 131 Jul  2 23:27 renderD131
+nvidia_uvm           3923968  4
+nvidia_drm            135168  0
+nvidia_modeset       1552384  1 nvidia_drm
+video                  77824  1 nvidia_modeset
+nvidia              89890816  72 nvidia_uvm,gdrdrv,nvidia_modeset
+/dev/nvidia0
+/dev/nvidia1
+/dev/nvidia2
+/dev/nvidia3
+/dev/nvidiactl
+/dev/nvidia-modeset
+/dev/nvidia-nvswitchctl
+/dev/nvidia-uvm
+/dev/nvidia-uvm-tools
+
+/dev/nvidia-caps:
+nvidia-cap1
+nvidia-cap2
+===== chrome://gpu dump -> e1c_logs/chrome_gpu.html =====
+gpu dump exit=0 size=75226
+dev server http_code=200
+----- combo [enable-gpu] -----
+exit=0
+adapter: vendor=google architecture=swiftshader device= description=
+subgroupSize: min=4 max=4
+CORRECTNESS: PASS
+----- combo [gpu-sandbox-off] -----

@@ -1,0 +1,84 @@
+num of sm 108 num of thread per block 1024
+using 18446744073709551615 as empty hash entry
+Input assign rows: 1981259
+reversing assign ... 
+Input dereference rows: 7502956
+reversing dereference ... 
+Build hash table time: 0.0442235
+ memory alloc time: 0.000562176 ; Join time: 0.0233957 ; merge full time: 0.00106086 ; rebuild full time: 0.00895181 ; rebuild delta time: 0.00723763 ; set diff time: 0.00202739
+Rebuild relation detail time : rebuild rel sort time: 0 ; rebuild rel unique time: 0 ; rebuild rel index time: 0.0130458
+init scc time: 0.0539689
+init scc time (chono): 53
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ACopy value_flow_2__1_2 to value_flow_2__2_1
+ACopy memory_alias_2__1_2 to memory_alias_2__2_1
+ memory alloc time: 0.0347996 ; Join time: 0.378285 ; merge full time: 0.0314112 ; rebuild full time: 0.0207636 ; rebuild delta time: 0.0235274 ; set diff time: 0.0671446
+Rebuild relation detail time : rebuild rel sort time: 0 ; rebuild rel unique time: 0 ; rebuild rel index time: 0.0283453
+analysis scc time: 0.794721
+analysis scc time (chono): 794
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+join detail: 
+compute size time:  0.0350884
+reduce + scan time: 0.0284232
+fetch result time:  0.0461025
+sort time:          0.158906
+build index time:   0
+merge time:         0.00976384
+unique time:        0.036372

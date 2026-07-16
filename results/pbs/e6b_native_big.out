@@ -1,0 +1,667 @@
+===== e6b start: Thu Jul 16 07:02:07 PM UTC 2026 on x3001c0s7b0n0 =====
+NVIDIA A100-SXM4-40GB, 570.124.06, 40960 MiB
+===== native V0 httpd warmup 1/2 Thu Jul 16 07:02:07 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBuffer, label = 'setop result'
+    Buffer size 395480048 is greater than the maximum buffer size (268435456)
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBindGroup
+    Buffer with 'setop result' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderSetBindGroup
+    In a set_bind_group command
+      BindGroup with '' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderEnd
+    In a dispatch command, indirect:false
+      The current set ComputePipeline with 'pack_pairs' label expects a BindGroup to be set at index 0
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuCommandEncoderFinish
+    Command encoder is invalid
+
+
+thread '<unnamed>' panicked at src/lib.rs:598:5:
+Error in wgpuQueueSubmit: Validation Error
+
+Caused by:
+  CommandBuffer with '' label is invalid
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+fatal runtime error: failed to initiate panic, error 5
+timeout: the monitored command dumped core
+/var/spool/pbs/mom_priv/jobs/7259312.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 32: 3997454 Aborted                 timeout 1800 ./cspa_native "$ds" "$DATA" 2>&1
+     3997455 Done                    | tee "$OUT/$(date +%F)-native-v0-$ds-a100-run$i.log"
+exit=134
+===== native V0 httpd warmup 2/2 Thu Jul 16 07:03:11 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBuffer, label = 'setop result'
+    Buffer size 395480048 is greater than the maximum buffer size (268435456)
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBindGroup
+    Buffer with 'setop result' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderSetBindGroup
+    In a set_bind_group command
+      BindGroup with '' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderEnd
+    In a dispatch command, indirect:false
+      The current set ComputePipeline with 'pack_pairs' label expects a BindGroup to be set at index 0
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuCommandEncoderFinish
+    Command encoder is invalid
+
+
+thread '<unnamed>' panicked at src/lib.rs:598:5:
+Error in wgpuQueueSubmit: Validation Error
+
+Caused by:
+  CommandBuffer with '' label is invalid
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+fatal runtime error: failed to initiate panic, error 5
+timeout: the monitored command dumped core
+/var/spool/pbs/mom_priv/jobs/7259312.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 32: 3998061 Aborted                 timeout 1800 ./cspa_native "$ds" "$DATA" 2>&1
+     3998062 Done                    | tee "$OUT/$(date +%F)-native-v0-$ds-a100-run$i.log"
+exit=134
+===== native V0 httpd run 1/5 Thu Jul 16 07:04:14 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBuffer, label = 'setop result'
+    Buffer size 395480048 is greater than the maximum buffer size (268435456)
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBindGroup
+    Buffer with 'setop result' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderSetBindGroup
+    In a set_bind_group command
+      BindGroup with '' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderEnd
+    In a dispatch command, indirect:false
+      The current set ComputePipeline with 'pack_pairs' label expects a BindGroup to be set at index 0
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuCommandEncoderFinish
+    Command encoder is invalid
+
+
+thread '<unnamed>' panicked at src/lib.rs:598:5:
+Error in wgpuQueueSubmit: Validation Error
+
+Caused by:
+  CommandBuffer with '' label is invalid
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+fatal runtime error: failed to initiate panic, error 5
+timeout: the monitored command dumped core
+/var/spool/pbs/mom_priv/jobs/7259312.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 32: 3998528 Aborted                 timeout 1800 ./cspa_native "$ds" "$DATA" 2>&1
+     3998529 Done                    | tee "$OUT/$(date +%F)-native-v0-$ds-a100-run$i.log"
+exit=134
+===== native V0 httpd run 2/5 Thu Jul 16 07:05:18 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBuffer, label = 'setop result'
+    Buffer size 395480048 is greater than the maximum buffer size (268435456)
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBindGroup
+    Buffer with 'setop result' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderSetBindGroup
+    In a set_bind_group command
+      BindGroup with '' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderEnd
+    In a dispatch command, indirect:false
+      The current set ComputePipeline with 'pack_pairs' label expects a BindGroup to be set at index 0
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuCommandEncoderFinish
+    Command encoder is invalid
+
+
+thread '<unnamed>' panicked at src/lib.rs:598:5:
+Error in wgpuQueueSubmit: Validation Error
+
+Caused by:
+  CommandBuffer with '' label is invalid
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+fatal runtime error: failed to initiate panic, error 5
+timeout: the monitored command dumped core
+/var/spool/pbs/mom_priv/jobs/7259312.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 32: 3998971 Aborted                 timeout 1800 ./cspa_native "$ds" "$DATA" 2>&1
+     3998972 Done                    | tee "$OUT/$(date +%F)-native-v0-$ds-a100-run$i.log"
+exit=134
+===== native V0 httpd run 3/5 Thu Jul 16 07:06:21 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBuffer, label = 'setop result'
+    Buffer size 395480048 is greater than the maximum buffer size (268435456)
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBindGroup
+    Buffer with 'setop result' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderSetBindGroup
+    In a set_bind_group command
+      BindGroup with '' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderEnd
+    In a dispatch command, indirect:false
+      The current set ComputePipeline with 'pack_pairs' label expects a BindGroup to be set at index 0
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuCommandEncoderFinish
+    Command encoder is invalid
+
+
+thread '<unnamed>' panicked at src/lib.rs:598:5:
+Error in wgpuQueueSubmit: Validation Error
+
+Caused by:
+  CommandBuffer with '' label is invalid
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+fatal runtime error: failed to initiate panic, error 5
+timeout: the monitored command dumped core
+/var/spool/pbs/mom_priv/jobs/7259312.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 32: 3999416 Aborted                 timeout 1800 ./cspa_native "$ds" "$DATA" 2>&1
+     3999417 Done                    | tee "$OUT/$(date +%F)-native-v0-$ds-a100-run$i.log"
+exit=134
+===== native V0 httpd run 4/5 Thu Jul 16 07:07:25 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBuffer, label = 'setop result'
+    Buffer size 395480048 is greater than the maximum buffer size (268435456)
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBindGroup
+    Buffer with 'setop result' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderSetBindGroup
+    In a set_bind_group command
+      BindGroup with '' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderEnd
+    In a dispatch command, indirect:false
+      The current set ComputePipeline with 'pack_pairs' label expects a BindGroup to be set at index 0
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuCommandEncoderFinish
+    Command encoder is invalid
+
+
+thread '<unnamed>' panicked at src/lib.rs:598:5:
+Error in wgpuQueueSubmit: Validation Error
+
+Caused by:
+  CommandBuffer with '' label is invalid
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+fatal runtime error: failed to initiate panic, error 5
+timeout: the monitored command dumped core
+/var/spool/pbs/mom_priv/jobs/7259312.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 32: 3999861 Aborted                 timeout 1800 ./cspa_native "$ds" "$DATA" 2>&1
+     3999862 Done                    | tee "$OUT/$(date +%F)-native-v0-$ds-a100-run$i.log"
+exit=134
+===== native V0 httpd run 5/5 Thu Jul 16 07:08:28 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBuffer, label = 'setop result'
+    Buffer size 395480048 is greater than the maximum buffer size (268435456)
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBindGroup
+    Buffer with 'setop result' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderSetBindGroup
+    In a set_bind_group command
+      BindGroup with '' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderEnd
+    In a dispatch command, indirect:false
+      The current set ComputePipeline with 'pack_pairs' label expects a BindGroup to be set at index 0
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuCommandEncoderFinish
+    Command encoder is invalid
+
+
+thread '<unnamed>' panicked at src/lib.rs:598:5:
+Error in wgpuQueueSubmit: Validation Error
+
+Caused by:
+  CommandBuffer with '' label is invalid
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+fatal runtime error: failed to initiate panic, error 5
+timeout: the monitored command dumped core
+/var/spool/pbs/mom_priv/jobs/7259312.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 32: 4000305 Aborted                 timeout 1800 ./cspa_native "$ds" "$DATA" 2>&1
+     4000306 Done                    | tee "$OUT/$(date +%F)-native-v0-$ds-a100-run$i.log"
+exit=134
+===== native V0 httpd CSPA_ITER_LOG run Thu Jul 16 07:09:32 PM UTC 2026 =====
+/var/spool/pbs/mom_priv/jobs/7259312.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 31: 4000756 Aborted                 CSPA_ITER_LOG=1 timeout 1800 ./cspa_native "$ds" "$DATA" > "$OUT/$(date +%F)-native-v0-$ds-a100-iterlog.log" 2>&1
+exit=134
+===== native V0 postgresql warmup 1/2 Thu Jul 16 07:10:35 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBuffer, label = 'setop result'
+    Buffer size 310522512 is greater than the maximum buffer size (268435456)
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBindGroup
+    Buffer with 'setop result' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderSetBindGroup
+    In a set_bind_group command
+      BindGroup with '' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderEnd
+    In a dispatch command, indirect:false
+      The current set ComputePipeline with 'pack_pairs' label expects a BindGroup to be set at index 0
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuCommandEncoderFinish
+    Command encoder is invalid
+
+
+thread '<unnamed>' panicked at src/lib.rs:598:5:
+Error in wgpuQueueSubmit: Validation Error
+
+Caused by:
+  CommandBuffer with '' label is invalid
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+fatal runtime error: failed to initiate panic, error 5
+timeout: the monitored command dumped core
+/var/spool/pbs/mom_priv/jobs/7259312.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 32: 4001219 Aborted                 timeout 1800 ./cspa_native "$ds" "$DATA" 2>&1
+     4001220 Done                    | tee "$OUT/$(date +%F)-native-v0-$ds-a100-run$i.log"
+exit=134
+===== native V0 postgresql warmup 2/2 Thu Jul 16 07:11:38 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBuffer, label = 'setop result'
+    Buffer size 310522512 is greater than the maximum buffer size (268435456)
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBindGroup
+    Buffer with 'setop result' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderSetBindGroup
+    In a set_bind_group command
+      BindGroup with '' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderEnd
+    In a dispatch command, indirect:false
+      The current set ComputePipeline with 'pack_pairs' label expects a BindGroup to be set at index 0
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuCommandEncoderFinish
+    Command encoder is invalid
+
+
+thread '<unnamed>' panicked at src/lib.rs:598:5:
+Error in wgpuQueueSubmit: Validation Error
+
+Caused by:
+  CommandBuffer with '' label is invalid
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+fatal runtime error: failed to initiate panic, error 5
+timeout: the monitored command dumped core
+/var/spool/pbs/mom_priv/jobs/7259312.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 32: 4001662 Aborted                 timeout 1800 ./cspa_native "$ds" "$DATA" 2>&1
+     4001663 Done                    | tee "$OUT/$(date +%F)-native-v0-$ds-a100-run$i.log"
+exit=134
+===== native V0 postgresql run 1/5 Thu Jul 16 07:12:41 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBuffer, label = 'setop result'
+    Buffer size 310522512 is greater than the maximum buffer size (268435456)
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBindGroup
+    Buffer with 'setop result' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderSetBindGroup
+    In a set_bind_group command
+      BindGroup with '' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderEnd
+    In a dispatch command, indirect:false
+      The current set ComputePipeline with 'pack_pairs' label expects a BindGroup to be set at index 0
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuCommandEncoderFinish
+    Command encoder is invalid
+
+
+thread '<unnamed>' panicked at src/lib.rs:598:5:
+Error in wgpuQueueSubmit: Validation Error
+
+Caused by:
+  CommandBuffer with '' label is invalid
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+fatal runtime error: failed to initiate panic, error 5
+timeout: the monitored command dumped core
+/var/spool/pbs/mom_priv/jobs/7259312.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 32: 4002144 Aborted                 timeout 1800 ./cspa_native "$ds" "$DATA" 2>&1
+     4002145 Done                    | tee "$OUT/$(date +%F)-native-v0-$ds-a100-run$i.log"
+exit=134
+===== native V0 postgresql run 2/5 Thu Jul 16 07:13:44 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBuffer, label = 'setop result'
+    Buffer size 310522512 is greater than the maximum buffer size (268435456)
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBindGroup
+    Buffer with 'setop result' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderSetBindGroup
+    In a set_bind_group command
+      BindGroup with '' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderEnd
+    In a dispatch command, indirect:false
+      The current set ComputePipeline with 'pack_pairs' label expects a BindGroup to be set at index 0
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuCommandEncoderFinish
+    Command encoder is invalid
+
+
+thread '<unnamed>' panicked at src/lib.rs:598:5:
+Error in wgpuQueueSubmit: Validation Error
+
+Caused by:
+  CommandBuffer with '' label is invalid
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+fatal runtime error: failed to initiate panic, error 5
+timeout: the monitored command dumped core
+/var/spool/pbs/mom_priv/jobs/7259312.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 32: 4002640 Aborted                 timeout 1800 ./cspa_native "$ds" "$DATA" 2>&1
+     4002641 Done                    | tee "$OUT/$(date +%F)-native-v0-$ds-a100-run$i.log"
+exit=134
+===== native V0 postgresql run 3/5 Thu Jul 16 07:14:46 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBuffer, label = 'setop result'
+    Buffer size 310522512 is greater than the maximum buffer size (268435456)
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBindGroup
+    Buffer with 'setop result' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderSetBindGroup
+    In a set_bind_group command
+      BindGroup with '' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderEnd
+    In a dispatch command, indirect:false
+      The current set ComputePipeline with 'pack_pairs' label expects a BindGroup to be set at index 0
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuCommandEncoderFinish
+    Command encoder is invalid
+
+
+thread '<unnamed>' panicked at src/lib.rs:598:5:
+Error in wgpuQueueSubmit: Validation Error
+
+Caused by:
+  CommandBuffer with '' label is invalid
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+fatal runtime error: failed to initiate panic, error 5
+timeout: the monitored command dumped core
+/var/spool/pbs/mom_priv/jobs/7259312.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 32: 4003089 Aborted                 timeout 1800 ./cspa_native "$ds" "$DATA" 2>&1
+     4003090 Done                    | tee "$OUT/$(date +%F)-native-v0-$ds-a100-run$i.log"
+exit=134
+===== native V0 postgresql run 4/5 Thu Jul 16 07:15:49 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBuffer, label = 'setop result'
+    Buffer size 310522512 is greater than the maximum buffer size (268435456)
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBindGroup
+    Buffer with 'setop result' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderSetBindGroup
+    In a set_bind_group command
+      BindGroup with '' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderEnd
+    In a dispatch command, indirect:false
+      The current set ComputePipeline with 'pack_pairs' label expects a BindGroup to be set at index 0
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuCommandEncoderFinish
+    Command encoder is invalid
+
+
+thread '<unnamed>' panicked at src/lib.rs:598:5:
+Error in wgpuQueueSubmit: Validation Error
+
+Caused by:
+  CommandBuffer with '' label is invalid
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+fatal runtime error: failed to initiate panic, error 5
+timeout: the monitored command dumped core
+/var/spool/pbs/mom_priv/jobs/7259312.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 32: 4003570 Aborted                 timeout 1800 ./cspa_native "$ds" "$DATA" 2>&1
+     4003571 Done                    | tee "$OUT/$(date +%F)-native-v0-$ds-a100-run$i.log"
+exit=134
+===== native V0 postgresql run 5/5 Thu Jul 16 07:16:52 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBuffer, label = 'setop result'
+    Buffer size 310522512 is greater than the maximum buffer size (268435456)
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBindGroup
+    Buffer with 'setop result' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderSetBindGroup
+    In a set_bind_group command
+      BindGroup with '' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderEnd
+    In a dispatch command, indirect:false
+      The current set ComputePipeline with 'pack_pairs' label expects a BindGroup to be set at index 0
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuCommandEncoderFinish
+    Command encoder is invalid
+
+
+thread '<unnamed>' panicked at src/lib.rs:598:5:
+Error in wgpuQueueSubmit: Validation Error
+
+Caused by:
+  CommandBuffer with '' label is invalid
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+fatal runtime error: failed to initiate panic, error 5
+timeout: the monitored command dumped core
+/var/spool/pbs/mom_priv/jobs/7259312.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 32: 4004015 Aborted                 timeout 1800 ./cspa_native "$ds" "$DATA" 2>&1
+     4004016 Done                    | tee "$OUT/$(date +%F)-native-v0-$ds-a100-run$i.log"
+exit=134
+===== native V0 postgresql CSPA_ITER_LOG run Thu Jul 16 07:17:54 PM UTC 2026 =====
+/var/spool/pbs/mom_priv/jobs/7259312.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov.SC: line 31: 4004458 Aborted                 CSPA_ITER_LOG=1 timeout 1800 ./cspa_native "$ds" "$DATA" > "$OUT/$(date +%F)-native-v0-$ds-a100-iterlog.log" 2>&1
+exit=134
+===== e6b end: Thu Jul 16 07:18:57 PM UTC 2026 =====

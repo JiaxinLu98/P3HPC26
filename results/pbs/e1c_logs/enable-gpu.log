@@ -1,0 +1,123 @@
+[console +6.078s] [webpack-dev-server] Server started: Hot Module Replacement enabled, Live Reloading enabled, Progress disabled, Overlay enabled.
+[console +6.080s] [HMR] Waiting for update signal from WDS...
+[console +6.091s] Failed to load resource: the server responded with a status of 404 (Not Found)
+[console +6.124s] code: measure-v1 (frozen 2026-07-15)
+[console +6.124s] date: 2026-07-16T18:48:42.798Z
+[console +6.124s] userAgent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36
+[console +6.125s] adapter: vendor=google architecture=swiftshader device= description=
+[console +6.125s] subgroupSize: min=4 max=4
+[console +6.125s] features: subgroups, timestamp-query
+[console +6.125s] maxStorageBufferBindingSize: 1073741824
+[console +6.125s] maxBufferSize: 1073741824
+[console +6.126s] dataset: toy
+[console +6.126s] variant: v0
+[console +6.126s] ---
+[console +6.126s] sortBits: 32 (dataset max id 23)
+[console +6.126s] joinMode: hash
+[console +6.126s] joinWg: 256
+[console +6.126s] fused: 0
+[console +6.126s] soa: 0
+[console +6.129s] Input assign rows: 40
+[console +6.129s] Input dereference rows: 40
+[console +17.459s] fixpoint reached after 3 iterations
+[console +17.459s] init scc time: 320.9 ms
+[console +18.592s] fixpoint reached after 5 iterations
+[console +18.592s] analysis scc time: 1132.5 ms
+[console +18.592s] assign_2__2_1 full size: 23
+[console +18.593s] dereference_2__1_2 full size: 24
+[console +18.593s] value_flow_2__1_2 full size: 57
+[console +18.593s] value_flow_2__2_1 full size: 57
+[console +18.593s] memory_alias_2__1_2 full size: 42
+[console +18.593s] memory_alias_2__2_1 full size: 42
+[console +18.593s] value_alias_2__1_2 full size: 114
+[console +18.593s] ---
+[console +18.593s] end-to-end time: 12463.8 ms
+[console +18.594s] iterations: init=3 analysis=5
+[console +18.594s] host-device protocol: submits=315 waits=315 readbacks=110
+[console +18.594s] peak tracked GPU memory: 0.00 GB
+[console +18.595s] === join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+load:sort                       |  10976.900 |    107.709 |   10869.191 |      3
+join:sort                       |    887.800 |    858.951 |      28.849 |     27
+join:merge                      |     93.100 |     51.240 |      41.860 |     12
+lie:set-diff                    |     68.400 |     41.561 |      26.839 |     10
+join:unique                     |     75.200 |     14.474 |      60.726 |     27
+join:reduce-scan                |     70.700 |     17.066 |      53.634 |     26
+lie:merge-full                  |     45.800 |     23.786 |      22.014 |     11
+join:compute-size               |     61.000 |      0.790 |      60.210 |     26
+join:fetch-result               |     56.600 |      0.773 |      55.827 |     24
+lie:rebuild-delta               |     26.300 |      0.455 |      25.845 |     11
+copy:project                    |     26.200 |      0.277 |      25.923 |     11
+load:unique                     |     24.200 |      2.039 |      22.161 |      3
+lie:index-full                  |     19.000 |      0.421 |      18.579 |      8
+join:build-index                |      9.600 |      0.151 |       9.449 |      4
+lie:init-delta                  |      9.500 |      0.166 |       9.334 |      4
+load:index                      |      7.700 |      0.198 |       7.502 |      3
+[console +18.595s] ---
+[console +18.595s] running CPU reference (naive fixpoint) ...
+[console +18.598s] value_flow: cpu=57 gpu=57 OK
+[console +18.598s] value_alias: cpu=114 gpu=114 OK
+[console +18.598s] memory_alias: cpu=42 gpu=42 OK
+[console +18.598s] CORRECTNESS: PASS
+===== #log =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-16T18:48:42.798Z
+userAgent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36
+adapter: vendor=google architecture=swiftshader device= description=
+subgroupSize: min=4 max=4
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 1073741824
+maxBufferSize: 1073741824
+dataset: toy
+variant: v0
+---
+sortBits: 32 (dataset max id 23)
+joinMode: hash
+joinWg: 256
+fused: 0
+soa: 0
+Input assign rows: 40
+Input dereference rows: 40
+fixpoint reached after 3 iterations
+init scc time: 320.9 ms
+fixpoint reached after 5 iterations
+analysis scc time: 1132.5 ms
+assign_2__2_1 full size: 23
+dereference_2__1_2 full size: 24
+value_flow_2__1_2 full size: 57
+value_flow_2__2_1 full size: 57
+memory_alias_2__1_2 full size: 42
+memory_alias_2__2_1 full size: 42
+value_alias_2__1_2 full size: 114
+---
+end-to-end time: 12463.8 ms
+iterations: init=3 analysis=5
+host-device protocol: submits=315 waits=315 readbacks=110
+peak tracked GPU memory: 0.00 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+load:sort                       |  10976.900 |    107.709 |   10869.191 |      3
+join:sort                       |    887.800 |    858.951 |      28.849 |     27
+join:merge                      |     93.100 |     51.240 |      41.860 |     12
+lie:set-diff                    |     68.400 |     41.561 |      26.839 |     10
+join:unique                     |     75.200 |     14.474 |      60.726 |     27
+join:reduce-scan                |     70.700 |     17.066 |      53.634 |     26
+lie:merge-full                  |     45.800 |     23.786 |      22.014 |     11
+join:compute-size               |     61.000 |      0.790 |      60.210 |     26
+join:fetch-result               |     56.600 |      0.773 |      55.827 |     24
+lie:rebuild-delta               |     26.300 |      0.455 |      25.845 |     11
+copy:project                    |     26.200 |      0.277 |      25.923 |     11
+load:unique                     |     24.200 |      2.039 |      22.161 |      3
+lie:index-full                  |     19.000 |      0.421 |      18.579 |      8
+join:build-index                |      9.600 |      0.151 |       9.449 |      4
+lie:init-delta                  |      9.500 |      0.166 |       9.334 |      4
+load:index                      |      7.700 |      0.198 |       7.502 |      3
+---
+running CPU reference (naive fixpoint) ...
+value_flow: cpu=57 gpu=57 OK
+value_alias: cpu=114 gpu=114 OK
+memory_alias: cpu=42 gpu=42 OK
+CORRECTNESS: PASS
+

@@ -1,0 +1,32 @@
+#!/bin/bash
+#PBS -N e5_cuda
+#PBS -A dist_relational_alg
+#PBS -q debug
+#PBS -l select=1:system=polaris
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=home
+#PBS -j oe
+#PBS -o /home/jiaxin98/P3HPC26/results/pbs/e5_cuda.out
+
+# E5: same-device CUDA gdlog baseline. 2 warmup + 5 measured per dataset,
+# 60 s cooldown between runs. Counts checked against Souffle ground truth
+# in post-processing (full stdout archived per run).
+set -u
+CSPA_BIN=$HOME/gdlog-main/build/CSPA
+DATA=/home/jiaxin98/P3HPC26/tools/raw
+OUT=/home/jiaxin98/P3HPC26/results/bench
+
+echo "===== e5 start: $(date) on $(hostname) ====="
+export CUDA_VISIBLE_DEVICES=0
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader | head -1
+mkdir -p "$OUT"
+
+for ds in linux httpd postgresql; do
+    for i in 1 2 3 4 5 6 7; do
+        echo "===== CSPA $ds run $i/7 $(date) ====="
+        "$CSPA_BIN" "$DATA/$ds" 2>&1 | tee "$OUT/$(date +%F)-cuda-gdlog-$ds-run$i.log"
+        echo "exit=$?"
+        [ "$i" -lt 7 ] && sleep 60
+    done
+done
+echo "===== e5 end: $(date) ====="

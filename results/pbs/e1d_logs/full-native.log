@@ -1,0 +1,8 @@
+[console +8.940s] [webpack-dev-server] Server started: Hot Module Replacement enabled, Live Reloading enabled, Progress disabled, Overlay enabled.
+[console +8.942s] [HMR] Waiting for update signal from WDS...
+[console +8.954s] Failed to load resource: the server responded with a status of 404 (Not Found)
+[console +12.444s] Failed to create WebGPU Context Provider
+[console +12.445s] No WebGPU adapter.
+===== #log =====
+No WebGPU adapter.
+

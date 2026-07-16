@@ -1,0 +1,66 @@
+#!/bin/bash
+#PBS -N e1c_gpu_diag2
+#PBS -A dist_relational_alg
+#PBS -q debug
+#PBS -l select=1:system=polaris
+#PBS -l walltime=00:30:00
+#PBS -l filesystems=home
+#PBS -j oe
+#PBS -o /home/jiaxin98/P3HPC26/results/pbs/e1c_gpu_diag2.out
+
+# E1c: Chrome-on-A100 diagnosis round 2. wgpu-native reaches the A100 via
+# Vulkan, so the stack is fine — Chrome alone falls back to SwiftShader.
+# Full per-combo logs (no truncation), /dev/dri check, chrome://gpu dump.
+set -u
+cd /home/jiaxin98/P3HPC26
+LOGD=/home/jiaxin98/P3HPC26/results/pbs/e1c_logs
+mkdir -p "$LOGD"
+
+export CUDA_VISIBLE_DEVICES=0
+export TMPDIR=/tmp
+export CHROME_PATH=$(echo $HOME/chrome/chrome/linux-*/chrome-linux64/chrome)
+
+echo "===== e1c start: $(date) on $(hostname) ====="
+nvidia-smi --query-gpu=name,driver_version --format=csv,noheader | head -1
+
+echo "===== node graphics surface ====="
+ls -la /dev/dri 2>&1 || echo "NO /dev/dri"
+lsmod 2>/dev/null | grep -E "nvidia|drm" || cat /proc/modules 2>/dev/null | grep -E "nvidia|drm" || echo "no module list"
+ls /dev/nvidia* 2>/dev/null
+
+echo "===== chrome://gpu dump -> e1c_logs/chrome_gpu.html ====="
+timeout 60 "$CHROME_PATH" --headless=new --no-sandbox --disable-dev-shm-usage \
+  --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU --use-vulkan=native \
+  --use-angle=vulkan --disable-vulkan-surface --enable-gpu \
+  --dump-dom chrome://gpu > "$LOGD/chrome_gpu.html" 2>"$LOGD/chrome_gpu.stderr"
+echo "gpu dump exit=$? size=$(wc -c < "$LOGD/chrome_gpu.html")"
+grep -oE "feature_status[^<]*|WebGPU[^<]{0,80}|Vulkan[^<]{0,80}" "$LOGD/chrome_gpu.html" 2>/dev/null | sort -u | head -20
+
+(npx webpack serve --port 8080 >/tmp/serve.log 2>&1 &)
+for i in $(seq 1 60); do
+    code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/ || true)
+    [ "$code" = "200" ] && break
+    sleep 2
+done
+echo "dev server http_code=$code"
+[ "$code" != "200" ] && { echo "SERVER FAILED"; tail -30 /tmp/serve.log; exit 1; }
+
+try_flags() {
+    local name="$1" flags="$2" envs="${3:-}"
+    echo "----- combo [$name] -----"
+    env $envs CHROME_FLAGS="$flags" node tools/smoke_test.js toy 120 v0 \
+        > "$LOGD/$name.log" 2>&1
+    echo "exit=$?"
+    grep -E "adapter:|subgroupSize:|CORRECTNESS" "$LOGD/$name.log" | grep -v console | head -4
+}
+
+try_flags enable-gpu "--use-angle=vulkan --enable-features=Vulkan,WebGPU --enable-gpu --disable-dev-shm-usage"
+try_flags gpu-sandbox-off "--use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-gpu-sandbox --disable-dev-shm-usage"
+try_flags full-native "--use-vulkan=native --use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-vulkan-surface --enable-gpu --disable-gpu-sandbox --ignore-gpu-blocklist --disable-dev-shm-usage"
+try_flags angle-default-vk "--use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan,WebGPU --disable-vulkan-surface --enable-gpu --disable-dev-shm-usage"
+try_flags loader-debug "--use-vulkan=native --use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-vulkan-surface --enable-gpu --disable-gpu-sandbox --enable-logging=stderr --v=1 --disable-dev-shm-usage" "VK_LOADER_DEBUG=all"
+
+echo "===== loader-debug stderr highlights ====="
+grep -iE "nvidia|icd|vk_error|failed|swiftshader|vulkan" "$LOGD/loader-debug.log" | grep -v console | head -40
+
+echo "===== e1c end: $(date) ====="

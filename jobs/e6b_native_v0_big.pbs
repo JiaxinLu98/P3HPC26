@@ -1,0 +1,46 @@
+#!/bin/bash
+#PBS -N e6b_native_big
+#PBS -A dist_relational_alg
+#PBS -q debug
+#PBS -l select=1:system=polaris
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=home
+#PBS -j oe
+#PBS -o /home/jiaxin98/P3HPC26/results/pbs/e6b_native_big.out
+
+# E6b: native V0 (wgpu-native, Vulkan) on the big datasets — httpd +
+# postgresql. Banned on the 6 GB laptop (httpd V0 transient peak 7.66 GB);
+# on 40 GB they are mid-size loads. 2 warmup + 5 measured, 60 s cooldown,
+# plus one CSPA_ITER_LOG run each (delta-tax figure input).
+set -u -o pipefail
+BIN=$HOME/cspa-native-build/cspa_native
+DATA=/home/jiaxin98/P3HPC26/public/data/cspa
+OUT=/home/jiaxin98/P3HPC26/results/bench
+mkdir -p "$OUT"
+
+export CUDA_VISIBLE_DEVICES=0
+export TMPDIR=/tmp
+# Build tree was relocated out of the repo (webpack noise) — RPATH points at
+# the old path, so the wgpu library must be found via LD_LIBRARY_PATH.
+export LD_LIBRARY_PATH=$HOME/cspa-native-build${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+
+echo "===== e6b start: $(date) on $(hostname) ====="
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader | head -1
+
+cd $HOME/cspa-native-build
+for ds in httpd postgresql; do
+    for i in 1 2 3 4 5 6 7; do
+        kind=$([ $i -le 2 ] && echo "warmup $i/2" || echo "run $((i-2))/5")
+        echo "===== native V0 $ds $kind $(date) ====="
+        timeout 1800 ./cspa_native "$ds" "$DATA" 2>&1 | tee "$OUT/$(date +%F)-native-v0-$ds-a100-run$i.log"
+        echo "exit=$?"
+        sleep 60
+    done
+    echo "===== native V0 $ds CSPA_ITER_LOG run $(date) ====="
+    CSPA_ITER_LOG=1 timeout 1800 ./cspa_native "$ds" "$DATA" > "$OUT/$(date +%F)-native-v0-$ds-a100-iterlog.log" 2>&1
+    echo "exit=$?"
+    grep -E "adapter:|analysis scc|end-to-end|full size" "$OUT/$(date +%F)-native-v0-$ds-a100-iterlog.log" | head -10
+    sleep 60
+done
+
+echo "===== e6b end: $(date) ====="
