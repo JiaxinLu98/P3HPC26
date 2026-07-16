@@ -258,6 +258,36 @@ async function main(): Promise<void> {
                 tmp_rel_ma1: 1 << 24,
                 tmp_rel_ma2: 1 << 24,
             };
+        } else if (dataset === 'httpd') {
+            // Calibrated on A100 (e4cal 2026-07-16, LIE_DEBUG V1-full):
+            // max per-iteration newts ×~1.1 — VA 46.54M, MA 18.73M,
+            // VF 0.90M; tmp join totals peak 29.5M (def) → 2^25.
+            // Pool from max join total 84.99M ×1.1 → ?pool=94371840.
+            ctx2.newtCapInit = {
+                value_flow_2__1_2: 1_000_000,
+                value_flow_2__2_1: 1_000_000,
+                memory_alias_2__1_2: 20_700_000,
+                memory_alias_2__2_1: 20_700_000,
+                value_alias_2__1_2: 51_200_000,
+                tmp_rel_def: 1 << 25,
+                tmp_rel_ma1: 1 << 25,
+                tmp_rel_ma2: 1 << 25,
+            };
+        } else if (dataset === 'postgresql') {
+            // Calibrated on A100 (e4cal 2026-07-16, LIE_DEBUG V1-full):
+            // VA 30.06M, MA 9.14M, VF 2.97M ×~1.1; tmp peak 16.3M (def)
+            // → 2^25 (2^24 leaves <3% headroom). Pool from max join
+            // total 39.86M ×1.1 → ?pool=44040192.
+            ctx2.newtCapInit = {
+                value_flow_2__1_2: 3_300_000,
+                value_flow_2__2_1: 3_300_000,
+                memory_alias_2__1_2: 10_100_000,
+                memory_alias_2__2_1: 10_100_000,
+                value_alias_2__1_2: 33_100_000,
+                tmp_rel_def: 1 << 25,
+                tmp_rel_ma1: 1 << 25,
+                tmp_rel_ma2: 1 << 25,
+            };
         }
         ctx = ctx2;
         engine = {
