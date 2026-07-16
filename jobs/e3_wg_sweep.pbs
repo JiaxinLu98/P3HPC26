@@ -15,7 +15,7 @@ cd /home/jiaxin98/P3HPC26
 export CUDA_VISIBLE_DEVICES=0
 export TMPDIR=/tmp
 export CHROME_PATH=$(echo $HOME/chrome/chrome/linux-*/chrome-linux64/chrome)
-export CHROME_FLAGS="--use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-dev-shm-usage"
+export CHROME_FLAGS="--use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan,WebGPU --disable-vulkan-surface --enable-gpu --disable-dev-shm-usage"
 
 echo "===== e3 start: $(date) on $(hostname) ====="
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader | head -1

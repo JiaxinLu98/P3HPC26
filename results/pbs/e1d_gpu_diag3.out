@@ -1,0 +1,16 @@
+===== e1d start: Thu Jul 16 06:59:32 PM UTC 2026 on x3205c0s19b1n0 =====
+NVIDIA A100-SXM4-40GB, 570.124.06
+dev server http_code=200
+----- combo [full-native] -----
+exit=1
+----- combo [angle-default-vk] -----
+exit=0
+adapter: vendor=nvidia architecture=ampere device= description=
+subgroupSize: min=32 max=32
+CORRECTNESS: PASS
+----- combo [vk-only-no-angle] -----
+exit=1
+----- combo [loader-debug] -----
+exit=1
+===== loader-debug: vulkan/icd/gpu-process lines =====
+===== e1d end: Thu Jul 16 07:06:15 PM UTC 2026 =====
