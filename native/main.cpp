@@ -63,6 +63,83 @@ static std::vector<Op> buildOps(const std::vector<OpSpec>& spec, FC fc, FJ fj, F
     return ops;
 }
 
+/** Protocol-primitive unit-price microbench (dataset arg "rtbench"):
+ *  decomposes runtime×platform submit/wait/readback/alloc costs — the
+ *  instrument behind the wgpu-vs-Dawn and consumer-vs-HPC gaps. */
+static int runRtBench(Gpu& g) {
+    auto med = [](std::vector<double>& v) {
+        std::sort(v.begin(), v.end());
+        return v[v.size() / 2];
+    };
+    auto nowMs = [] {
+        return std::chrono::duration<double, std::milli>(
+            std::chrono::high_resolution_clock::now().time_since_epoch()).count();
+    };
+    WGPUBuffer a = pairsBuf(g, "rt a", 1), b = pairsBuf(g, "rt b", 1);
+
+    // Warm up the queue path.
+    for (int i = 0; i < 20; i++) { WGPUCommandEncoder e = newEncoder(g); submitAndWait(g, e); }
+
+    // 1) fire-and-forget submit, amortised over 1000 (one trailing wait).
+    {
+        double t0 = nowMs();
+        for (int i = 0; i < 1000; i++) { WGPUCommandEncoder e = newEncoder(g); submitEncoder(g, e); }
+        gpuBlock(g);
+        printf("rt: submit-nowait amortised    %.4f ms\n", (nowMs() - t0) / 1000.0);
+    }
+    // 2) empty submit + wait.
+    {
+        std::vector<double> s;
+        for (int i = 0; i < 200; i++) {
+            double t0 = nowMs();
+            WGPUCommandEncoder e = newEncoder(g);
+            submitAndWait(g, e);
+            s.push_back(nowMs() - t0);
+        }
+        printf("rt: submit+wait median         %.4f ms\n", med(s));
+    }
+    // 3) submit(copy 8B)+wait.
+    {
+        std::vector<double> s;
+        for (int i = 0; i < 200; i++) {
+            double t0 = nowMs();
+            WGPUCommandEncoder e = newEncoder(g);
+            copyB2B(e, a, 0, b, 0, 8);
+            submitAndWait(g, e);
+            s.push_back(nowMs() - t0);
+        }
+        printf("rt: submit(copy)+wait median   %.4f ms\n", med(s));
+    }
+    // 4) 4-byte readback (decision point).
+    {
+        std::vector<double> s;
+        for (int i = 0; i < 200; i++) {
+            double t0 = nowMs();
+            readU32s(g, a, 1);
+            s.push_back(nowMs() - t0);
+        }
+        printf("rt: readback 4B median         %.4f ms\n", med(s));
+    }
+    // 5) 256MB buffer create + first-use (zero-init) + release.
+    {
+        std::vector<double> s;
+        for (int i = 0; i < 20; i++) {
+            double t0 = nowMs();
+            WGPUBuffer big = makeBuf(g, "rt big", 256ull << 20, USAGE_SCM);
+            WGPUCommandEncoder e = newEncoder(g);
+            copyB2B(e, big, 0, b, 0, 8); // forces residency + zero-init
+            submitAndWait(g, e);
+            releaseBuf(big);
+            s.push_back(nowMs() - t0);
+        }
+        printf("rt: 256MB alloc+init median    %.4f ms\n", med(s));
+    }
+    releaseBuf(a); releaseBuf(b);
+    printf("rt: done (submits=%llu waits=%llu readbacks=%llu)\n",
+        (unsigned long long)g.submits, (unsigned long long)g.waits, (unsigned long long)g.readbacks);
+    return 0;
+}
+
 int main(int argc, char** argv) {
     std::string dataset = argc > 1 ? argv[1] : "toy";
     std::string dataDir = argc > 2 ? argv[2] : "../public/data/cspa";
@@ -72,6 +149,11 @@ int main(int argc, char** argv) {
 
     printf("code: measure-v1 native %s (frozen kernels)\n", variant.c_str());
     printf("dataset: %s\n", dataset.c_str());
+
+    if (dataset == "rtbench") {
+        Gpu gb = bootGpu();
+        return runRtBench(gb);
+    }
 
     std::vector<uint32_t> assign, deref;
     if (dataset == "toy") makeToy(assign, deref);
