@@ -12,8 +12,8 @@ A100（40GB/Linux）两列已有/在测；M4 Pro是§5平台图第3列，代表*
 
 **获取代码**：
 ```
-git clone <GitHub仓库URL>   # cspa-webgpu
-cd cspa-webgpu && git checkout -b m4-run measure-v1.1
+git clone https://github.com/JiaxinLu98/P3HPC26.git
+cd P3HPC26 && git checkout -b m4-run measure-v1.1
 ```
 **必须用`measure-v1.1` tag**（native/与Naga修复在measure-v1之后）。数据集
 不在repo里：`bash tools/fetch_data.sh`获取转换。**禁止改动src/引擎代码**；

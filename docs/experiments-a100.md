@@ -13,8 +13,8 @@ dispatch→V2批量读回）×**内核轴**（4个可切换knob）。本机（RT
 
 **获取代码**：
 ```
-git clone <GitHub仓库URL>   # cspa-webgpu
-cd cspa-webgpu && git checkout measure-v1.1
+git clone https://github.com/JiaxinLu98/P3HPC26.git
+cd P3HPC26 && git checkout measure-v1.1
 ```
 **必须用`measure-v1.1` tag**，不要用`measure-v1`（native/与`prefix_sum.wgsl`
 的Naga修复在v1之后）。日志自带`code: measure-v1`指纹。数据集不在repo里：
