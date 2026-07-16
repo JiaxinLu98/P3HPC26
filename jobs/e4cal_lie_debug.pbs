@@ -19,8 +19,8 @@ mkdir -p "$LOGD"
 export CUDA_VISIBLE_DEVICES=0
 export TMPDIR=/tmp
 export CHROME_PATH=$(echo $HOME/chrome/chrome/linux-*/chrome-linux64/chrome)
-# CHROME_FLAGS set per diagnosis (e1c) — filled by the wrapper below.
-export CHROME_FLAGS="${CHROME_FLAGS_OVERRIDE:---use-angle=vulkan --enable-features=Vulkan,WebGPU --disable-dev-shm-usage}"
+# angle-default-vk combo validated in e1d (same as e2a/e2b).
+export CHROME_FLAGS="${CHROME_FLAGS_OVERRIDE:---use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan,WebGPU --disable-vulkan-surface --enable-gpu --disable-dev-shm-usage}"
 
 echo "===== e4cal start: $(date) on $(hostname) ====="
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader | head -1
