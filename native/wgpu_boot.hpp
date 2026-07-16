@@ -44,6 +44,12 @@ inline void onDevice(WGPURequestDeviceStatus s, WGPUDevice d, WGPUStringView m, 
 }
 inline void onError(WGPUDevice const*, WGPUErrorType t, WGPUStringView m, void*, void*) {
     fprintf(stderr, "[WebGPU error %u] %.*s\n", (unsigned)t, (int)m.length, m.data);
+    // Fail fast: any uncaptured device error (validation / OOM) invalidates
+    // the measurement — a silent cascade produces garbage counts that only
+    // the correctness gate would catch (seen: Dawn OOM on 6GB → counts 0).
+    fprintf(stderr, "FATAL: uncaptured device error — aborting run\n");
+    fflush(stderr);
+    exit(1);
 }
 inline bool mapDone = false;
 inline void onMap(WGPUMapAsyncStatus s, WGPUStringView m, void*, void*) {
@@ -106,14 +112,18 @@ inline Gpu bootGpu() {
     // Sentinel trap: u64::MAX in an adapter *report* means "unlimited", but
     // the same value in a device *request* is WGPU_LIMIT_U64_UNDEFINED =
     // "use spec default" (256MB maxBufferSize) — which crashed httpd on
-    // Polaris. Clamp to 4GB (NVIDIA Vulkan maxStorageBufferRange): the 2GB
-    // browser-parity cap rejected httpd v2's VA full container (234M rows
-    // ×1.3 growth ×8B = 2.63GB single allocation). Binding size stays
-    // u32-addressable (4GB−4). Override with CSPA_MAX_BUFFER if a platform
-    // needs the old cap back.
-    uint64_t CAP = 4294967296ull;
+    // Polaris. Clamp to concrete values.
+    //
+    // Ceiling choice (2026-07-16): the browser column lives under a hard
+    // 2GB cap, which makes httpd's V2 shape structurally infeasible there
+    // (VA full 234.2M rows + newt capacity > 268.4M-row/2GB buffer). The
+    // NATIVE deployment is not bound by the browser's ceiling — take the
+    // adapter's true limits up to 4GB-4 (the u32-indexing ceiling). The
+    // ceiling belongs to the host, not to WGSL. CSPA_MAX_BUFFER overrides
+    // for platform experiments (e.g. reproducing the 2GB browser cap).
+    uint64_t CAP = 0xFFFFFFFCull; // 4GB - 4
     if (const char* env = getenv("CSPA_MAX_BUFFER")) CAP = strtoull(env, nullptr, 10);
-    const uint64_t BIND_CAP = CAP > 4294967292ull ? 4294967292ull : CAP;
+    const uint64_t BIND_CAP = CAP > 0xFFFFFFFCull ? 0xFFFFFFFCull : CAP;
     if (lim.maxBufferSize > CAP) lim.maxBufferSize = CAP;
     if (lim.maxStorageBufferBindingSize > BIND_CAP) lim.maxStorageBufferBindingSize = BIND_CAP;
     printf("maxBufferSize: %llu, maxWorkgroupStorage: %u\n",

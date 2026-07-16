@@ -48,6 +48,41 @@ RTX 3060参照（analysis中位）：v0 5264 / v1 3862 / **v2 1360ms**。
    postgresql: VF=3,712,452/VA=223,793,861/MA=89,475,479）。
 4. 对照E5同卡CUDA：httpd 5956ms / postgresql 6109ms。
 
+### N4b. httpd native v2重试（2026-07-16主机侧已解除2GB钳制）
+
+`git merge origin/main`重编译后，native的limits钳制从2^31放宽到min(adapter,
+4GB−4)。**先看boot打印的`maxStorageBufferBindingSize`**：
+- 若≈4294967292（NVIDIA Linux Vulkan常见4GB−1）→ httpd v2的VA合并目标
+  （234.2M行+newtCap≈2.3GB）可绑定，重跑httpd v2×2+5；
+- 若仍是2147483648（adapter自身2GB上限）→ httpd v2确认为**双层结构性不可行**
+  （浏览器2GB硬上限+该adapter binding上限），写成发现，不再重试。
+无论哪种结果，把boot打印的两个limit值记进结果文档（"同一limit逐平台漂移"
+数据点：RTX Windows的binding上限实测就是2GB）。
+
+### N4c. httpd v2 via Dawn后端（2026-07-16主机侧判别后新增——大概率能翻案）
+
+主机侧判别（RTX，同一块卡同一Vulkan驱动）：**wgpu授予的
+maxStorageBufferBindingSize=2^31是wgpu-core的实现钳制，不是驱动值——Dawn
+同机授予4294967292（4GB−4）**。httpd v2需要的2.17GB单绑定在Dawn下可行。
+
+```
+git merge origin/main    # 带来fail-fast onError等
+cmake -S native -B ~/cspa-native-build-dawn -DWEBGPU_BACKEND=DAWN
+cmake --build ~/cspa-native-build-dawn --config Release
+# 运行库路径: libwebgpu_dawn.so（LD_LIBRARY_PATH对应调整）
+```
+1. boot打印确认`maxStorageBufferBindingSize`≈4294967292（若Polaris的Dawn
+   prebuilt拉不到linux-x64包或glibc不兼容→记录后放弃，结论退回"wgpu钳制+
+   未能在该平台验证Dawn"）。
+2. toy门禁v0/v1/v2 → linux v2一次sanity（对照wgpu的990.9ms，顺带拿到
+   Dawn/wgpu实现层对比的A100数据点）→ **httpd v2×2+5**（容量表已在
+   ea06e05校准，直接用）。
+3. 无论成败，结果写进bigdata文档的httpd节：成功→"天花板属于wgpu实现而非
+   API/硬件，跨实现可移植性解锁了数据集"（§4/§5双料发现）；失败→如实记录
+   失败模式。
+主机侧Dawn验证基线：toy三变体PASS、linux v1=4269ms PASS（v2在6GB本机OOM
+属容量限制非路径bug——Dawn分配器不回落host内存，顺带催生了fail-fast修复）。
+
 ### N5. （可选，1小时内）nsys profile
 原生Linux上nsys能拿kernel级trace（WSL2拿不到）：对CUDA gdlog linux跑一次
 `nsys profile --stats=true ./CSPA ~/gdlog数据/linux`，把"gdlog设备侧~4.7s、
