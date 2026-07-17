@@ -89,19 +89,27 @@ V2与V2+knobs的差距只剩纯kernel收益。若UMA下仍出现某种反转（�
 `?wg=64|128|256` × {hash,bs}，linux，V1。Apple GPU的占用模型与NVIDIA完全
 不同，这一列是"CRK-HACC式逐平台调参在WGSL中可表达部分"的第三个数据点。
 
-### E4. httpd（/postgresql）可行性与全量
+### E4. httpd + postgresql 浏览器全量（2026-07-16更新：24GB机型两个都跑）
 
-RTX 3060上httpd是硬禁令（工作集~8GB爆6GB显存+机器硬关机史）。UMA下总内存
-即"显存"：
-1. 先查内存总量。**24GB机型只试httpd；48GB机型httpd+postgresql都试**。
-2. 用V1全开或V2+knobs先试跑（不是V0——V0峰值最高），
-   `LIE_DEBUG=1`盯日志`peak=`字段；**若tracked峰值逼近(总内存−8GB)或系统
-   开始重度swap（Activity Monitor黄/红），立即中止**——这是用户的日常用机，
-   严禁压到系统失稳。
-3. 跑通则2+5正式测量+计数门禁；跑不通则记录死亡方式（Metal看门狗？OOM
-   kill？device lost reason？）——负结果同样是平台图数据点。
-4. **"6GB独显跑不了、UMA笔记本能跑"若成立，本身就是§5的内存容量可移植性
-   结论**，优先级高于跑得快不快。
+RTX 3060上这两个是硬禁令数据集（httpd工作集~8GB爆6GB显存+机器硬关机史）。
+UMA下总内存即"显存"，24GB（−系统占用≈16-18GB可用）两个都够：
+1. 每数据集跑三配置×2+5：**V0、V1全开、V2+knobs**。V1全开/V2先跑（峰值低），
+   V0最后（峰值≈活跃数据1.9×，httpd约9-11GB / postgresql约11-13GB，24GB
+   放得下但要盯着）。
+2. V2容量校准：src/app.ts的newtCapInit表只有linux——把A100校准值搬过来
+   加条目（httpd VF 1.0M/MA 20.7M/VA 51.2M、?pool=94371840；postgresql
+   VF 3.3M/MA 10.1M/VA 33.1M、?pool=44040192；tmp 2^25），属允许的配置性
+   修改，单独commit。
+3. **预期：httpd的V2+knobs在浏览器里撞2GB上限而不可行**（VA full 234.2M行+
+   newt容量>268.4M行的单buffer——与A100上wgpu-native同一堵墙；native可换
+   Dawn逃逸，**浏览器被锁死在自己实现的钳制里**）。如实记录FATAL/报错形态
+   ——这是"部署形态决定能力上限"的关键证据，负结果价值不低于数字。
+   postgresql的V2按A100校准值应擦线通过（2.055GB<2GB上限？注意浏览器
+   maxBufferSize请求上限，可能需要微调newtCap_VA使需求压线以下）。
+4. 全程`LIE_DEBUG=1`盯`peak=`；**峰值逼近(总内存−8GB)或系统重度swap
+   （Activity Monitor黄/红）立即中止**——日常用机，严禁压到失稳。
+5. 死亡方式如实记录（Metal看门狗/OOM kill/device lost reason）——负结果
+   同样是平台数据点。"6GB独显跑不了、UMA笔记本能跑"本身就是§5结论。
 
 ### 关于gdlog（CUDA基线）：本机不适用，无需下载
 
