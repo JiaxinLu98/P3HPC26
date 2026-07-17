@@ -134,6 +134,27 @@ static int runRtBench(Gpu& g) {
         }
         printf("rt: 256MB alloc+init median    %.4f ms\n", med(s));
     }
+    // 6) per-object churn (the V2 recording path allocates small size/args
+    //    buffers + bind groups per op): 4KB buffer create+release x1000.
+    {
+        double t0 = nowMs();
+        for (int i = 0; i < 1000; i++) {
+            WGPUBuffer s = makeBuf(g, "rt small", 4096, USAGE_SCM);
+            releaseBuf(s);
+        }
+        printf("rt: 4KB create+release amort   %.4f ms\n", (nowMs() - t0) / 1000.0);
+    }
+    // 7) bind group create+release x1000 (single storage entry).
+    {
+        WGPUBindGroupLayout bgl = makeBGL(g, { {0,'s'} });
+        double t0 = nowMs();
+        for (int i = 0; i < 1000; i++) {
+            WGPUBindGroup bg = makeBindGroup(g, bgl, { {0, a} });
+            wgpuBindGroupRelease(bg);
+        }
+        printf("rt: bindgroup create amort     %.4f ms\n", (nowMs() - t0) / 1000.0);
+        wgpuBindGroupLayoutRelease(bgl);
+    }
     releaseBuf(a); releaseBuf(b);
     printf("rt: done (submits=%llu waits=%llu readbacks=%llu)\n",
         (unsigned long long)g.submits, (unsigned long long)g.waits, (unsigned long long)g.readbacks);
