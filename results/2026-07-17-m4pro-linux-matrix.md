@@ -134,8 +134,17 @@ command buffers):
 - Metal's command-buffer watchdog, if it fired at all, never surfaced at
   the WebGPU layer during these workloads.
 
-*(section to be re-checked against E4 big-dataset runs — long dispatches
-there are the real stress test)*
+The big-dataset runs (E4) supplied the stress test and flipped the
+picture: httpd V0's giant dispatches were *also* never killed — instead
+they **wedged Chrome's GPU process silently** (no device-lost, no error,
+600 s of no progress, CDP unresponsive), and the session ended in a
+system-level deadlock. Full forensics in `2026-07-17-m4pro-bigdata.md`.
+The three-platform watchdog row is therefore: Windows = fast-and-loud
+kill (~2 s TDR), Intel iGPU = kills batched command buffers, **Metal =
+no kill at all** — benign for every legitimate workload measured here,
+catastrophic for pathological ones, because nothing above it enforces a
+timeout. The native leg (42 linux invocations × 2 backends + rtbench)
+also recorded zero watchdog events.
 
 ## Deviations
 
