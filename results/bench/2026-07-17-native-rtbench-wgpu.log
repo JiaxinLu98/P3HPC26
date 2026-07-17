@@ -1,0 +1,16 @@
+code: measure-v1 native v0 (frozen kernels)
+dataset: rtbench
+backendType: 5 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+adapter: Apple M4 Pro | 
+subgroup size (assumed, no v24 C-API query): 32
+maxBufferSize: 4294967292, maxWorkgroupStorage: 32768
+features: timestamp-query=1 subgroups=1, subgroupSize=32
+device limits: maxBufferSize=4294967292 maxStorageBufferBindingSize=4294967292
+rt: submit-nowait amortised    0.0056 ms
+rt: submit+wait median         1.2862 ms
+rt: submit(copy)+wait median   1.3278 ms
+rt: readback 4B median         1.3758 ms
+rt: 256MB alloc+init median    7.4333 ms
+rt: 4KB create+release amort   0.0015 ms
+rt: bindgroup create amort     0.0007 ms
+rt: done (submits=1640 waits=640 readbacks=200)

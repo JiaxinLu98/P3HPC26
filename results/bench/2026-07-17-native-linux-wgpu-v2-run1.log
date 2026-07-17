@@ -1,0 +1,60 @@
+code: measure-v1 native v2 (frozen kernels)
+dataset: linux
+backendType: 5 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+adapter: Apple M4 Pro | 
+subgroup size (assumed, no v24 C-API query): 32
+maxBufferSize: 4294967292, maxWorkgroupStorage: 32768
+features: timestamp-query=1 subgroups=1, subgroupSize=32
+device limits: maxBufferSize=4294967292 maxStorageBufferBindingSize=4294967292
+sortBits: 24 (dataset max id 11254433)
+pool: 27262976 rows
+pipelines ready
+---
+Input assign rows: 1981259
+Input dereference rows: 7502956
+iter 1: wall=98.7ms value_flow_2__1_2.delta=5062637 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=3081534 memory_alias_2__2_1.delta=0
+iter 2: wall=55.3ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=5062637 memory_alias_2__1_2.delta=0 memory_alias_2__2_1.delta=3081534
+iter 3: wall=17.3ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=0 memory_alias_2__2_1.delta=0
+iter 1: wall=480.8ms value_flow_2__1_2.delta=218436 value_flow_2__2_1.delta=218436 memory_alias_2__1_2.delta=0 memory_alias_2__2_1.delta=0 value_alias_2__1_2.delta=9615428
+iter 2: wall=148.9ms value_flow_2__1_2.delta=22767 value_flow_2__2_1.delta=22767 memory_alias_2__1_2.delta=5910714 memory_alias_2__2_1.delta=5910714 value_alias_2__1_2.delta=472076
+iter 3: wall=136.2ms value_flow_2__1_2.delta=146118 value_flow_2__2_1.delta=146118 memory_alias_2__1_2.delta=280712 memory_alias_2__2_1.delta=280712 value_alias_2__1_2.delta=11374512
+iter 4: wall=127.8ms value_flow_2__1_2.delta=42817 value_flow_2__2_1.delta=42817 memory_alias_2__1_2.delta=3220622 memory_alias_2__2_1.delta=3220622 value_alias_2__1_2.delta=2765352
+iter 5: wall=90.2ms value_flow_2__1_2.delta=11373 value_flow_2__2_1.delta=11373 memory_alias_2__1_2.delta=102017 memory_alias_2__2_1.delta=102017 value_alias_2__1_2.delta=3759440
+iter 6: wall=66.8ms value_flow_2__1_2.delta=2636 value_flow_2__2_1.delta=2636 memory_alias_2__1_2.delta=583302 memory_alias_2__2_1.delta=583302 value_alias_2__1_2.delta=1156445
+iter 7: wall=54.7ms value_flow_2__1_2.delta=566 value_flow_2__2_1.delta=566 memory_alias_2__1_2.delta=196144 memory_alias_2__2_1.delta=196144 value_alias_2__1_2.delta=1055196
+iter 8: wall=58.9ms value_flow_2__1_2.delta=388 value_flow_2__2_1.delta=388 memory_alias_2__1_2.delta=217366 memory_alias_2__2_1.delta=217366 value_alias_2__1_2.delta=221481
+iter 9: wall=47.9ms value_flow_2__1_2.delta=124 value_flow_2__2_1.delta=124 memory_alias_2__1_2.delta=75310 memory_alias_2__2_1.delta=75310 value_alias_2__1_2.delta=253577
+iter 10: wall=46.5ms value_flow_2__1_2.delta=432 value_flow_2__2_1.delta=432 memory_alias_2__1_2.delta=53824 memory_alias_2__2_1.delta=53824 value_alias_2__1_2.delta=73487
+iter 11: wall=47.9ms value_flow_2__1_2.delta=804 value_flow_2__2_1.delta=804 memory_alias_2__1_2.delta=15246 memory_alias_2__2_1.delta=15246 value_alias_2__1_2.delta=109227
+iter 12: wall=48.1ms value_flow_2__1_2.delta=389 value_flow_2__2_1.delta=389 memory_alias_2__1_2.delta=21216 memory_alias_2__2_1.delta=21216 value_alias_2__1_2.delta=25514
+iter 13: wall=48.0ms value_flow_2__1_2.delta=4 value_flow_2__2_1.delta=4 memory_alias_2__1_2.delta=5308 memory_alias_2__2_1.delta=5308 value_alias_2__1_2.delta=25083
+iter 14: wall=46.4ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=5932 memory_alias_2__2_1.delta=5932 value_alias_2__1_2.delta=5686
+iter 15: wall=38.3ms value_flow_2__1_2.delta=38 value_flow_2__2_1.delta=38 memory_alias_2__1_2.delta=1444 memory_alias_2__2_1.delta=1444 value_alias_2__1_2.delta=11766
+iter 16: wall=44.9ms value_flow_2__1_2.delta=60 value_flow_2__2_1.delta=60 memory_alias_2__1_2.delta=3560 memory_alias_2__2_1.delta=3560 value_alias_2__1_2.delta=3451
+iter 17: wall=45.2ms value_flow_2__1_2.delta=12 value_flow_2__2_1.delta=12 memory_alias_2__1_2.delta=664 memory_alias_2__2_1.delta=664 value_alias_2__1_2.delta=5324
+iter 18: wall=46.4ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=1106 memory_alias_2__2_1.delta=1106 value_alias_2__1_2.delta=908
+iter 19: wall=38.3ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=332 memory_alias_2__2_1.delta=332 value_alias_2__1_2.delta=3420
+iter 20: wall=38.2ms value_flow_2__1_2.delta=12 value_flow_2__2_1.delta=12 memory_alias_2__1_2.delta=1202 memory_alias_2__2_1.delta=1202 value_alias_2__1_2.delta=12
+iter 21: wall=46.2ms value_flow_2__1_2.delta=20 value_flow_2__2_1.delta=20 memory_alias_2__1_2.delta=2 memory_alias_2__2_1.delta=2 value_alias_2__1_2.delta=318
+iter 22: wall=46.2ms value_flow_2__1_2.delta=2 value_flow_2__2_1.delta=2 memory_alias_2__1_2.delta=18 memory_alias_2__2_1.delta=18 value_alias_2__1_2.delta=212
+iter 23: wall=45.1ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=8 memory_alias_2__2_1.delta=8 value_alias_2__1_2.delta=80
+iter 24: wall=37.6ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=30 memory_alias_2__2_1.delta=30 value_alias_2__1_2.delta=0
+iter 25: wall=34.7ms value_flow_2__1_2.delta=4 value_flow_2__2_1.delta=4 memory_alias_2__1_2.delta=0 memory_alias_2__2_1.delta=0 value_alias_2__1_2.delta=40
+iter 26: wall=43.7ms value_flow_2__1_2.delta=2 value_flow_2__2_1.delta=2 memory_alias_2__1_2.delta=12 memory_alias_2__2_1.delta=12 value_alias_2__1_2.delta=39
+iter 27: wall=46.1ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=0 memory_alias_2__2_1.delta=0 value_alias_2__1_2.delta=32
+iter 28: wall=34.1ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=0 memory_alias_2__2_1.delta=0 value_alias_2__1_2.delta=0
+fixpoint reached after 3 iterations
+init scc time: 171.4 ms
+fixpoint reached after 28 iterations
+analysis scc time: 2052.3 ms
+---
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+end-to-end time: 2223.7 ms
+host-device protocol: submits=1721 waits=131 readbacks=118
+CORRECTNESS: PASS

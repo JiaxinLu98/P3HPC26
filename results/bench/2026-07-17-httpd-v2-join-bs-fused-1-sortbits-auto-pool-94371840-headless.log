@@ -1,0 +1,280 @@
+
+===== warmup 1/2 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T09:14:27.915Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: httpd
+variant: v2
+---
+sortBits: 24 (dataset max id 1721417)
+joinMode: bs
+joinWg: 256
+fused: 1
+soa: 0
+Input assign rows: 362799
+Input dereference rows: 1147612
+iter 1: value_flow_2__1_2=Δ903752/F903752/N903752 value_flow_2__2_1=Δ0/F0/N0 memory_alias_2__1_2=Δ541096/F541096/N541096 memory_alias_2__2_1=Δ0/F0/N0 | mem=4.65GB peak=4.65GB
+iter 2: value_flow_2__1_2=Δ0/F903752/N0 value_flow_2__2_1=Δ903752/F903752/N903752 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ541096/F541096/N541096 | mem=5.12GB peak=5.12GB
+iter 3: value_flow_2__1_2=Δ0/F903752/N0 value_flow_2__2_1=Δ0/F903752/N0 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ0/F541096/N0 | mem=5.14GB peak=5.14GB
+fixpoint reached after 3 iterations
+init scc time: 128.6 ms
+iter 1: value_flow_2__1_2=Δ100988/F1004740/N1004740 value_flow_2__2_1=Δ100988/F1004740/N1004740 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ0/F541096/N0 value_alias_2__1_2=Δ1946898/F1946898/N1946898 | mem=7.21GB peak=7.24GB
+iter 2: value_flow_2__1_2=Δ47549/F1052289/N154592 value_flow_2__2_1=Δ47549/F1052289/N154592 memory_alias_2__1_2=Δ1201532/F1742628/N1353362 memory_alias_2__2_1=Δ1201532/F1742628/N1353362 value_alias_2__1_2=Δ428886/F2375784/N811816 | mem=7.77GB peak=7.79GB
+iter 3: value_flow_2__1_2=Δ90588/F1142877/N140127 value_flow_2__2_1=Δ90588/F1142877/N140127 memory_alias_2__1_2=Δ340236/F2082864/N340236 memory_alias_2__2_1=Δ340236/F2082864/N340236 value_alias_2__1_2=Δ5272928/F7648712/N5598117 | mem=7.77GB peak=7.79GB
+iter 4: value_flow_2__1_2=Δ104641/F1247518/N196718 value_flow_2__2_1=Δ104641/F1247518/N196718 memory_alias_2__1_2=Δ2719334/F4802198/N2719334 memory_alias_2__2_1=Δ2719334/F4802198/N2719334 value_alias_2__1_2=Δ5419734/F13068446/N5935012 | mem=7.77GB peak=7.81GB
+iter 5: value_flow_2__1_2=Δ51551/F1299069/N192205 value_flow_2__2_1=Δ51551/F1299069/N192205 memory_alias_2__1_2=Δ4071319/F8873517/N4071319 memory_alias_2__2_1=Δ4071319/F8873517/N4071319 value_alias_2__1_2=Δ12979026/F26047472/N13602321 | mem=7.77GB peak=7.81GB
+iter 6: value_flow_2__1_2=Δ10763/F1309832/N157024 value_flow_2__2_1=Δ10763/F1309832/N157024 memory_alias_2__1_2=Δ7558372/F16431889/N7558374 memory_alias_2__2_1=Δ7558372/F16431889/N7558374 value_alias_2__1_2=Δ23387534/F49435006/N23741270 | mem=8.21GB peak=8.31GB
+iter 7: value_flow_2__1_2=Δ16501/F1326333/N37294 value_flow_2__2_1=Δ16501/F1326333/N37294 memory_alias_2__1_2=Δ10622969/F27054858/N10622969 memory_alias_2__2_1=Δ10622969/F27054858/N10622969 value_alias_2__1_2=Δ46539174/F95974180/N46865291 | mem=9.11GB peak=9.30GB
+iter 8: value_flow_2__1_2=Δ16223/F1342556/N40184 value_flow_2__2_1=Δ16223/F1342556/N40184 memory_alias_2__1_2=Δ18734234/F45789092/N18734234 memory_alias_2__2_1=Δ18734234/F45789092/N18734234 value_alias_2__1_2=Δ24896763/F120870943/N25093750 | mem=11.19GB peak=11.56GB
+
+ERROR: set-op scratch too small: need a=58581614/126914491 b=120870943/99090432 out=58581614/188425185 (capacity-policy bug)
+Error: set-op scratch too small: need a=58581614/126914491 b=120870943/99090432 out=58581614/188425185 (capacity-policy bug)
+    at recordSetOpPackedV2 (http://localhost:8080/main.js:7464:15)
+    at LIEV2.<anonymous> (http://localhost:8080/main.js:7002:97)
+    at Generator.next (<anonymous>)
+    at fulfilled (http://localhost:8080/main.js:6816:58)
+
+===== warmup 2/2 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T09:15:32.068Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: httpd
+variant: v2
+---
+sortBits: 24 (dataset max id 1721417)
+joinMode: bs
+joinWg: 256
+fused: 1
+soa: 0
+Input assign rows: 362799
+Input dereference rows: 1147612
+iter 1: value_flow_2__1_2=Δ903752/F903752/N903752 value_flow_2__2_1=Δ0/F0/N0 memory_alias_2__1_2=Δ541096/F541096/N541096 memory_alias_2__2_1=Δ0/F0/N0 | mem=4.65GB peak=4.65GB
+iter 2: value_flow_2__1_2=Δ0/F903752/N0 value_flow_2__2_1=Δ903752/F903752/N903752 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ541096/F541096/N541096 | mem=5.12GB peak=5.12GB
+iter 3: value_flow_2__1_2=Δ0/F903752/N0 value_flow_2__2_1=Δ0/F903752/N0 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ0/F541096/N0 | mem=5.14GB peak=5.14GB
+fixpoint reached after 3 iterations
+init scc time: 127.5 ms
+iter 1: value_flow_2__1_2=Δ100988/F1004740/N1004740 value_flow_2__2_1=Δ100988/F1004740/N1004740 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ0/F541096/N0 value_alias_2__1_2=Δ1946898/F1946898/N1946898 | mem=7.21GB peak=7.24GB
+iter 2: value_flow_2__1_2=Δ47549/F1052289/N154592 value_flow_2__2_1=Δ47549/F1052289/N154592 memory_alias_2__1_2=Δ1201532/F1742628/N1353362 memory_alias_2__2_1=Δ1201532/F1742628/N1353362 value_alias_2__1_2=Δ428886/F2375784/N811816 | mem=7.77GB peak=7.79GB
+iter 3: value_flow_2__1_2=Δ90588/F1142877/N140127 value_flow_2__2_1=Δ90588/F1142877/N140127 memory_alias_2__1_2=Δ340236/F2082864/N340236 memory_alias_2__2_1=Δ340236/F2082864/N340236 value_alias_2__1_2=Δ5272928/F7648712/N5598117 | mem=7.77GB peak=7.79GB
+iter 4: value_flow_2__1_2=Δ104641/F1247518/N196718 value_flow_2__2_1=Δ104641/F1247518/N196718 memory_alias_2__1_2=Δ2719334/F4802198/N2719334 memory_alias_2__2_1=Δ2719334/F4802198/N2719334 value_alias_2__1_2=Δ5419734/F13068446/N5935012 | mem=7.77GB peak=7.81GB
+iter 5: value_flow_2__1_2=Δ51551/F1299069/N192205 value_flow_2__2_1=Δ51551/F1299069/N192205 memory_alias_2__1_2=Δ4071319/F8873517/N4071319 memory_alias_2__2_1=Δ4071319/F8873517/N4071319 value_alias_2__1_2=Δ12979026/F26047472/N13602321 | mem=7.77GB peak=7.81GB
+iter 6: value_flow_2__1_2=Δ10763/F1309832/N157024 value_flow_2__2_1=Δ10763/F1309832/N157024 memory_alias_2__1_2=Δ7558372/F16431889/N7558374 memory_alias_2__2_1=Δ7558372/F16431889/N7558374 value_alias_2__1_2=Δ23387534/F49435006/N23741270 | mem=8.21GB peak=8.31GB
+iter 7: value_flow_2__1_2=Δ16501/F1326333/N37294 value_flow_2__2_1=Δ16501/F1326333/N37294 memory_alias_2__1_2=Δ10622969/F27054858/N10622969 memory_alias_2__2_1=Δ10622969/F27054858/N10622969 value_alias_2__1_2=Δ46539174/F95974180/N46865291 | mem=9.11GB peak=9.30GB
+iter 8: value_flow_2__1_2=Δ16223/F1342556/N40184 value_flow_2__2_1=Δ16223/F1342556/N40184 memory_alias_2__1_2=Δ18734234/F45789092/N18734234 memory_alias_2__2_1=Δ18734234/F45789092/N18734234 value_alias_2__1_2=Δ24896763/F120870943/N25093750 | mem=11.19GB peak=11.56GB
+
+ERROR: set-op scratch too small: need a=58581614/126914491 b=120870943/99090432 out=58581614/188425185 (capacity-policy bug)
+Error: set-op scratch too small: need a=58581614/126914491 b=120870943/99090432 out=58581614/188425185 (capacity-policy bug)
+    at recordSetOpPackedV2 (http://localhost:8080/main.js:7464:15)
+    at LIEV2.<anonymous> (http://localhost:8080/main.js:7002:97)
+    at Generator.next (<anonymous>)
+    at fulfilled (http://localhost:8080/main.js:6816:58)
+
+===== run 1/5 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T09:16:36.200Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: httpd
+variant: v2
+---
+sortBits: 24 (dataset max id 1721417)
+joinMode: bs
+joinWg: 256
+fused: 1
+soa: 0
+Input assign rows: 362799
+Input dereference rows: 1147612
+iter 1: value_flow_2__1_2=Δ903752/F903752/N903752 value_flow_2__2_1=Δ0/F0/N0 memory_alias_2__1_2=Δ541096/F541096/N541096 memory_alias_2__2_1=Δ0/F0/N0 | mem=4.65GB peak=4.65GB
+iter 2: value_flow_2__1_2=Δ0/F903752/N0 value_flow_2__2_1=Δ903752/F903752/N903752 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ541096/F541096/N541096 | mem=5.12GB peak=5.12GB
+iter 3: value_flow_2__1_2=Δ0/F903752/N0 value_flow_2__2_1=Δ0/F903752/N0 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ0/F541096/N0 | mem=5.14GB peak=5.14GB
+fixpoint reached after 3 iterations
+init scc time: 129.1 ms
+iter 1: value_flow_2__1_2=Δ100988/F1004740/N1004740 value_flow_2__2_1=Δ100988/F1004740/N1004740 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ0/F541096/N0 value_alias_2__1_2=Δ1946898/F1946898/N1946898 | mem=7.21GB peak=7.24GB
+iter 2: value_flow_2__1_2=Δ47549/F1052289/N154592 value_flow_2__2_1=Δ47549/F1052289/N154592 memory_alias_2__1_2=Δ1201532/F1742628/N1353362 memory_alias_2__2_1=Δ1201532/F1742628/N1353362 value_alias_2__1_2=Δ428886/F2375784/N811816 | mem=7.77GB peak=7.79GB
+iter 3: value_flow_2__1_2=Δ90588/F1142877/N140127 value_flow_2__2_1=Δ90588/F1142877/N140127 memory_alias_2__1_2=Δ340236/F2082864/N340236 memory_alias_2__2_1=Δ340236/F2082864/N340236 value_alias_2__1_2=Δ5272928/F7648712/N5598117 | mem=7.77GB peak=7.79GB
+iter 4: value_flow_2__1_2=Δ104641/F1247518/N196718 value_flow_2__2_1=Δ104641/F1247518/N196718 memory_alias_2__1_2=Δ2719334/F4802198/N2719334 memory_alias_2__2_1=Δ2719334/F4802198/N2719334 value_alias_2__1_2=Δ5419734/F13068446/N5935012 | mem=7.77GB peak=7.81GB
+iter 5: value_flow_2__1_2=Δ51551/F1299069/N192205 value_flow_2__2_1=Δ51551/F1299069/N192205 memory_alias_2__1_2=Δ4071319/F8873517/N4071319 memory_alias_2__2_1=Δ4071319/F8873517/N4071319 value_alias_2__1_2=Δ12979026/F26047472/N13602321 | mem=7.77GB peak=7.81GB
+iter 6: value_flow_2__1_2=Δ10763/F1309832/N157024 value_flow_2__2_1=Δ10763/F1309832/N157024 memory_alias_2__1_2=Δ7558372/F16431889/N7558374 memory_alias_2__2_1=Δ7558372/F16431889/N7558374 value_alias_2__1_2=Δ23387534/F49435006/N23741270 | mem=8.21GB peak=8.31GB
+iter 7: value_flow_2__1_2=Δ16501/F1326333/N37294 value_flow_2__2_1=Δ16501/F1326333/N37294 memory_alias_2__1_2=Δ10622969/F27054858/N10622969 memory_alias_2__2_1=Δ10622969/F27054858/N10622969 value_alias_2__1_2=Δ46539174/F95974180/N46865291 | mem=9.11GB peak=9.30GB
+iter 8: value_flow_2__1_2=Δ16223/F1342556/N40184 value_flow_2__2_1=Δ16223/F1342556/N40184 memory_alias_2__1_2=Δ18734234/F45789092/N18734234 memory_alias_2__2_1=Δ18734234/F45789092/N18734234 value_alias_2__1_2=Δ24896763/F120870943/N25093750 | mem=11.19GB peak=11.56GB
+
+ERROR: set-op scratch too small: need a=58581614/126914491 b=120870943/99090432 out=58581614/188425185 (capacity-policy bug)
+Error: set-op scratch too small: need a=58581614/126914491 b=120870943/99090432 out=58581614/188425185 (capacity-policy bug)
+    at recordSetOpPackedV2 (http://localhost:8080/main.js:7464:15)
+    at LIEV2.<anonymous> (http://localhost:8080/main.js:7002:97)
+    at Generator.next (<anonymous>)
+    at fulfilled (http://localhost:8080/main.js:6816:58)
+
+===== run 2/5 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T09:17:40.325Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: httpd
+variant: v2
+---
+sortBits: 24 (dataset max id 1721417)
+joinMode: bs
+joinWg: 256
+fused: 1
+soa: 0
+Input assign rows: 362799
+Input dereference rows: 1147612
+iter 1: value_flow_2__1_2=Δ903752/F903752/N903752 value_flow_2__2_1=Δ0/F0/N0 memory_alias_2__1_2=Δ541096/F541096/N541096 memory_alias_2__2_1=Δ0/F0/N0 | mem=4.65GB peak=4.65GB
+iter 2: value_flow_2__1_2=Δ0/F903752/N0 value_flow_2__2_1=Δ903752/F903752/N903752 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ541096/F541096/N541096 | mem=5.12GB peak=5.12GB
+iter 3: value_flow_2__1_2=Δ0/F903752/N0 value_flow_2__2_1=Δ0/F903752/N0 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ0/F541096/N0 | mem=5.14GB peak=5.14GB
+fixpoint reached after 3 iterations
+init scc time: 127.6 ms
+iter 1: value_flow_2__1_2=Δ100988/F1004740/N1004740 value_flow_2__2_1=Δ100988/F1004740/N1004740 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ0/F541096/N0 value_alias_2__1_2=Δ1946898/F1946898/N1946898 | mem=7.21GB peak=7.24GB
+iter 2: value_flow_2__1_2=Δ47549/F1052289/N154592 value_flow_2__2_1=Δ47549/F1052289/N154592 memory_alias_2__1_2=Δ1201532/F1742628/N1353362 memory_alias_2__2_1=Δ1201532/F1742628/N1353362 value_alias_2__1_2=Δ428886/F2375784/N811816 | mem=7.77GB peak=7.79GB
+iter 3: value_flow_2__1_2=Δ90588/F1142877/N140127 value_flow_2__2_1=Δ90588/F1142877/N140127 memory_alias_2__1_2=Δ340236/F2082864/N340236 memory_alias_2__2_1=Δ340236/F2082864/N340236 value_alias_2__1_2=Δ5272928/F7648712/N5598117 | mem=7.77GB peak=7.79GB
+iter 4: value_flow_2__1_2=Δ104641/F1247518/N196718 value_flow_2__2_1=Δ104641/F1247518/N196718 memory_alias_2__1_2=Δ2719334/F4802198/N2719334 memory_alias_2__2_1=Δ2719334/F4802198/N2719334 value_alias_2__1_2=Δ5419734/F13068446/N5935012 | mem=7.77GB peak=7.81GB
+iter 5: value_flow_2__1_2=Δ51551/F1299069/N192205 value_flow_2__2_1=Δ51551/F1299069/N192205 memory_alias_2__1_2=Δ4071319/F8873517/N4071319 memory_alias_2__2_1=Δ4071319/F8873517/N4071319 value_alias_2__1_2=Δ12979026/F26047472/N13602321 | mem=7.77GB peak=7.81GB
+iter 6: value_flow_2__1_2=Δ10763/F1309832/N157024 value_flow_2__2_1=Δ10763/F1309832/N157024 memory_alias_2__1_2=Δ7558372/F16431889/N7558374 memory_alias_2__2_1=Δ7558372/F16431889/N7558374 value_alias_2__1_2=Δ23387534/F49435006/N23741270 | mem=8.21GB peak=8.31GB
+iter 7: value_flow_2__1_2=Δ16501/F1326333/N37294 value_flow_2__2_1=Δ16501/F1326333/N37294 memory_alias_2__1_2=Δ10622969/F27054858/N10622969 memory_alias_2__2_1=Δ10622969/F27054858/N10622969 value_alias_2__1_2=Δ46539174/F95974180/N46865291 | mem=9.11GB peak=9.30GB
+iter 8: value_flow_2__1_2=Δ16223/F1342556/N40184 value_flow_2__2_1=Δ16223/F1342556/N40184 memory_alias_2__1_2=Δ18734234/F45789092/N18734234 memory_alias_2__2_1=Δ18734234/F45789092/N18734234 value_alias_2__1_2=Δ24896763/F120870943/N25093750 | mem=11.19GB peak=11.56GB
+
+ERROR: set-op scratch too small: need a=58581614/126914491 b=120870943/99090432 out=58581614/188425185 (capacity-policy bug)
+Error: set-op scratch too small: need a=58581614/126914491 b=120870943/99090432 out=58581614/188425185 (capacity-policy bug)
+    at recordSetOpPackedV2 (http://localhost:8080/main.js:7464:15)
+    at LIEV2.<anonymous> (http://localhost:8080/main.js:7002:97)
+    at Generator.next (<anonymous>)
+    at fulfilled (http://localhost:8080/main.js:6816:58)
+
+===== run 3/5 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T09:18:44.454Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: httpd
+variant: v2
+---
+sortBits: 24 (dataset max id 1721417)
+joinMode: bs
+joinWg: 256
+fused: 1
+soa: 0
+Input assign rows: 362799
+Input dereference rows: 1147612
+iter 1: value_flow_2__1_2=Δ903752/F903752/N903752 value_flow_2__2_1=Δ0/F0/N0 memory_alias_2__1_2=Δ541096/F541096/N541096 memory_alias_2__2_1=Δ0/F0/N0 | mem=4.65GB peak=4.65GB
+iter 2: value_flow_2__1_2=Δ0/F903752/N0 value_flow_2__2_1=Δ903752/F903752/N903752 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ541096/F541096/N541096 | mem=5.12GB peak=5.12GB
+iter 3: value_flow_2__1_2=Δ0/F903752/N0 value_flow_2__2_1=Δ0/F903752/N0 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ0/F541096/N0 | mem=5.14GB peak=5.14GB
+fixpoint reached after 3 iterations
+init scc time: 127.8 ms
+iter 1: value_flow_2__1_2=Δ100988/F1004740/N1004740 value_flow_2__2_1=Δ100988/F1004740/N1004740 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ0/F541096/N0 value_alias_2__1_2=Δ1946898/F1946898/N1946898 | mem=7.21GB peak=7.24GB
+iter 2: value_flow_2__1_2=Δ47549/F1052289/N154592 value_flow_2__2_1=Δ47549/F1052289/N154592 memory_alias_2__1_2=Δ1201532/F1742628/N1353362 memory_alias_2__2_1=Δ1201532/F1742628/N1353362 value_alias_2__1_2=Δ428886/F2375784/N811816 | mem=7.77GB peak=7.79GB
+iter 3: value_flow_2__1_2=Δ90588/F1142877/N140127 value_flow_2__2_1=Δ90588/F1142877/N140127 memory_alias_2__1_2=Δ340236/F2082864/N340236 memory_alias_2__2_1=Δ340236/F2082864/N340236 value_alias_2__1_2=Δ5272928/F7648712/N5598117 | mem=7.77GB peak=7.79GB
+iter 4: value_flow_2__1_2=Δ104641/F1247518/N196718 value_flow_2__2_1=Δ104641/F1247518/N196718 memory_alias_2__1_2=Δ2719334/F4802198/N2719334 memory_alias_2__2_1=Δ2719334/F4802198/N2719334 value_alias_2__1_2=Δ5419734/F13068446/N5935012 | mem=7.77GB peak=7.81GB
+iter 5: value_flow_2__1_2=Δ51551/F1299069/N192205 value_flow_2__2_1=Δ51551/F1299069/N192205 memory_alias_2__1_2=Δ4071319/F8873517/N4071319 memory_alias_2__2_1=Δ4071319/F8873517/N4071319 value_alias_2__1_2=Δ12979026/F26047472/N13602321 | mem=7.77GB peak=7.81GB
+iter 6: value_flow_2__1_2=Δ10763/F1309832/N157024 value_flow_2__2_1=Δ10763/F1309832/N157024 memory_alias_2__1_2=Δ7558372/F16431889/N7558374 memory_alias_2__2_1=Δ7558372/F16431889/N7558374 value_alias_2__1_2=Δ23387534/F49435006/N23741270 | mem=8.21GB peak=8.31GB
+iter 7: value_flow_2__1_2=Δ16501/F1326333/N37294 value_flow_2__2_1=Δ16501/F1326333/N37294 memory_alias_2__1_2=Δ10622969/F27054858/N10622969 memory_alias_2__2_1=Δ10622969/F27054858/N10622969 value_alias_2__1_2=Δ46539174/F95974180/N46865291 | mem=9.11GB peak=9.30GB
+iter 8: value_flow_2__1_2=Δ16223/F1342556/N40184 value_flow_2__2_1=Δ16223/F1342556/N40184 memory_alias_2__1_2=Δ18734234/F45789092/N18734234 memory_alias_2__2_1=Δ18734234/F45789092/N18734234 value_alias_2__1_2=Δ24896763/F120870943/N25093750 | mem=11.19GB peak=11.56GB
+
+ERROR: set-op scratch too small: need a=58581614/126914491 b=120870943/99090432 out=58581614/188425185 (capacity-policy bug)
+Error: set-op scratch too small: need a=58581614/126914491 b=120870943/99090432 out=58581614/188425185 (capacity-policy bug)
+    at recordSetOpPackedV2 (http://localhost:8080/main.js:7464:15)
+    at LIEV2.<anonymous> (http://localhost:8080/main.js:7002:97)
+    at Generator.next (<anonymous>)
+    at fulfilled (http://localhost:8080/main.js:6816:58)
+
+===== run 4/5 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T09:19:48.588Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: httpd
+variant: v2
+---
+sortBits: 24 (dataset max id 1721417)
+joinMode: bs
+joinWg: 256
+fused: 1
+soa: 0
+Input assign rows: 362799
+Input dereference rows: 1147612
+iter 1: value_flow_2__1_2=Δ903752/F903752/N903752 value_flow_2__2_1=Δ0/F0/N0 memory_alias_2__1_2=Δ541096/F541096/N541096 memory_alias_2__2_1=Δ0/F0/N0 | mem=4.65GB peak=4.65GB
+iter 2: value_flow_2__1_2=Δ0/F903752/N0 value_flow_2__2_1=Δ903752/F903752/N903752 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ541096/F541096/N541096 | mem=5.12GB peak=5.12GB
+iter 3: value_flow_2__1_2=Δ0/F903752/N0 value_flow_2__2_1=Δ0/F903752/N0 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ0/F541096/N0 | mem=5.14GB peak=5.14GB
+fixpoint reached after 3 iterations
+init scc time: 129.0 ms
+iter 1: value_flow_2__1_2=Δ100988/F1004740/N1004740 value_flow_2__2_1=Δ100988/F1004740/N1004740 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ0/F541096/N0 value_alias_2__1_2=Δ1946898/F1946898/N1946898 | mem=7.21GB peak=7.24GB
+iter 2: value_flow_2__1_2=Δ47549/F1052289/N154592 value_flow_2__2_1=Δ47549/F1052289/N154592 memory_alias_2__1_2=Δ1201532/F1742628/N1353362 memory_alias_2__2_1=Δ1201532/F1742628/N1353362 value_alias_2__1_2=Δ428886/F2375784/N811816 | mem=7.77GB peak=7.79GB
+iter 3: value_flow_2__1_2=Δ90588/F1142877/N140127 value_flow_2__2_1=Δ90588/F1142877/N140127 memory_alias_2__1_2=Δ340236/F2082864/N340236 memory_alias_2__2_1=Δ340236/F2082864/N340236 value_alias_2__1_2=Δ5272928/F7648712/N5598117 | mem=7.77GB peak=7.79GB
+iter 4: value_flow_2__1_2=Δ104641/F1247518/N196718 value_flow_2__2_1=Δ104641/F1247518/N196718 memory_alias_2__1_2=Δ2719334/F4802198/N2719334 memory_alias_2__2_1=Δ2719334/F4802198/N2719334 value_alias_2__1_2=Δ5419734/F13068446/N5935012 | mem=7.77GB peak=7.81GB
+iter 5: value_flow_2__1_2=Δ51551/F1299069/N192205 value_flow_2__2_1=Δ51551/F1299069/N192205 memory_alias_2__1_2=Δ4071319/F8873517/N4071319 memory_alias_2__2_1=Δ4071319/F8873517/N4071319 value_alias_2__1_2=Δ12979026/F26047472/N13602321 | mem=7.77GB peak=7.81GB
+iter 6: value_flow_2__1_2=Δ10763/F1309832/N157024 value_flow_2__2_1=Δ10763/F1309832/N157024 memory_alias_2__1_2=Δ7558372/F16431889/N7558374 memory_alias_2__2_1=Δ7558372/F16431889/N7558374 value_alias_2__1_2=Δ23387534/F49435006/N23741270 | mem=8.21GB peak=8.31GB
+iter 7: value_flow_2__1_2=Δ16501/F1326333/N37294 value_flow_2__2_1=Δ16501/F1326333/N37294 memory_alias_2__1_2=Δ10622969/F27054858/N10622969 memory_alias_2__2_1=Δ10622969/F27054858/N10622969 value_alias_2__1_2=Δ46539174/F95974180/N46865291 | mem=9.11GB peak=9.30GB
+iter 8: value_flow_2__1_2=Δ16223/F1342556/N40184 value_flow_2__2_1=Δ16223/F1342556/N40184 memory_alias_2__1_2=Δ18734234/F45789092/N18734234 memory_alias_2__2_1=Δ18734234/F45789092/N18734234 value_alias_2__1_2=Δ24896763/F120870943/N25093750 | mem=11.19GB peak=11.56GB
+
+ERROR: set-op scratch too small: need a=58581614/126914491 b=120870943/99090432 out=58581614/188425185 (capacity-policy bug)
+Error: set-op scratch too small: need a=58581614/126914491 b=120870943/99090432 out=58581614/188425185 (capacity-policy bug)
+    at recordSetOpPackedV2 (http://localhost:8080/main.js:7464:15)
+    at LIEV2.<anonymous> (http://localhost:8080/main.js:7002:97)
+    at Generator.next (<anonymous>)
+    at fulfilled (http://localhost:8080/main.js:6816:58)
+
+===== run 5/5 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T09:20:52.721Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: httpd
+variant: v2
+---
+sortBits: 24 (dataset max id 1721417)
+joinMode: bs
+joinWg: 256
+fused: 1
+soa: 0
+Input assign rows: 362799
+Input dereference rows: 1147612
+iter 1: value_flow_2__1_2=Δ903752/F903752/N903752 value_flow_2__2_1=Δ0/F0/N0 memory_alias_2__1_2=Δ541096/F541096/N541096 memory_alias_2__2_1=Δ0/F0/N0 | mem=4.65GB peak=4.65GB
+iter 2: value_flow_2__1_2=Δ0/F903752/N0 value_flow_2__2_1=Δ903752/F903752/N903752 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ541096/F541096/N541096 | mem=5.12GB peak=5.12GB
+iter 3: value_flow_2__1_2=Δ0/F903752/N0 value_flow_2__2_1=Δ0/F903752/N0 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ0/F541096/N0 | mem=5.14GB peak=5.14GB
+fixpoint reached after 3 iterations
+init scc time: 125.5 ms
+iter 1: value_flow_2__1_2=Δ100988/F1004740/N1004740 value_flow_2__2_1=Δ100988/F1004740/N1004740 memory_alias_2__1_2=Δ0/F541096/N0 memory_alias_2__2_1=Δ0/F541096/N0 value_alias_2__1_2=Δ1946898/F1946898/N1946898 | mem=7.21GB peak=7.24GB
+iter 2: value_flow_2__1_2=Δ47549/F1052289/N154592 value_flow_2__2_1=Δ47549/F1052289/N154592 memory_alias_2__1_2=Δ1201532/F1742628/N1353362 memory_alias_2__2_1=Δ1201532/F1742628/N1353362 value_alias_2__1_2=Δ428886/F2375784/N811816 | mem=7.77GB peak=7.79GB
+iter 3: value_flow_2__1_2=Δ90588/F1142877/N140127 value_flow_2__2_1=Δ90588/F1142877/N140127 memory_alias_2__1_2=Δ340236/F2082864/N340236 memory_alias_2__2_1=Δ340236/F2082864/N340236 value_alias_2__1_2=Δ5272928/F7648712/N5598117 | mem=7.77GB peak=7.79GB
+iter 4: value_flow_2__1_2=Δ104641/F1247518/N196718 value_flow_2__2_1=Δ104641/F1247518/N196718 memory_alias_2__1_2=Δ2719334/F4802198/N2719334 memory_alias_2__2_1=Δ2719334/F4802198/N2719334 value_alias_2__1_2=Δ5419734/F13068446/N5935012 | mem=7.77GB peak=7.81GB
+iter 5: value_flow_2__1_2=Δ51551/F1299069/N192205 value_flow_2__2_1=Δ51551/F1299069/N192205 memory_alias_2__1_2=Δ4071319/F8873517/N4071319 memory_alias_2__2_1=Δ4071319/F8873517/N4071319 value_alias_2__1_2=Δ12979026/F26047472/N13602321 | mem=7.77GB peak=7.81GB
+iter 6: value_flow_2__1_2=Δ10763/F1309832/N157024 value_flow_2__2_1=Δ10763/F1309832/N157024 memory_alias_2__1_2=Δ7558372/F16431889/N7558374 memory_alias_2__2_1=Δ7558372/F16431889/N7558374 value_alias_2__1_2=Δ23387534/F49435006/N23741270 | mem=8.21GB peak=8.31GB
+iter 7: value_flow_2__1_2=Δ16501/F1326333/N37294 value_flow_2__2_1=Δ16501/F1326333/N37294 memory_alias_2__1_2=Δ10622969/F27054858/N10622969 memory_alias_2__2_1=Δ10622969/F27054858/N10622969 value_alias_2__1_2=Δ46539174/F95974180/N46865291 | mem=9.11GB peak=9.30GB
+iter 8: value_flow_2__1_2=Δ16223/F1342556/N40184 value_flow_2__2_1=Δ16223/F1342556/N40184 memory_alias_2__1_2=Δ18734234/F45789092/N18734234 memory_alias_2__2_1=Δ18734234/F45789092/N18734234 value_alias_2__1_2=Δ24896763/F120870943/N25093750 | mem=11.19GB peak=11.56GB
+
+ERROR: set-op scratch too small: need a=58581614/126914491 b=120870943/99090432 out=58581614/188425185 (capacity-policy bug)
+Error: set-op scratch too small: need a=58581614/126914491 b=120870943/99090432 out=58581614/188425185 (capacity-policy bug)
+    at recordSetOpPackedV2 (http://localhost:8080/main.js:7464:15)
+    at LIEV2.<anonymous> (http://localhost:8080/main.js:7002:97)
+    at Generator.next (<anonymous>)
+    at fulfilled (http://localhost:8080/main.js:6816:58)
