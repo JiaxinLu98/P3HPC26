@@ -121,26 +121,53 @@ Windows TDR ~2s杀长dispatch（本机实测DXGI_ERROR_DEVICE_HUNG）、iGPU上V
 批量command buffer被杀。矩阵运行中记录：Metal是否杀长dispatch/大批量
 command buffer、报错形态（device lost reason字符串）。与TDR对照写一小节。
 
-### E6. native V0端到端（浏览器税第三列）
+### E6. native全阶梯（2026-07-16扩版：v0/v1/v2 × 两后端 — 不再只有V0）
+
 ```
 cd native
 cmake -S . -B build && cmake --build build --config Release          # wgpu→Metal
 cmake -S . -B build-dawn -DWEBGPU_BACKEND=DAWN && cmake --build build-dawn --config Release  # Dawn→Metal
-./build/Release/cspa_native linux ../public/data/cspa                # 各2+5
+./build/Release/cspa_native toy '' v0|v1|v2                          # 门禁×2后端
+./build/Release/cspa_native linux ../public/data/cspa v0|v1|v2       # 各2+5
 ```
-注意：二进制在Mac上无`.exe`后缀；wgsl目录由CMake拷到二进制旁。两后端都过
-toy门禁再跑linux。对照同机Chrome V0 → M4的浏览器税（RTX上是10.1–10.3s/
-65–66%：Chrome V0 e2e 15550ms vs native 5423/5207ms）。
-可选`CSPA_ITER_LOG=1`喂`tools/plot_delta_tax.py`。
+（Mac上无`.exe`后缀；boot必看`device limits:`打印并记录——绑定上限逐平台
+漂移表的Metal行：RTX Windows wgpu=2GB/Dawn=4GB−4，A100同。）
+- 六组linux 2+5：{v0,v1,v2}×{wgpu,Dawn}。参照（analysis中位）：
+  RTX wgpu 5264/3862/1360；A100 wgpu 6115/4401/**991**；A100 Dawn v2=3601
+  （per-object churn嫌疑，M4的Dawn v2数字是该归因的第三平台证据）。
+- 各留`CSPA_ITER_LOG=1`逐轮日志。
+- 浏览器税参照：RTX上V0为65–66%（Chrome e2e 15550 vs native 5423/5207）。
+
+### E6b. rtbench协议原语单价（5分钟×2后端，必跑）
+
+```
+./build/Release/cspa_native rtbench
+./build-dawn/Release/cspa_native rtbench
+```
+7项单价（submit摊销/空wait/copy+wait/4B读回/256MB分配/4KB churn/bindgroup
+churn）——单价矩阵的Metal列（现有RTX与A100各两列）。特别关注：①Apple UMA
+下读回4B是否显著便宜（无PCIe）；②Dawn的per-object churn在Metal上贵不贵
+（A100归因的交叉验证）。
+
+### E6c. native大数据集（UMA让它们可行）
+
+httpd/postgresql native v0与v2×两后端（内存足够的机型）：
+- v2容量表：A100校准值已在`native/main.cpp`可参照（httpd VF 1.0M/MA 20.7M/
+  VA 51.2M pool 94371840；postgresql VF 3.3M/MA 10.1M/VA 33.1M pool
+  44040192）——UMA上直接沿用，overflow FATAL再调。
+- **httpd v2的绑定天花板问题在Metal上如何表现**：wgpu/Metal授予的绑定上限
+  是多少？Dawn/Metal呢？（A100结论：wgpu钳2^31不可行、Dawn 4GB解锁6277ms
+  ≈1.05×CUDA）Metal行补齐后"天花板属于实现"的表就有三平台证据。
+- 内存安全规则照§3 E4：`peak=`逼近(总内存−8GB)或系统重度swap立即中止。
 
 ## 4. 交付物清单
 
 - [ ] `results/bench/`全部归档
-- [ ] `results/<date>-m4pro-linux-matrix.md`（8配置+RTX/A100三列对照+E2假设裁决）
-- [ ] `results/<date>-m4pro-httpd.md`（可行性结论优先；含内存观测记录）
-- [ ] `results/<date>-m4pro-native-v0.md`（wgpu/Metal与Dawn/Metal两列）
+- [ ] `results/<date>-m4pro-linux-matrix.md`（浏览器8配置+三平台对照+E2假设裁决）
+- [ ] `results/<date>-m4pro-native-ladder.md`（6组linux+rtbench单价Metal列）
+- [ ] `results/<date>-m4pro-bigdata.md`（浏览器可行性+native大数据集+绑定上限Metal行）
 - [ ] Metal看门狗观察小节（并入matrix文档）
-- [ ] 全部本地commit，整个repo打包带回
+- [ ] 全部本地commit并push分支（建议分支名m4-run）
 
 ## 5. 预期异常与处置
 
