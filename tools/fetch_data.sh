@@ -17,5 +17,5 @@ fi
 unzip -o -q cspa_datasets.zip -d raw
 
 for ds in httpd postgresql linux; do
-    python convert_facts.py "raw/${ds}" "../public/data/cspa/${ds}"
+    python3 convert_facts.py "raw/${ds}" "../public/data/cspa/${ds}"
 done
