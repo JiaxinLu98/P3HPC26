@@ -258,6 +258,31 @@ async function main(): Promise<void> {
                 tmp_rel_ma1: 1 << 24,
                 tmp_rel_ma2: 1 << 24,
             };
+        } else if (dataset === 'httpd') {
+            // A100-calibrated policy (docs/experiments-m4pro.md E4; pair with
+            // ?pool=94371840). Same values as the native table.
+            ctx2.newtCapInit = {
+                value_flow_2__1_2: 1_000_000,
+                value_flow_2__2_1: 1_000_000,
+                memory_alias_2__1_2: 20_700_000,
+                memory_alias_2__2_1: 20_700_000,
+                value_alias_2__1_2: 51_200_000,
+                tmp_rel_def: 1 << 25,
+                tmp_rel_ma1: 1 << 25,
+                tmp_rel_ma2: 1 << 25,
+            };
+        } else if (dataset === 'postgresql') {
+            // A100-calibrated policy (pair with ?pool=44040192).
+            ctx2.newtCapInit = {
+                value_flow_2__1_2: 3_300_000,
+                value_flow_2__2_1: 3_300_000,
+                memory_alias_2__1_2: 10_100_000,
+                memory_alias_2__2_1: 10_100_000,
+                value_alias_2__1_2: 33_100_000,
+                tmp_rel_def: 1 << 25,
+                tmp_rel_ma1: 1 << 25,
+                tmp_rel_ma2: 1 << 25,
+            };
         }
         ctx = ctx2;
         engine = {
