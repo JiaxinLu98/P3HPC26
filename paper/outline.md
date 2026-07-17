@@ -1,153 +1,183 @@
-# Paper Outline / 论文大纲 (P3HPC 2026)
+# Paper Outline v2 / 论文大纲v2 — 严格模仿CRK-HACC (arXiv:2310.16122) 叙事结构
 
 **Working title / 暂定标题**:
-*From Faithful to Fast Everywhere: Performance, Portability, and Productivity
-of a WebGPU Datalog Engine across Browsers, Native Runtimes, and GPUs*
-（《从忠实到处处快：WebGPU Datalog引擎跨浏览器、native运行时与GPU的性能-可移植性-生产力研究》）
+*A Performance-Portable WebGPU Implementation of Datalog-Based Program
+Analysis for Browsers, Native Runtimes, and HPC GPUs*
+（对仗其标题 "A Performance-Portable SYCL Implementation of CRK-HACC for Exascale"）
 
-Page budget ~10 pages (SC-W format TBD by CFP). 每节标注[页数预算]与数据源。
-Findings编号引用 `results/2026-07-17-findings-inventory.md`。
+CRK-HACC风格要点（写作纪律，每节遵守）：
+- **编年体**：迁移→初测→"Surprisingly..."→当场溯源→逐技术优化（动机→改动→数字）→汇总→P3量化→回顾。
+- 每个优化小节三拍：为什么看它/改了什么/测出多少。惊讶显式写、root cause当段破案。
+- 指标(PP/divergence)与实验设置在Background先定义后使用。
+- Retrospective独立成节，讲开发过程的诚实教训。
+- 贡献句式："We detail... / We provide... / We compute and compare... / We provide a retrospective..."
 
 ---
 
-## Abstract / 摘要 [0.3p]
+## 1 INTRODUCTION [1p]
 
-EN: We port gdlog's CUDA CSPA Datalog analysis to WebGPU faithfully, then
-optimize along two axes (host-device protocol; kernel algorithms) as
-switchable variants, and evaluate across 3 GPUs × 2 deployment forms
-(browser, native) × 2 WebGPU implementations. The faithful port is exactly
-correct everywhere but 0.45× CUDA; the optimized ladder reaches 2.19× in a
-browser on a laptop, and 0.73×–1.25× same-card CUDA on an A100 natively —
-with performance portability PP=0.84 across three platforms that CUDA
-itself cannot cover. Portability limits migrate: memory capacity (solvable
-by hardware), 32-bit binding ceilings (solvable by switching WebGPU
-implementation), watchdog and driver-stack behavior (not solvable). 72% of
-WGSL is byte-identical across all four implementations.
+- 开场（对应他们的DOE/exascale语境）：GPU加速的Datalog引擎（gdlog等）锁死在
+  CUDA/NVIDIA；与此同时程序分析的使用场景横跨开发者笔记本（各家GPU）、
+  浏览器（零安装）与HPC节点——**部署形态本身就是异构的**。WebGPU是唯一
+  同时覆盖三大vendor×浏览器×native的编程模型，但其性能可移植性从未被
+  应用级系统度量。
+- 本文：把gdlog的CSPA忠实迁移到WebGPU，沿CRK-HACC的方法学做变体研究，
+  并**加一根他们没有的轴：部署形态（浏览器/native）×WebGPU实现（Dawn/wgpu）**。
+- Contributions（四条，句式对仗CRK-HACC）：
+  * We **detail the migration** of a CUDA Datalog engine to WebGPU, with a
+    nine-item structural-deviation table and a three-way exact correctness
+    methodology, providing guidance for developers targeting WGSL.
+  * We **provide a detailed performance analysis** of the migrated code and
+    present protocol- and kernel-level optimizations, taking application
+    efficiency from 0.45× to 2.19× same-card CUDA in a browser, and to
+    0.73×–1.25× on an A100 natively.
+  * We **compute and compare the performance portability and code
+    divergence** of the variants across three GPUs, two deployment forms,
+    and two WebGPU implementations (PP=0.84 at divergence 0.33; 72% of
+    WGSL byte-identical across all four implementations).
+  * We **provide a retrospective**, documenting silent failure modes,
+    watchdog behaviors, implementation capability cliffs, and advice for
+    developers embarking on similar efforts.
 
-中文注记：摘要五要素=忠实移植正确但慢→两轴优化→三平台两部署矩阵→
-PP=0.84头条→"限制随层迁移"的结论句。
+## 2 RELATED WORK [0.5p]
 
-## 1. Introduction / 引言 [1p]
+- GPU Datalog（gdlog、GPU join文献）——本文是首个WebGPU全引擎+应用级P3研究。
+- CUDA→X迁移研究（对应他们引SYCLomatic系）：我们是手工忠实移植+冻结内核。
+- WebGPU compute的既有研究 + **姊妹篇WEBGPU-SETS[cite]边界声明**（原语来自
+  该库；本文贡献是引擎、协议变体与可移植性研究——一句话+D1数据）。
+- P3方法学（Pennycook PP、CBI、cascade/navigation）——直接沿用其工具与口径。
 
-- Motivation / 动机: GPU Datalog engines are CUDA-locked (gdlog); WebGPU
-  promises one code for every vendor **and two deployment forms**（浏览器
-  零安装 + native运行时）——但性能可移植性从未被系统度量。
-- Approach / 方法: CRK-HACC-style two-axis variant study, extended with a
-  **deployment axis** the SYCL world doesn't have（协议轴×kernel轴×部署轴）。
-- Contributions / 贡献清单 (5):
-  C1 忠实移植方法学+9条偏离表+三方正确性门禁 (§3)
-  C2 协议阶梯V0/V1/V2与三成分性能分解 (§4, F1-F4)
-  C3 三平台×两部署×两实现的系统评测: 阶梯从0.45×到反超CUDA 27% (§5, H1/H3)
-  C4 实现×平台矩阵的能力/成本地图: 单价矩阵、绑定天花板、病理格 (§5, F5-F9)
-  C5 P3量化: PP=0.84 cascade、0.33分歧买5.4×PP、72%字节级共享 (§6, H2/F12)
+## 3 BACKGROUND [1.25p]
 
-## 2. Background & Related Work / 背景 [0.75p]
+- **3.1 Datalog, CSPA, and gdlog**：semi-naive、FULL/DELTA/NEWT、CSPA规则、
+  gdlog参考实现（我们对照的"CUDA原生"）；Souffle作ground truth
+  （顺带勘误gdlog论文Table 4两处计数）。
+- **3.2 WebGPU**：一份WGSL×{Chrome, Dawn-native, wgpu-native}×{D3D12,
+  Vulkan, Metal}；与SYCL的关键差异——**部署形态多样性**（浏览器沙箱 vs
+  native）与无标准库。
+- **3.3 Performance Portability**（Pennycook公式，application efficiency口径，
+  分母=各平台best-known含同卡CUDA）。
+- **3.4 Code Divergence**（CBI的SLOC加权Jaccard）。
+- **3.5 Experimental Setup**：三平台表（RTX 3060 Laptop 6GB/WDDM、A100-SXM4
+  40GB/Polaris、M4 Pro 24GB UMA/Metal）+数据集（linux/httpd/postgresql规模表）
+  +测量协议（2+5中位、冷却、环境指纹、**每run三关系计数门禁**）。
+  [对应他们§3.4把Polaris/Frontier/Aurora和测量决策先说清]
 
-- WebGPU/WGSL, Dawn vs wgpu-native, browser vs native deployment. 
-- Datalog/semi-naive/CSPA + gdlog reference (cite); Souffle.
-- CRK-HACC methodology (arXiv:2310.16122) — what we borrow (variant knobs,
-  application efficiency, cascade/navigation) and what we add (deployment
-  axis, pre-registered verdicts, unit-price microbenches).
-- **Boundary statement / 姊妹篇边界**: set-op primitives from WEBGPU-SETS
-  [cite]; our contributions are the engine, protocol variants, and the
-  portability study（一句话划清，D1数据背书：primitives之上4.7k行）。
+## 4 MIGRATION TO WEBGPU [1.5p]
 
-## 3. Faithful Porting & Correctness / 忠实移植与正确性 [1p]
+- **4.1 Porting Approach**：忠实=算子序列+LIE结构+launch数对齐（6,610 CUDA
+  launches ≈ 6,300 dispatches）；原语层复用WEBGPU-SETS+自建radix sort/scan。
+- **4.2 Structural Deviations**（他们的"Additional Fixes"位）：**Table 1 九条
+  偏离**——2GB buffer上限→分块物化、65,535 dispatch上限、TDR切片、无u64、
+  无函数指针→投影特化、subgroup宽度不可指定（对应他们§4.3专门讲warp vs
+  sub-group的段落——我们同位置讲WGSL的subgroup差异+iGPU垃圾计数级联脚注）。
+- **4.3 Correctness Tooling**：三方逐relation精确门禁（WebGPU=CUDA=Souffle）
+  嵌入每次正式run；WGSL静默失败的教训预告（`meta`保留字→整encoder作废，
+  详述留给Retrospective）。
+- **4.4 Initial Results**（严格模仿其"Surprisingly..."两段式）：
+  * V0在RTX上0.45× CUDA。**Surprisingly, per-kernel segments are within
+    1.3× of CUDA**（逐段表）——差距不在kernel。
+  * Root cause当段破案：每个决策点的submit+wait+readback往返在浏览器是
+    3ms、native 0.103ms、CUDA ~20µs（100–1000×单价差）×3,671次等待。
+    **Figure 1（协议税vs收缩delta图）**：工作量跌6个数量级、墙钟卡在每轮
+    固定地板——"the protocol, not the kernels, is the gap"。
+  * 第二个意外（对应他们Aurora初测不及理论峰值）：httpd在6GB上第10轮
+    device lost（7.66GB>VRAM）——内存墙预告§5.2的反转故事。
 
-- Port scope: same operator sequence, same LIE structure, launch-count
-  parity (6,610 CUDA launches ≈ 6,300 dispatches). 
-- **Table 1: 9-deviation table**（结构性偏离: 2GB buffer、65535 dispatch、
-  TDR切片、无u64、投影特化…）[压缩到半页]
-- Correctness: three-way exact gates (WebGPU=CUDA=Souffle, per-relation),
-  every formal run gated; toy harness (not in paper as dataset).
-- Measurement protocol: 2+5 median, cooldown, env archive, code fingerprint;
-  cross-session drift note (F11尾注).
-- 顺带贡献: gdlog Table 4两处计数印错的勘误。
+## 5 OPTIMIZATION [2.25p]（每小节=动机→改动→数字，结尾rollup）
 
-## 4. From Faithful to Fast (single GPU) / 从忠实到快（单卡） [2.25p]
+- **5.1 Indirect Dispatch (V1)**：动机=4.4的往返账单；改动=GPU-resident
+  sizes+间接dispatch，waits 3,440→558；结果=6.38s（2.30× V0），与同卡CUDA
+  打平（1.03×）。
+- **5.2 Batched Readback (V2) — and a Surprise**：改动=池化+双缓冲+GPU guard，
+  waits→131、精确分配换校准容量表；**Surprisingly, V2 runs 53.8s — 3.7×
+  SLOWER than V0**（±2.6×方差）。Root cause forensics（模仿其PTX破案段）：
+  工作集6.21GB>6GB VRAM→WDDM residency churn；**ballast对照实验**（冷超额
+  无害、活跃集致命）钉死归因。
+- **5.3 Kernel Specializations（4个可切换knob）**：bs join（删索引、probe
+  −39%、**−0.93GB**）、sortbits（自适应位宽、sort −22%）、fused
+  dedup−setdiff（−10%）、SoA（挖出radix payload潜伏bug——一句，详见回顾）；
+  逐knob消融表。[对应他们§5.1-5.3逐技术节]
+- **5.4 Two Axes Interact**：knobs的−1.43GB把V2工作集塞回显存→**inversion
+  un-inverts**：champion 3.0s浏览器、2.19×同卡CUDA。单轴都不够——
+  "the kernel axis *enables* the protocol axis on capacity-constrained GPUs"。
+- **5.5 Optimization Results**（他们§5.4同位rollup）：**Table 2 RTX全配置表**
+  （V0→champion 4.9×；含min-max与门禁标注）。
 
-### 4.1 Anatomy of the 2× gap / V0解剖
-- V0 = 0.45× CUDA on RTX. **Three-component decomposition** (F1):
-  sync unit price (3ms browser/0.103ms native/20µs CUDA × 3,671 waits) +
-  allocation model (forced zero-init, unattributed-wall bracket) + kernel
-  implementations (ours 2.8s vs gdlog 4.7s device-side; nsys: index rebuild
-  =35% of gdlog kernels). Components sum to observed totals on all three
-  runtimes（对账表）.
-- **Fig 1: protocol-tax-vs-delta figure**（工作量跌6个数量级、墙钟卡地板
-  440/167ms——三尺度定量吻合 F4）.
+## 6 PORTABILITY EVALUATION [2p]（我们新增的轴，叙事仍编年：换平台→意外→溯源）
 
-### 4.2 Protocol axis / 协议轴 V0→V1→V2
-- V1 indirect dispatch (waits 3440→555); V2 batched readback + pools
-  (→131): exact-alloc traded for calibrated capacities + GPU guards (F15).
-- RTX browser: 14.7s→6.4s→(inversion! forward-ref §5)→champion 3.0s。
+- **6.1 Across GPUs**：A100 native阶梯（v0比笔记本还慢16%→v2 991ms=1.25×
+  CUDA；**postgresql v2反超27%**；httpd见6.3）；M4浏览器矩阵（champion
+  1,534ms=2.76×V0）。**容量裁决三平台闭环**（预注册假设：6GB反转、40GB/
+  UMA不反转；knobs从enabler退化为accelerator）。
+  Surprise+溯源：A100上v0/v1不快反慢→per-op单价2×（EPYC/驱动栈）；
+  "hardware fixes capacity, not protocol"。
+- **6.2 Across Deployment Forms**：M4上Chrome≈native Dawn（+11%）而native
+  wgpu比浏览器慢2.7×——**"browser tax"修正为实现×后端×进程模型三因子**；
+  RTX的65%税与Polaris的30ms决策点（记录性发现）作为两端。
+- **6.3 Across WebGPU Implementations**：**Table 3 单价矩阵**（7原语×2实现
+  ×3平台；rtbench）；两个病理格各属一家（wgpu/Metal wait 1.29ms剂量响应；
+  Dawn/Linux churn ~105ms/轮）；**Table 4 绑定上限漂移**（wgpu 2^31 vs Dawn
+  4GB−4 vs Chrome随平台）——httpd V2被wgpu墙死、被Dawn解锁（6,277ms=1.05×
+  CUDA）：**"no single implementation dominates; switching implementations
+  is itself a portability tool"**（对仗他们的Select+Memory/Select+vISA混搭）。
 
-### 4.3 Kernel axis + interaction / kernel轴与交互
-- 4 switchable knobs (bs/fused/sortbits/soa), per-segment ablations (F10);
-  **two axes mutually enabling on 6GB** (−1.43GB makes V2 fit) —— 交互不是
-  加法 (A1故事)。
-- WGSL cannot express CRK-HACC's register×subgroup tuning; wg-sweep flat
-  on all platforms (F11) —— 调参面比CUDA窄本身是发现。
+## 7 PERFORMANCE, PORTABILITY & PRODUCTIVITY ANALYSIS [1.25p]
 
-## 5. Portability: 3 GPUs × 2 deployments × 2 implementations [2.5p]
+- 开场句对仗他们§6："维护哪些变体才能在PP与生产力之间取得平衡"。
+- **Figure 2 cascade plot**：native列v0 0.155→v1 0.271→**v2 0.843**；
+  **CUDA/gdlog的PP=0——连三平台都覆盖不了**（精确对仗他们"CUDA/HIP has a
+  performance portability of zero"的名场面）；浏览器列0.26→1.00。
+- **Figure 3 navigation chart**：0.33 divergence买5.4× PP（他们是divergence
+  ≈0、PP 0.96；我们协议轴必须分歧才有PP——**与CRK-HACC相反方向的结论**，
+  值得一段对话：kernel-level特化 vs host-protocol重构的分歧成本不同）。
+- **Table 5 SLOC/divergence**（对仗其Table 2）：72% WGSL四实现字节级共享；
+  C++ re-host仅1,138行；引擎规模≈gdlog（2,956 vs 2,327）。
+- Productivity叙事：V2的校准表=生产力代价；5条Tint↔Naga方言分歧2行shim
+  全渡过。
 
-### 5.1 The capacity verdict / 容量裁决 (H3, pre-registered)
-- 6GB WDDM inverts pure V2 (53.8s, ±2.6×); 40GB and 24GB UMA do not
-  (+5.1% / 1.69× V0)。Knobs demote enabler→accelerator when capacity
-  abundant。**httpd/postgresql: banned on 6GB, run untouched on A100 &
-  M4 (F14)** — "same code, add capacity"。
+## 8 RETROSPECTIVE AND DISCUSSION [1p]（对仗其§7，小节化的诚实教训）
 
-### 5.2 Protocol cost is what hardware can't fix / 硬件修不了协议 (F2)
-- A100: CUDA +8.3×, our v0/v1 *slower* than laptop, v2 +37% —— ladder
-  compresses 7.7×→1.25×; **postgresql v2 = 0.73× (27% faster than CUDA)**;
-  linux launch-bound floor。**Table 2: three-platform ladder**。
+- **8.1 Silent Failure Modes**：`meta`保留字静默作废encoder→假收敛；robust
+  access静默丢写（payload bug）；Dawn OOM静默级联→**fail-fast规则+计数门禁
+  是测量系统的必需品**（对应他们§7.1的维护教训位）。
+- **8.2 Watchdogs and the Safety Envelope**：TDR快而响亮 vs Metal静默卡死
+  （httpd V0楔死GPU进程→系统死锁案例；操作员叫停的格子如实标注）——
+  长跑GPU负载的可移植性包含"失败方式"。
+- **8.3 Standalone Microbenchmarks Drove the Design**（直接对仗其§7.2
+  "Experimenting with Standalone Kernels"）：roundtrip页与rtbench把归因
+  从端到端谜团变成单价表——V1/V2的设计依据、Dawn churn与wgpu/Metal wait
+  的定罪工具。
+- **8.4 What WGSL Cannot Express**：寄存器×subgroup调参面不存在（wg扫描
+  三平台全平坦）；给标准的建议（subgroup宽度控制、绑定尺寸tier、看门狗
+  可观测性）。[对仗他们§7.3 CPU support的"意外边界"位——我们放Aurora/CDNA
+  的Vulkan边界一句]
+- Threats: WSL2 caveat、单应用研究、M4叫停格、海森bug隔离（config guard）。
 
-### 5.3 Implementation × platform matrix / 实现×平台矩阵 (F5-F7)
-- **Table 3: unit-price matrix** (7 primitives × 2 impls × 3 platforms).
-- Two pathological cells, one per implementation: wgpu/Metal wait 1.29ms
-  (dose-response across ladder); Dawn/Linux-Vulkan per-object churn
-  (~105ms/iter). **No implementation dominates.**
-- "Browser tax" revised: implementation × backend × process model —— Chrome
-  ≈ native Dawn on Metal (+11%); native wgpu 2.7× slower than the browser
-  (F3)。RTX的65%浏览器税是三因子混合。
-- **Table 4: binding-ceiling drift** (wgpu 2^31 on D3D12/Vulkan vs Dawn
-  4GB−4 vs Chrome inherits platform): httpd V2 dies on wgpu, unlocked by
-  Dawn (6,277ms, 1.05× CUDA)。Bigger GPU fixes capacity, not 32-bit
-  addressing; switching implementation does (F6)。
+## 9 CONCLUSION [0.4p]
 
-### 5.4 Platform behavior axis / 平台行为轴 (F8, F9)
-- Watchdogs: TDR fast-and-loud vs Metal silent-and-sticky (system deadlock
-  case study, safety-envelope honesty); iGPU footnote (B3两条负结果)。
-- HPC perimeter: WebGPU reaches GPUs with Vulkan drivers — NVIDIA
-  datacenter yes, Intel PVC/AMD CDNA no; complementary to SYCL's coverage。
+- 过程复述一句+headline三连：0.45×→2.19×浏览器/1.25×–0.73× A100；
+  PP=0.84（CUDA为0）；72%字节级共享+0.33分歧。
+- 可推广建议（对仗他们的shuffle workaround段）：**先批协议再调kernel**；
+  实现切换是可移植性工具；预注册+门禁+单价microbench方法可复制。
+- Future work：绑定天花板的分片容器、V2.5、更多引擎/数据集、CPU后端类比。
 
-## 6. P3 Analysis / P3量化 [1.5p]
+---
 
-- **Fig 2: cascade plot** (browser column PP 0.26→1.00; native column
-  v0 0.155→v2 **0.843**; CUDA partial —— can't cover the platform set)。
-- **Fig 3: navigation chart** (0.33 divergence → 5.4× PP)。
-- **Table 5: SLOC/divergence** — 72% WGSL byte-identical across 4
-  implementations; C++ re-host = 1,138 lines; engine ≈ gdlog's size (F12)。
-- Productivity narrative: one WGSL tree survives 5 dialect divergences with
-  a 2-line shim (F13); per-dataset calibration is V2's productivity price。
+## 与CRK-HACC结构的逐节对应表（自检用）
 
-## 7. Lessons & Recommendations / 教训与建议 [0.75p]
+| CRK-HACC | 本文 | 对应关系 |
+|---|---|---|
+| 1 Intro (4条贡献bullets) | 1 (4条同句式) | ✓ |
+| 2 Related Work | 2 | ✓ |
+| 3 Background (app/PP/CD/Setup) | 3 (3.1-3.5) | ✓ 指标先定义 |
+| 4 Migration (tooling/fixes/**Initial Results+Surprise**) | 4 (4.1-4.4) | ✓ 惊讶+破案同位 |
+| 5 Optimization (逐技术+rollup) | 5 (5.1-5.5) | ✓ 加了5.2的反转惊讶 |
+| —（无对应） | **6 Portability Evaluation** | 我们的新增轴（部署×实现） |
+| 6 P3 Analysis (cascade/nav/SLOC) | 7 | ✓ 含"PP=0"名场面对仗 |
+| 7 Retrospective (7.1-7.3) | 8 (8.1-8.4) | ✓ 含standalone kernels对仗 |
+| 8 Conclusion | 9 | ✓ workaround建议同位 |
 
-- For engine builders: batch the protocol before tuning kernels; budget for
-  per-implementation capability cliffs; fail fast on device errors。
-- For WebGPU standard/implementers: subgroup width control (iGPU cascade),
-  binding-size tiers, watchdog observability, sync unit-price variance。
-- For the P3 community: deployment axis belongs in portability studies;
-  pre-registration + counts gates + unit-price microbenches as method。
-- Threats to validity: WSL2 caveat, single-app study, M4 terminated cells,
-  heisenbug quarantine, frozen-engine scratch bug (recorded)。
-
-## Cut list / 砍稿区（进扩展版不进本文）
-
-- soa knob细节、V2容量策略三迭代史、radix payload bug、dawn-node/Deno死路、
-  Polaris环境战记(TMPDIR/socket等)、delta曲线原始数据、Aurora验证脚注可留一句。
-
-## Figures & Tables 总预算
-
-F1 delta-tax（已有）/ F2 cascade（已有）/ F3 navigation（已有）/
-T1 deviations / T2 three-platform ladder / T3 unit prices / T4 ceilings /
-T5 SLOC-divergence。≤3图5表，全部数据源已在summary文档。
+页数合计≈11p正文（SC-W上限按CFP裁剪；先砍6.2并入6.3、8.4并入8.1）。
+图表：F1协议税、F2 cascade、F3 navigation；T1偏离、T2 RTX配置、T3单价、
+T4绑定上限、T5 SLOC。全部已有。
