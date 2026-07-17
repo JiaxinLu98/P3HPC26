@@ -83,6 +83,29 @@ cmake --build ~/cspa-native-build-dawn --config Release
 主机侧Dawn验证基线：toy三变体PASS、linux v1=4269ms PASS（v2在6GB本机OOM
 属容量限制非路径bug——Dawn分配器不回落host内存，顺带催生了fail-fast修复）。
 
+### N6. 协议原语单价矩阵（rtbench，5分钟×2后端）——解释Dawn 3.6×之谜
+
+`git merge origin/main`后（带来rtbench模式+fail-fast）：
+```
+./cspa_native rtbench            # wgpu构建
+<dawn构建>/cspa_native rtbench   # Dawn构建
+```
+输出5项单价（无等待submit摊销/空submit+wait/copy+wait/4B读回/256MB分配清零）。
+**RTX参照（Windows）**：
+| 原语 | wgpu | Dawn |
+|---|---|---|
+| submit-nowait摊销 | 0.019ms | 0.015ms |
+| submit+wait | 0.045ms | 0.033ms |
+| 读回4B | 0.643ms | 0.214ms |
+| 256MB分配+清零 | 11.6ms | 9.8ms |
+
+消费端Dawn每项都更便宜→A100上Dawn v2慢3.6×必有平台侧原因。判读：
+- 若A100 Dawn的submit+wait/读回单价爆炸(≈10-20ms)→嫌疑是我们Dawn等待路径
+  的ProcessEvents自旋在EPYC/Linux上劣化——报告数值，主机侧会改用
+  wgpuInstanceWaitAny重实现后请你复测；
+- 若单价与wgpu同量级→3.6×在别处(分配器/屏障)，iterlog对比定位。
+把两组单价写进ladder文档新节"协议原语单价矩阵"（含RTX参照成4格对照）。
+
 ### N5. （可选，1小时内）nsys profile
 原生Linux上nsys能拿kernel级trace（WSL2拿不到）：对CUDA gdlog linux跑一次
 `nsys profile --stats=true ./CSPA ~/gdlog数据/linux`，把"gdlog设备侧~4.7s、
