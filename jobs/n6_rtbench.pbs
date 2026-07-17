@@ -1,0 +1,36 @@
+#!/bin/bash
+#PBS -N n6_rtbench
+#PBS -A dist_relational_alg
+#PBS -q debug-scaling
+#PBS -l select=1:system=polaris
+#PBS -l walltime=00:20:00
+#PBS -l filesystems=home
+#PBS -j oe
+#PBS -o /home/jiaxin98/P3HPC26/results/pbs/n6_rtbench.out
+
+# N6: protocol-primitive unit-price matrix — rtbench on both backends.
+# Explains the Dawn linux-v2 3.6x gap (suspect: ProcessEvents spin wait
+# path on EPYC/Linux vs wgpu's DevicePoll).
+set -u
+OUT=/home/jiaxin98/P3HPC26/results/bench
+mkdir -p "$OUT"
+
+export CUDA_VISIBLE_DEVICES=0
+export TMPDIR=/tmp
+
+echo "===== n6 start: $(date) on $(hostname) ====="
+nvidia-smi --query-gpu=name,driver_version --format=csv,noheader | head -1
+
+echo "===== rtbench wgpu ====="
+cd $HOME/cspa-native-build
+LD_LIBRARY_PATH=$HOME/cspa-native-build \
+  timeout 600 ./cspa_native rtbench 2>&1 | tee "$OUT/$(date +%F)-rtbench-a100-wgpu.log" | grep -E "^rt:|adapter"
+echo "exit=$?"
+
+echo "===== rtbench dawn ====="
+cd $HOME/cspa-native-build-dawn
+LD_LIBRARY_PATH=$HOME/cspa-native-build-dawn:$HOME/cspa-native-build-dawn/_deps/dawn-7187-linux-x64-release-src/lib64 \
+  timeout 600 ./cspa_native rtbench 2>&1 | tee "$OUT/$(date +%F)-rtbench-a100-dawn.log" | grep -E "^rt:|adapter"
+echo "exit=$?"
+
+echo "===== n6 end: $(date) ====="
