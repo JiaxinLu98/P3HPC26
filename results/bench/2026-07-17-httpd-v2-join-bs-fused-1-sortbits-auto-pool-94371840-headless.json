@@ -1,0 +1,18 @@
+{
+  "date": "2026-07-17T09:20:56.845Z",
+  "dataset": "httpd",
+  "variant": "v2&join=bs&fused=1&sortbits=auto&pool=94371840",
+  "warmupRuns": 2,
+  "measuredRuns": 5,
+  "cooldownSec": 60,
+  "headed": false,
+  "adapter": "vendor=apple architecture=metal-3 device= description=",
+  "countsStable": true,
+  "counts": {},
+  "coldStart": {
+    "analysisMs": null,
+    "endToEndMs": null
+  },
+  "analysisMs": null,
+  "endToEndMs": null
+}

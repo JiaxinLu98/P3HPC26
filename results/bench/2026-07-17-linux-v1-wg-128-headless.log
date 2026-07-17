@@ -1,0 +1,412 @@
+
+===== warmup 1/2 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T08:28:42.108Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: linux
+variant: v1
+---
+sortBits: 32 (dataset max id 11254433)
+joinMode: hash
+joinWg: 128
+fused: 0
+soa: 0
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 92.9 ms
+fixpoint reached after 28 iterations
+analysis scc time: 2971.6 ms
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+---
+end-to-end time: 3372.9 ms
+iterations: init=3 analysis=28
+host-device protocol: submits=1968 waits=555 readbacks=541
+peak tracked GPU memory: 3.96 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-wall                  |   1896.500 |          — |           — |     31
+join:op-wall                    |    978.500 |          — |           — |    282
+lie:index-full                  |          — |    506.759 |           — |    302
+join:sort                       |          — |    503.673 |           — |   2280
+lie:merge-full                  |          — |    472.541 |           — |    615
+lie:set-diff                    |          — |    401.864 |           — |    615
+load:sort                       |    231.800 |     62.030 |     169.770 |      3
+copy:op-wall                    |    172.600 |          — |           — |     56
+join:merge                      |          — |     64.531 |           — |    500
+join:fetch-result               |          — |     57.931 |           — |    367
+lie:rebuild-delta               |          — |     56.638 |           — |    379
+join:compute-size               |          — |     53.586 |           — |    384
+load:index                      |     18.500 |     14.267 |       4.233 |      3
+lie:init-delta                  |     15.400 |      8.377 |       7.023 |      4
+join:reduce-scan                |          — |     21.445 |           — |    685
+join:unique                     |          — |     15.428 |           — |    228
+load:unique                     |      7.500 |      1.663 |       5.837 |      3
+join:build-index                |          — |      7.523 |           — |    147
+copy:project                    |          — |      3.070 |           — |     56
+
+
+===== warmup 2/2 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T08:29:47.332Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: linux
+variant: v1
+---
+sortBits: 32 (dataset max id 11254433)
+joinMode: hash
+joinWg: 128
+fused: 0
+soa: 0
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 96.2 ms
+fixpoint reached after 28 iterations
+analysis scc time: 2996.5 ms
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+---
+end-to-end time: 3259.7 ms
+iterations: init=3 analysis=28
+host-device protocol: submits=1968 waits=555 readbacks=541
+peak tracked GPU memory: 3.96 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-wall                  |   1909.800 |          — |           — |     31
+join:op-wall                    |    988.900 |          — |           — |    282
+lie:index-full                  |          — |    513.932 |           — |    302
+join:sort                       |          — |    507.346 |           — |   2280
+lie:merge-full                  |          — |    473.573 |           — |    615
+lie:set-diff                    |          — |    396.428 |           — |    615
+copy:op-wall                    |    175.800 |          — |           — |     56
+load:sort                       |     90.800 |     61.133 |      29.667 |      3
+join:merge                      |          — |     77.664 |           — |    500
+lie:rebuild-delta               |          — |     57.016 |           — |    379
+join:fetch-result               |          — |     56.874 |           — |    367
+join:compute-size               |          — |     53.950 |           — |    384
+load:index                      |     18.600 |     14.245 |       4.355 |      3
+lie:init-delta                  |     15.700 |      8.457 |       7.243 |      4
+join:reduce-scan                |          — |     21.677 |           — |    685
+join:unique                     |          — |     15.543 |           — |    228
+load:unique                     |      7.400 |      1.644 |       5.756 |      3
+join:build-index                |          — |      7.575 |           — |    147
+copy:project                    |          — |      3.042 |           — |     56
+
+
+===== run 1/5 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T08:30:51.523Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: linux
+variant: v1
+---
+sortBits: 32 (dataset max id 11254433)
+joinMode: hash
+joinWg: 128
+fused: 0
+soa: 0
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 93.8 ms
+fixpoint reached after 28 iterations
+analysis scc time: 2976.0 ms
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+---
+end-to-end time: 3241.4 ms
+iterations: init=3 analysis=28
+host-device protocol: submits=1968 waits=555 readbacks=541
+peak tracked GPU memory: 3.96 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-wall                  |   1901.900 |          — |           — |     31
+join:op-wall                    |    978.900 |          — |           — |    282
+lie:index-full                  |          — |    509.479 |           — |    302
+join:sort                       |          — |    505.502 |           — |   2280
+lie:merge-full                  |          — |    465.598 |           — |    615
+lie:set-diff                    |          — |    395.553 |           — |    615
+copy:op-wall                    |    172.100 |          — |           — |     56
+load:sort                       |     95.500 |     64.481 |      31.019 |      3
+join:merge                      |          — |     73.504 |           — |    500
+join:fetch-result               |          — |     58.791 |           — |    367
+lie:rebuild-delta               |          — |     58.291 |           — |    379
+join:compute-size               |          — |     53.730 |           — |    384
+load:index                      |     18.500 |     14.211 |       4.289 |      3
+lie:init-delta                  |     15.400 |      8.440 |       6.960 |      4
+join:reduce-scan                |          — |     21.525 |           — |    685
+join:unique                     |          — |     15.694 |           — |    228
+load:unique                     |      6.900 |      1.685 |       5.215 |      3
+join:build-index                |          — |      7.514 |           — |    147
+copy:project                    |          — |      3.014 |           — |     56
+
+
+===== run 2/5 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T08:31:55.652Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: linux
+variant: v1
+---
+sortBits: 32 (dataset max id 11254433)
+joinMode: hash
+joinWg: 128
+fused: 0
+soa: 0
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 92.1 ms
+fixpoint reached after 28 iterations
+analysis scc time: 2980.4 ms
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+---
+end-to-end time: 3239.1 ms
+iterations: init=3 analysis=28
+host-device protocol: submits=1968 waits=555 readbacks=541
+peak tracked GPU memory: 3.96 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-wall                  |   1902.100 |          — |           — |     31
+join:op-wall                    |    981.200 |          — |           — |    282
+lie:index-full                  |          — |    508.256 |           — |    302
+join:sort                       |          — |    508.227 |           — |   2280
+lie:merge-full                  |          — |    469.895 |           — |    615
+lie:set-diff                    |          — |    389.976 |           — |    615
+copy:op-wall                    |    171.800 |          — |           — |     56
+load:sort                       |     92.100 |     62.860 |      29.240 |      3
+join:merge                      |          — |     73.158 |           — |    500
+join:fetch-result               |          — |     58.269 |           — |    367
+lie:rebuild-delta               |          — |     55.062 |           — |    379
+join:compute-size               |          — |     53.689 |           — |    384
+load:index                      |     18.400 |     14.163 |       4.237 |      3
+lie:init-delta                  |     15.400 |      8.355 |       7.045 |      4
+join:reduce-scan                |          — |     21.604 |           — |    685
+join:unique                     |          — |     15.544 |           — |    228
+load:unique                     |      7.100 |      1.690 |       5.410 |      3
+join:build-index                |          — |      7.540 |           — |    147
+copy:project                    |          — |      3.050 |           — |     56
+
+
+===== run 3/5 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T08:32:59.777Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: linux
+variant: v1
+---
+sortBits: 32 (dataset max id 11254433)
+joinMode: hash
+joinWg: 128
+fused: 0
+soa: 0
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 92.7 ms
+fixpoint reached after 28 iterations
+analysis scc time: 2989.7 ms
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+---
+end-to-end time: 3248.1 ms
+iterations: init=3 analysis=28
+host-device protocol: submits=1968 waits=555 readbacks=541
+peak tracked GPU memory: 3.96 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-wall                  |   1909.700 |          — |           — |     31
+join:op-wall                    |    983.900 |          — |           — |    282
+lie:index-full                  |          — |    511.054 |           — |    302
+join:sort                       |          — |    506.446 |           — |   2280
+lie:merge-full                  |          — |    465.690 |           — |    615
+lie:set-diff                    |          — |    401.941 |           — |    615
+copy:op-wall                    |    171.200 |          — |           — |     56
+load:sort                       |     92.600 |     62.707 |      29.893 |      3
+join:merge                      |          — |     77.484 |           — |    500
+join:fetch-result               |          — |     57.944 |           — |    367
+lie:rebuild-delta               |          — |     56.900 |           — |    379
+join:compute-size               |          — |     53.637 |           — |    384
+load:index                      |     18.400 |     14.173 |       4.227 |      3
+lie:init-delta                  |     15.600 |      8.368 |       7.232 |      4
+join:reduce-scan                |          — |     21.623 |           — |    685
+join:unique                     |          — |     15.576 |           — |    228
+load:unique                     |      7.200 |      1.688 |       5.512 |      3
+join:build-index                |          — |      7.503 |           — |    147
+copy:project                    |          — |      3.001 |           — |     56
+
+
+===== run 4/5 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T08:34:03.918Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: linux
+variant: v1
+---
+sortBits: 32 (dataset max id 11254433)
+joinMode: hash
+joinWg: 128
+fused: 0
+soa: 0
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 92.0 ms
+fixpoint reached after 28 iterations
+analysis scc time: 2970.9 ms
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+---
+end-to-end time: 3232.4 ms
+iterations: init=3 analysis=28
+host-device protocol: submits=1968 waits=555 readbacks=541
+peak tracked GPU memory: 3.96 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-wall                  |   1899.000 |          — |           — |     31
+join:op-wall                    |    975.500 |          — |           — |    282
+lie:index-full                  |          — |    507.048 |           — |    302
+join:sort                       |          — |    500.084 |           — |   2280
+lie:merge-full                  |          — |    470.075 |           — |    615
+lie:set-diff                    |          — |    398.476 |           — |    615
+copy:op-wall                    |    171.100 |          — |           — |     56
+load:sort                       |     94.800 |     64.652 |      30.148 |      3
+join:merge                      |          — |     62.686 |           — |    500
+join:fetch-result               |          — |     57.753 |           — |    367
+lie:rebuild-delta               |          — |     56.043 |           — |    379
+join:compute-size               |          — |     53.615 |           — |    384
+load:index                      |     18.600 |     14.222 |       4.378 |      3
+lie:init-delta                  |     15.400 |      8.330 |       7.070 |      4
+join:reduce-scan                |          — |     21.546 |           — |    685
+join:unique                     |          — |     15.604 |           — |    228
+load:unique                     |      7.300 |      1.637 |       5.663 |      3
+join:build-index                |          — |      7.526 |           — |    147
+copy:project                    |          — |      3.028 |           — |     56
+
+
+===== run 5/5 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T08:35:08.042Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: linux
+variant: v1
+---
+sortBits: 32 (dataset max id 11254433)
+joinMode: hash
+joinWg: 128
+fused: 0
+soa: 0
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 92.3 ms
+fixpoint reached after 28 iterations
+analysis scc time: 2990.0 ms
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+---
+end-to-end time: 3250.8 ms
+iterations: init=3 analysis=28
+host-device protocol: submits=1968 waits=555 readbacks=541
+peak tracked GPU memory: 3.96 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-wall                  |   1907.500 |          — |           — |     31
+join:op-wall                    |    984.100 |          — |           — |    282
+join:sort                       |          — |    507.979 |           — |   2280
+lie:index-full                  |          — |    507.698 |           — |    302
+lie:merge-full                  |          — |    464.959 |           — |    615
+lie:set-diff                    |          — |    396.131 |           — |    615
+copy:op-wall                    |    173.600 |          — |           — |     56
+load:sort                       |     91.600 |     61.617 |      29.983 |      3
+join:merge                      |          — |     67.650 |           — |    500
+join:fetch-result               |          — |     57.713 |           — |    367
+lie:rebuild-delta               |          — |     54.553 |           — |    379
+join:compute-size               |          — |     53.601 |           — |    384
+load:index                      |     18.400 |     14.220 |       4.180 |      3
+lie:init-delta                  |     15.400 |      8.357 |       7.043 |      4
+join:reduce-scan                |          — |     21.602 |           — |    685
+join:unique                     |          — |     15.587 |           — |    228
+load:unique                     |      7.000 |      1.652 |       5.348 |      3
+join:build-index                |          — |      7.518 |           — |    147
+copy:project                    |          — |      3.027 |           — |     56

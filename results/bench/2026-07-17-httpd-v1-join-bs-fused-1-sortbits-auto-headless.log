@@ -1,0 +1,622 @@
+
+===== warmup 1/2 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T09:06:59.452Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: httpd
+variant: v1
+---
+sortBits: 24 (dataset max id 1721417)
+joinMode: bs
+joinWg: 256
+fused: 1
+soa: 0
+Input assign rows: 362799
+Input dereference rows: 1147612
+iter 1: value_flow_2__1_2=Δ903752/F903752 value_flow_2__2_1=Δ0/F0 memory_alias_2__1_2=Δ541096/F541096 memory_alias_2__2_1=Δ0/F0
+iter 2: value_flow_2__1_2=Δ0/F903752 value_flow_2__2_1=Δ903752/F903752 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ541096/F541096
+iter 3: value_flow_2__1_2=Δ0/F903752 value_flow_2__2_1=Δ0/F903752 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ0/F541096
+fixpoint reached after 3 iterations
+init scc time: 15.5 ms
+iter 1: value_flow_2__1_2=Δ100988/F1004740 value_flow_2__2_1=Δ100988/F1004740 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ0/F541096 value_alias_2__1_2=Δ1946898/F1946898
+iter 2: value_flow_2__1_2=Δ47549/F1052289 value_flow_2__2_1=Δ47549/F1052289 memory_alias_2__1_2=Δ1201532/F1742628 memory_alias_2__2_1=Δ1201532/F1742628 value_alias_2__1_2=Δ428886/F2375784
+iter 3: value_flow_2__1_2=Δ90588/F1142877 value_flow_2__2_1=Δ90588/F1142877 memory_alias_2__1_2=Δ340236/F2082864 memory_alias_2__2_1=Δ340236/F2082864 value_alias_2__1_2=Δ5272928/F7648712
+iter 4: value_flow_2__1_2=Δ104641/F1247518 value_flow_2__2_1=Δ104641/F1247518 memory_alias_2__1_2=Δ2719334/F4802198 memory_alias_2__2_1=Δ2719334/F4802198 value_alias_2__1_2=Δ5419734/F13068446
+iter 5: value_flow_2__1_2=Δ51551/F1299069 value_flow_2__2_1=Δ51551/F1299069 memory_alias_2__1_2=Δ4071319/F8873517 memory_alias_2__2_1=Δ4071319/F8873517 value_alias_2__1_2=Δ12979026/F26047472
+iter 6: value_flow_2__1_2=Δ10763/F1309832 value_flow_2__2_1=Δ10763/F1309832 memory_alias_2__1_2=Δ7558372/F16431889 memory_alias_2__2_1=Δ7558372/F16431889 value_alias_2__1_2=Δ23387534/F49435006
+iter 7: value_flow_2__1_2=Δ16501/F1326333 value_flow_2__2_1=Δ16501/F1326333 memory_alias_2__1_2=Δ10622969/F27054858 memory_alias_2__2_1=Δ10622969/F27054858 value_alias_2__1_2=Δ46539174/F95974180
+iter 8: value_flow_2__1_2=Δ16223/F1342556 value_flow_2__2_1=Δ16223/F1342556 memory_alias_2__1_2=Δ18734234/F45789092 memory_alias_2__2_1=Δ18734234/F45789092 value_alias_2__1_2=Δ24896763/F120870943
+iter 9: value_flow_2__1_2=Δ15328/F1357884 value_flow_2__2_1=Δ15328/F1357884 memory_alias_2__1_2=Δ8650032/F54439124 memory_alias_2__2_1=Δ8650032/F54439124 value_alias_2__1_2=Δ15483704/F136354647
+iter 10: value_flow_2__1_2=Δ3499/F1361383 value_flow_2__2_1=Δ3499/F1361383 memory_alias_2__1_2=Δ4177740/F58616864 memory_alias_2__2_1=Δ4177740/F58616864 value_alias_2__1_2=Δ22444843/F158799490
+iter 11: value_flow_2__1_2=Δ1179/F1362562 value_flow_2__2_1=Δ1179/F1362562 memory_alias_2__1_2=Δ6434318/F65051182 memory_alias_2__2_1=Δ6434318/F65051182 value_alias_2__1_2=Δ35239097/F194038587
+iter 12: value_flow_2__1_2=Δ304/F1362866 value_flow_2__2_1=Δ304/F1362866 memory_alias_2__1_2=Δ9439918/F74491100 memory_alias_2__2_1=Δ9439918/F74491100 value_alias_2__1_2=Δ7661095/F201699682
+iter 13: value_flow_2__1_2=Δ84/F1362950 value_flow_2__2_1=Δ84/F1362950 memory_alias_2__1_2=Δ2673186/F77164286 memory_alias_2__2_1=Δ2673186/F77164286 value_alias_2__1_2=Δ5656742/F207356424
+iter 14: value_flow_2__1_2=Δ0/F1362950 value_flow_2__2_1=Δ0/F1362950 memory_alias_2__1_2=Δ2350150/F79514436 memory_alias_2__2_1=Δ2350150/F79514436 value_alias_2__1_2=Δ5904268/F213260692
+iter 15: value_flow_2__1_2=Δ796/F1363746 value_flow_2__2_1=Δ796/F1363746 memory_alias_2__1_2=Δ2165840/F81680276 memory_alias_2__2_1=Δ2165840/F81680276 value_alias_2__1_2=Δ12805958/F226066650
+iter 16: value_flow_2__1_2=Δ792/F1364538 value_flow_2__2_1=Δ792/F1364538 memory_alias_2__1_2=Δ4614654/F86294930 memory_alias_2__2_1=Δ4614654/F86294930 value_alias_2__1_2=Δ2531028/F228597678
+iter 17: value_flow_2__1_2=Δ768/F1365306 value_flow_2__2_1=Δ768/F1365306 memory_alias_2__1_2=Δ899154/F87194084 memory_alias_2__2_1=Δ899154/F87194084 value_alias_2__1_2=Δ1456452/F230054130
+iter 18: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ458424/F87652508 memory_alias_2__2_1=Δ458424/F87652508 value_alias_2__1_2=Δ1306312/F231360442
+iter 19: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ337972/F87990480 memory_alias_2__2_1=Δ337972/F87990480 value_alias_2__1_2=Δ2385630/F233746072
+iter 20: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ757306/F88747786 memory_alias_2__2_1=Δ757306/F88747786 value_alias_2__1_2=Δ409528/F234155600
+iter 21: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ130846/F88878632 memory_alias_2__2_1=Δ130846/F88878632 value_alias_2__1_2=Δ6712/F234162312
+iter 22: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ2830/F88881462 memory_alias_2__2_1=Δ2830/F88881462 value_alias_2__1_2=Δ30308/F234192620
+iter 23: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ10960/F88892422 memory_alias_2__2_1=Δ10960/F88892422 value_alias_2__1_2=Δ13988/F234206608
+iter 24: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ5268/F88897690 memory_alias_2__2_1=Δ5268/F88897690 value_alias_2__1_2=Δ6032/F234212640
+iter 25: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1948/F88899638 memory_alias_2__2_1=Δ1948/F88899638 value_alias_2__1_2=Δ3480/F234216120
+iter 26: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1124/F88900762 memory_alias_2__2_1=Δ1124/F88900762 value_alias_2__1_2=Δ12920/F234229040
+iter 27: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ2732/F88903494 memory_alias_2__2_1=Δ2732/F88903494 value_alias_2__1_2=Δ8092/F234237132
+iter 28: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1742/F88905236 memory_alias_2__2_1=Δ1742/F88905236 value_alias_2__1_2=Δ264/F234237396
+iter 29: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ52/F88905288 memory_alias_2__2_1=Δ52/F88905288 value_alias_2__1_2=Δ212/F234237608
+iter 30: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ54/F88905342 memory_alias_2__2_1=Δ54/F88905342 value_alias_2__1_2=Δ0/F234237608
+iter 31: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ0/F88905342 memory_alias_2__2_1=Δ0/F88905342 value_alias_2__1_2=Δ0/F234237608
+fixpoint reached after 31 iterations
+analysis scc time: 13745.7 ms
+assign_2__2_1 full size: 362799
+dereference_2__1_2 full size: 1147612
+value_flow_2__1_2 full size: 1365306
+value_flow_2__2_1 full size: 1365306
+memory_alias_2__1_2 full size: 88905342
+memory_alias_2__2_1 full size: 88905342
+value_alias_2__1_2 full size: 234237608
+---
+end-to-end time: 13823.0 ms
+iterations: init=3 analysis=31
+host-device protocol: submits=2984 waits=555 readbacks=544
+peak tracked GPU memory: 16.62 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-wall                  |   8582.400 |          — |           — |     34
+join:op-wall                    |   4733.100 |          — |           — |    268
+lie:merge-full                  |          — |   2506.682 |           — |    610
+join:sort                       |          — |   2419.338 |           — |   2300
+lie:set-diff                    |          — |   1664.444 |           — |    488
+join:merge                      |          — |    519.966 |           — |    515
+copy:op-wall                    |    419.300 |          — |           — |     54
+join:fetch-result               |          — |    149.221 |           — |    880
+join:compute-size               |          — |    133.640 |           — |    889
+join:reduce-scan                |          — |    102.894 |           — |    999
+join:unique                     |          — |     70.468 |           — |    230
+load:sort                       |     44.800 |     13.749 |      31.051 |      3
+copy:project                    |          — |      8.116 |           — |     54
+load:unique                     |      4.700 |      0.495 |       4.205 |      3
+lie:init-delta                  |      3.200 |      0.886 |       2.314 |      4
+
+
+===== warmup 2/2 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T09:08:13.788Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: httpd
+variant: v1
+---
+sortBits: 24 (dataset max id 1721417)
+joinMode: bs
+joinWg: 256
+fused: 1
+soa: 0
+Input assign rows: 362799
+Input dereference rows: 1147612
+iter 1: value_flow_2__1_2=Δ903752/F903752 value_flow_2__2_1=Δ0/F0 memory_alias_2__1_2=Δ541096/F541096 memory_alias_2__2_1=Δ0/F0
+iter 2: value_flow_2__1_2=Δ0/F903752 value_flow_2__2_1=Δ903752/F903752 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ541096/F541096
+iter 3: value_flow_2__1_2=Δ0/F903752 value_flow_2__2_1=Δ0/F903752 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ0/F541096
+fixpoint reached after 3 iterations
+init scc time: 21.0 ms
+iter 1: value_flow_2__1_2=Δ100988/F1004740 value_flow_2__2_1=Δ100988/F1004740 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ0/F541096 value_alias_2__1_2=Δ1946898/F1946898
+iter 2: value_flow_2__1_2=Δ47549/F1052289 value_flow_2__2_1=Δ47549/F1052289 memory_alias_2__1_2=Δ1201532/F1742628 memory_alias_2__2_1=Δ1201532/F1742628 value_alias_2__1_2=Δ428886/F2375784
+iter 3: value_flow_2__1_2=Δ90588/F1142877 value_flow_2__2_1=Δ90588/F1142877 memory_alias_2__1_2=Δ340236/F2082864 memory_alias_2__2_1=Δ340236/F2082864 value_alias_2__1_2=Δ5272928/F7648712
+iter 4: value_flow_2__1_2=Δ104641/F1247518 value_flow_2__2_1=Δ104641/F1247518 memory_alias_2__1_2=Δ2719334/F4802198 memory_alias_2__2_1=Δ2719334/F4802198 value_alias_2__1_2=Δ5419734/F13068446
+iter 5: value_flow_2__1_2=Δ51551/F1299069 value_flow_2__2_1=Δ51551/F1299069 memory_alias_2__1_2=Δ4071319/F8873517 memory_alias_2__2_1=Δ4071319/F8873517 value_alias_2__1_2=Δ12979026/F26047472
+iter 6: value_flow_2__1_2=Δ10763/F1309832 value_flow_2__2_1=Δ10763/F1309832 memory_alias_2__1_2=Δ7558372/F16431889 memory_alias_2__2_1=Δ7558372/F16431889 value_alias_2__1_2=Δ23387534/F49435006
+iter 7: value_flow_2__1_2=Δ16501/F1326333 value_flow_2__2_1=Δ16501/F1326333 memory_alias_2__1_2=Δ10622969/F27054858 memory_alias_2__2_1=Δ10622969/F27054858 value_alias_2__1_2=Δ46539174/F95974180
+iter 8: value_flow_2__1_2=Δ16223/F1342556 value_flow_2__2_1=Δ16223/F1342556 memory_alias_2__1_2=Δ18734234/F45789092 memory_alias_2__2_1=Δ18734234/F45789092 value_alias_2__1_2=Δ24896763/F120870943
+iter 9: value_flow_2__1_2=Δ15328/F1357884 value_flow_2__2_1=Δ15328/F1357884 memory_alias_2__1_2=Δ8650032/F54439124 memory_alias_2__2_1=Δ8650032/F54439124 value_alias_2__1_2=Δ15483704/F136354647
+iter 10: value_flow_2__1_2=Δ3499/F1361383 value_flow_2__2_1=Δ3499/F1361383 memory_alias_2__1_2=Δ4177740/F58616864 memory_alias_2__2_1=Δ4177740/F58616864 value_alias_2__1_2=Δ22444843/F158799490
+iter 11: value_flow_2__1_2=Δ1179/F1362562 value_flow_2__2_1=Δ1179/F1362562 memory_alias_2__1_2=Δ6434318/F65051182 memory_alias_2__2_1=Δ6434318/F65051182 value_alias_2__1_2=Δ35239097/F194038587
+iter 12: value_flow_2__1_2=Δ304/F1362866 value_flow_2__2_1=Δ304/F1362866 memory_alias_2__1_2=Δ9439918/F74491100 memory_alias_2__2_1=Δ9439918/F74491100 value_alias_2__1_2=Δ7661095/F201699682
+iter 13: value_flow_2__1_2=Δ84/F1362950 value_flow_2__2_1=Δ84/F1362950 memory_alias_2__1_2=Δ2673186/F77164286 memory_alias_2__2_1=Δ2673186/F77164286 value_alias_2__1_2=Δ5656742/F207356424
+iter 14: value_flow_2__1_2=Δ0/F1362950 value_flow_2__2_1=Δ0/F1362950 memory_alias_2__1_2=Δ2350150/F79514436 memory_alias_2__2_1=Δ2350150/F79514436 value_alias_2__1_2=Δ5904268/F213260692
+iter 15: value_flow_2__1_2=Δ796/F1363746 value_flow_2__2_1=Δ796/F1363746 memory_alias_2__1_2=Δ2165840/F81680276 memory_alias_2__2_1=Δ2165840/F81680276 value_alias_2__1_2=Δ12805958/F226066650
+iter 16: value_flow_2__1_2=Δ792/F1364538 value_flow_2__2_1=Δ792/F1364538 memory_alias_2__1_2=Δ4614654/F86294930 memory_alias_2__2_1=Δ4614654/F86294930 value_alias_2__1_2=Δ2531028/F228597678
+iter 17: value_flow_2__1_2=Δ768/F1365306 value_flow_2__2_1=Δ768/F1365306 memory_alias_2__1_2=Δ899154/F87194084 memory_alias_2__2_1=Δ899154/F87194084 value_alias_2__1_2=Δ1456452/F230054130
+iter 18: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ458424/F87652508 memory_alias_2__2_1=Δ458424/F87652508 value_alias_2__1_2=Δ1306312/F231360442
+iter 19: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ337972/F87990480 memory_alias_2__2_1=Δ337972/F87990480 value_alias_2__1_2=Δ2385630/F233746072
+iter 20: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ757306/F88747786 memory_alias_2__2_1=Δ757306/F88747786 value_alias_2__1_2=Δ409528/F234155600
+iter 21: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ130846/F88878632 memory_alias_2__2_1=Δ130846/F88878632 value_alias_2__1_2=Δ6712/F234162312
+iter 22: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ2830/F88881462 memory_alias_2__2_1=Δ2830/F88881462 value_alias_2__1_2=Δ30308/F234192620
+iter 23: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ10960/F88892422 memory_alias_2__2_1=Δ10960/F88892422 value_alias_2__1_2=Δ13988/F234206608
+iter 24: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ5268/F88897690 memory_alias_2__2_1=Δ5268/F88897690 value_alias_2__1_2=Δ6032/F234212640
+iter 25: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1948/F88899638 memory_alias_2__2_1=Δ1948/F88899638 value_alias_2__1_2=Δ3480/F234216120
+iter 26: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1124/F88900762 memory_alias_2__2_1=Δ1124/F88900762 value_alias_2__1_2=Δ12920/F234229040
+iter 27: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ2732/F88903494 memory_alias_2__2_1=Δ2732/F88903494 value_alias_2__1_2=Δ8092/F234237132
+iter 28: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1742/F88905236 memory_alias_2__2_1=Δ1742/F88905236 value_alias_2__1_2=Δ264/F234237396
+iter 29: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ52/F88905288 memory_alias_2__2_1=Δ52/F88905288 value_alias_2__1_2=Δ212/F234237608
+iter 30: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ54/F88905342 memory_alias_2__2_1=Δ54/F88905342 value_alias_2__1_2=Δ0/F234237608
+iter 31: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ0/F88905342 memory_alias_2__2_1=Δ0/F88905342 value_alias_2__1_2=Δ0/F234237608
+fixpoint reached after 31 iterations
+analysis scc time: 11423.9 ms
+assign_2__2_1 full size: 362799
+dereference_2__1_2 full size: 1147612
+value_flow_2__1_2 full size: 1365306
+value_flow_2__2_1 full size: 1365306
+memory_alias_2__1_2 full size: 88905342
+memory_alias_2__2_1 full size: 88905342
+value_alias_2__1_2 full size: 234237608
+---
+end-to-end time: 11485.7 ms
+iterations: init=3 analysis=31
+host-device protocol: submits=2984 waits=555 readbacks=544
+peak tracked GPU memory: 16.62 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-wall                  |   7069.700 |          — |           — |     34
+join:op-wall                    |   4023.000 |          — |           — |    268
+lie:merge-full                  |          — |   2463.313 |           — |    610
+join:sort                       |          — |   2064.962 |           — |   2300
+lie:set-diff                    |          — |   1171.194 |           — |    488
+join:merge                      |          — |    508.438 |           — |    515
+copy:op-wall                    |    343.400 |          — |           — |     54
+join:fetch-result               |          — |    148.342 |           — |    880
+join:compute-size               |          — |    133.188 |           — |    889
+join:reduce-scan                |          — |    102.371 |           — |    999
+join:unique                     |          — |     69.321 |           — |    230
+load:sort                       |     28.400 |     14.542 |      13.858 |      3
+copy:project                    |          — |      7.908 |           — |     54
+load:unique                     |      3.600 |      0.516 |       3.084 |      3
+lie:init-delta                  |      2.800 |      1.134 |       1.666 |      4
+
+
+===== run 1/5 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T09:09:25.957Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: httpd
+variant: v1
+---
+sortBits: 24 (dataset max id 1721417)
+joinMode: bs
+joinWg: 256
+fused: 1
+soa: 0
+Input assign rows: 362799
+Input dereference rows: 1147612
+iter 1: value_flow_2__1_2=Δ903752/F903752 value_flow_2__2_1=Δ0/F0 memory_alias_2__1_2=Δ541096/F541096 memory_alias_2__2_1=Δ0/F0
+iter 2: value_flow_2__1_2=Δ0/F903752 value_flow_2__2_1=Δ903752/F903752 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ541096/F541096
+iter 3: value_flow_2__1_2=Δ0/F903752 value_flow_2__2_1=Δ0/F903752 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ0/F541096
+fixpoint reached after 3 iterations
+init scc time: 18.3 ms
+iter 1: value_flow_2__1_2=Δ100988/F1004740 value_flow_2__2_1=Δ100988/F1004740 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ0/F541096 value_alias_2__1_2=Δ1946898/F1946898
+iter 2: value_flow_2__1_2=Δ47549/F1052289 value_flow_2__2_1=Δ47549/F1052289 memory_alias_2__1_2=Δ1201532/F1742628 memory_alias_2__2_1=Δ1201532/F1742628 value_alias_2__1_2=Δ428886/F2375784
+iter 3: value_flow_2__1_2=Δ90588/F1142877 value_flow_2__2_1=Δ90588/F1142877 memory_alias_2__1_2=Δ340236/F2082864 memory_alias_2__2_1=Δ340236/F2082864 value_alias_2__1_2=Δ5272928/F7648712
+iter 4: value_flow_2__1_2=Δ104641/F1247518 value_flow_2__2_1=Δ104641/F1247518 memory_alias_2__1_2=Δ2719334/F4802198 memory_alias_2__2_1=Δ2719334/F4802198 value_alias_2__1_2=Δ5419734/F13068446
+iter 5: value_flow_2__1_2=Δ51551/F1299069 value_flow_2__2_1=Δ51551/F1299069 memory_alias_2__1_2=Δ4071319/F8873517 memory_alias_2__2_1=Δ4071319/F8873517 value_alias_2__1_2=Δ12979026/F26047472
+iter 6: value_flow_2__1_2=Δ10763/F1309832 value_flow_2__2_1=Δ10763/F1309832 memory_alias_2__1_2=Δ7558372/F16431889 memory_alias_2__2_1=Δ7558372/F16431889 value_alias_2__1_2=Δ23387534/F49435006
+iter 7: value_flow_2__1_2=Δ16501/F1326333 value_flow_2__2_1=Δ16501/F1326333 memory_alias_2__1_2=Δ10622969/F27054858 memory_alias_2__2_1=Δ10622969/F27054858 value_alias_2__1_2=Δ46539174/F95974180
+iter 8: value_flow_2__1_2=Δ16223/F1342556 value_flow_2__2_1=Δ16223/F1342556 memory_alias_2__1_2=Δ18734234/F45789092 memory_alias_2__2_1=Δ18734234/F45789092 value_alias_2__1_2=Δ24896763/F120870943
+iter 9: value_flow_2__1_2=Δ15328/F1357884 value_flow_2__2_1=Δ15328/F1357884 memory_alias_2__1_2=Δ8650032/F54439124 memory_alias_2__2_1=Δ8650032/F54439124 value_alias_2__1_2=Δ15483704/F136354647
+iter 10: value_flow_2__1_2=Δ3499/F1361383 value_flow_2__2_1=Δ3499/F1361383 memory_alias_2__1_2=Δ4177740/F58616864 memory_alias_2__2_1=Δ4177740/F58616864 value_alias_2__1_2=Δ22444843/F158799490
+iter 11: value_flow_2__1_2=Δ1179/F1362562 value_flow_2__2_1=Δ1179/F1362562 memory_alias_2__1_2=Δ6434318/F65051182 memory_alias_2__2_1=Δ6434318/F65051182 value_alias_2__1_2=Δ35239097/F194038587
+iter 12: value_flow_2__1_2=Δ304/F1362866 value_flow_2__2_1=Δ304/F1362866 memory_alias_2__1_2=Δ9439918/F74491100 memory_alias_2__2_1=Δ9439918/F74491100 value_alias_2__1_2=Δ7661095/F201699682
+iter 13: value_flow_2__1_2=Δ84/F1362950 value_flow_2__2_1=Δ84/F1362950 memory_alias_2__1_2=Δ2673186/F77164286 memory_alias_2__2_1=Δ2673186/F77164286 value_alias_2__1_2=Δ5656742/F207356424
+iter 14: value_flow_2__1_2=Δ0/F1362950 value_flow_2__2_1=Δ0/F1362950 memory_alias_2__1_2=Δ2350150/F79514436 memory_alias_2__2_1=Δ2350150/F79514436 value_alias_2__1_2=Δ5904268/F213260692
+iter 15: value_flow_2__1_2=Δ796/F1363746 value_flow_2__2_1=Δ796/F1363746 memory_alias_2__1_2=Δ2165840/F81680276 memory_alias_2__2_1=Δ2165840/F81680276 value_alias_2__1_2=Δ12805958/F226066650
+iter 16: value_flow_2__1_2=Δ792/F1364538 value_flow_2__2_1=Δ792/F1364538 memory_alias_2__1_2=Δ4614654/F86294930 memory_alias_2__2_1=Δ4614654/F86294930 value_alias_2__1_2=Δ2531028/F228597678
+iter 17: value_flow_2__1_2=Δ768/F1365306 value_flow_2__2_1=Δ768/F1365306 memory_alias_2__1_2=Δ899154/F87194084 memory_alias_2__2_1=Δ899154/F87194084 value_alias_2__1_2=Δ1456452/F230054130
+iter 18: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ458424/F87652508 memory_alias_2__2_1=Δ458424/F87652508 value_alias_2__1_2=Δ1306312/F231360442
+iter 19: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ337972/F87990480 memory_alias_2__2_1=Δ337972/F87990480 value_alias_2__1_2=Δ2385630/F233746072
+iter 20: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ757306/F88747786 memory_alias_2__2_1=Δ757306/F88747786 value_alias_2__1_2=Δ409528/F234155600
+iter 21: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ130846/F88878632 memory_alias_2__2_1=Δ130846/F88878632 value_alias_2__1_2=Δ6712/F234162312
+iter 22: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ2830/F88881462 memory_alias_2__2_1=Δ2830/F88881462 value_alias_2__1_2=Δ30308/F234192620
+iter 23: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ10960/F88892422 memory_alias_2__2_1=Δ10960/F88892422 value_alias_2__1_2=Δ13988/F234206608
+iter 24: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ5268/F88897690 memory_alias_2__2_1=Δ5268/F88897690 value_alias_2__1_2=Δ6032/F234212640
+iter 25: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1948/F88899638 memory_alias_2__2_1=Δ1948/F88899638 value_alias_2__1_2=Δ3480/F234216120
+iter 26: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1124/F88900762 memory_alias_2__2_1=Δ1124/F88900762 value_alias_2__1_2=Δ12920/F234229040
+iter 27: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ2732/F88903494 memory_alias_2__2_1=Δ2732/F88903494 value_alias_2__1_2=Δ8092/F234237132
+iter 28: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1742/F88905236 memory_alias_2__2_1=Δ1742/F88905236 value_alias_2__1_2=Δ264/F234237396
+iter 29: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ52/F88905288 memory_alias_2__2_1=Δ52/F88905288 value_alias_2__1_2=Δ212/F234237608
+iter 30: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ54/F88905342 memory_alias_2__2_1=Δ54/F88905342 value_alias_2__1_2=Δ0/F234237608
+iter 31: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ0/F88905342 memory_alias_2__2_1=Δ0/F88905342 value_alias_2__1_2=Δ0/F234237608
+fixpoint reached after 31 iterations
+analysis scc time: 11411.2 ms
+assign_2__2_1 full size: 362799
+dereference_2__1_2 full size: 1147612
+value_flow_2__1_2 full size: 1365306
+value_flow_2__2_1 full size: 1365306
+memory_alias_2__1_2 full size: 88905342
+memory_alias_2__2_1 full size: 88905342
+value_alias_2__1_2 full size: 234237608
+---
+end-to-end time: 11465.4 ms
+iterations: init=3 analysis=31
+host-device protocol: submits=2984 waits=555 readbacks=544
+peak tracked GPU memory: 16.62 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-wall                  |   7056.700 |          — |           — |     34
+join:op-wall                    |   4025.500 |          — |           — |    268
+lie:merge-full                  |          — |   2472.823 |           — |    610
+join:sort                       |          — |   2055.087 |           — |   2300
+lie:set-diff                    |          — |   1160.887 |           — |    488
+join:merge                      |          — |    501.599 |           — |    515
+copy:op-wall                    |    338.200 |          — |           — |     54
+join:fetch-result               |          — |    149.871 |           — |    880
+join:compute-size               |          — |    133.456 |           — |    889
+join:reduce-scan                |          — |    102.460 |           — |    999
+join:unique                     |          — |     69.089 |           — |    230
+load:sort                       |     24.600 |     13.791 |      10.810 |      3
+copy:project                    |          — |      7.886 |           — |     54
+lie:init-delta                  |      3.500 |      1.302 |       2.198 |      4
+load:unique                     |      3.600 |      0.324 |       3.276 |      3
+
+
+===== run 2/5 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T09:10:38.116Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: httpd
+variant: v1
+---
+sortBits: 24 (dataset max id 1721417)
+joinMode: bs
+joinWg: 256
+fused: 1
+soa: 0
+Input assign rows: 362799
+Input dereference rows: 1147612
+iter 1: value_flow_2__1_2=Δ903752/F903752 value_flow_2__2_1=Δ0/F0 memory_alias_2__1_2=Δ541096/F541096 memory_alias_2__2_1=Δ0/F0
+iter 2: value_flow_2__1_2=Δ0/F903752 value_flow_2__2_1=Δ903752/F903752 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ541096/F541096
+iter 3: value_flow_2__1_2=Δ0/F903752 value_flow_2__2_1=Δ0/F903752 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ0/F541096
+fixpoint reached after 3 iterations
+init scc time: 18.6 ms
+iter 1: value_flow_2__1_2=Δ100988/F1004740 value_flow_2__2_1=Δ100988/F1004740 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ0/F541096 value_alias_2__1_2=Δ1946898/F1946898
+iter 2: value_flow_2__1_2=Δ47549/F1052289 value_flow_2__2_1=Δ47549/F1052289 memory_alias_2__1_2=Δ1201532/F1742628 memory_alias_2__2_1=Δ1201532/F1742628 value_alias_2__1_2=Δ428886/F2375784
+iter 3: value_flow_2__1_2=Δ90588/F1142877 value_flow_2__2_1=Δ90588/F1142877 memory_alias_2__1_2=Δ340236/F2082864 memory_alias_2__2_1=Δ340236/F2082864 value_alias_2__1_2=Δ5272928/F7648712
+iter 4: value_flow_2__1_2=Δ104641/F1247518 value_flow_2__2_1=Δ104641/F1247518 memory_alias_2__1_2=Δ2719334/F4802198 memory_alias_2__2_1=Δ2719334/F4802198 value_alias_2__1_2=Δ5419734/F13068446
+iter 5: value_flow_2__1_2=Δ51551/F1299069 value_flow_2__2_1=Δ51551/F1299069 memory_alias_2__1_2=Δ4071319/F8873517 memory_alias_2__2_1=Δ4071319/F8873517 value_alias_2__1_2=Δ12979026/F26047472
+iter 6: value_flow_2__1_2=Δ10763/F1309832 value_flow_2__2_1=Δ10763/F1309832 memory_alias_2__1_2=Δ7558372/F16431889 memory_alias_2__2_1=Δ7558372/F16431889 value_alias_2__1_2=Δ23387534/F49435006
+iter 7: value_flow_2__1_2=Δ16501/F1326333 value_flow_2__2_1=Δ16501/F1326333 memory_alias_2__1_2=Δ10622969/F27054858 memory_alias_2__2_1=Δ10622969/F27054858 value_alias_2__1_2=Δ46539174/F95974180
+iter 8: value_flow_2__1_2=Δ16223/F1342556 value_flow_2__2_1=Δ16223/F1342556 memory_alias_2__1_2=Δ18734234/F45789092 memory_alias_2__2_1=Δ18734234/F45789092 value_alias_2__1_2=Δ24896763/F120870943
+iter 9: value_flow_2__1_2=Δ15328/F1357884 value_flow_2__2_1=Δ15328/F1357884 memory_alias_2__1_2=Δ8650032/F54439124 memory_alias_2__2_1=Δ8650032/F54439124 value_alias_2__1_2=Δ15483704/F136354647
+iter 10: value_flow_2__1_2=Δ3499/F1361383 value_flow_2__2_1=Δ3499/F1361383 memory_alias_2__1_2=Δ4177740/F58616864 memory_alias_2__2_1=Δ4177740/F58616864 value_alias_2__1_2=Δ22444843/F158799490
+iter 11: value_flow_2__1_2=Δ1179/F1362562 value_flow_2__2_1=Δ1179/F1362562 memory_alias_2__1_2=Δ6434318/F65051182 memory_alias_2__2_1=Δ6434318/F65051182 value_alias_2__1_2=Δ35239097/F194038587
+iter 12: value_flow_2__1_2=Δ304/F1362866 value_flow_2__2_1=Δ304/F1362866 memory_alias_2__1_2=Δ9439918/F74491100 memory_alias_2__2_1=Δ9439918/F74491100 value_alias_2__1_2=Δ7661095/F201699682
+iter 13: value_flow_2__1_2=Δ84/F1362950 value_flow_2__2_1=Δ84/F1362950 memory_alias_2__1_2=Δ2673186/F77164286 memory_alias_2__2_1=Δ2673186/F77164286 value_alias_2__1_2=Δ5656742/F207356424
+iter 14: value_flow_2__1_2=Δ0/F1362950 value_flow_2__2_1=Δ0/F1362950 memory_alias_2__1_2=Δ2350150/F79514436 memory_alias_2__2_1=Δ2350150/F79514436 value_alias_2__1_2=Δ5904268/F213260692
+iter 15: value_flow_2__1_2=Δ796/F1363746 value_flow_2__2_1=Δ796/F1363746 memory_alias_2__1_2=Δ2165840/F81680276 memory_alias_2__2_1=Δ2165840/F81680276 value_alias_2__1_2=Δ12805958/F226066650
+iter 16: value_flow_2__1_2=Δ792/F1364538 value_flow_2__2_1=Δ792/F1364538 memory_alias_2__1_2=Δ4614654/F86294930 memory_alias_2__2_1=Δ4614654/F86294930 value_alias_2__1_2=Δ2531028/F228597678
+iter 17: value_flow_2__1_2=Δ768/F1365306 value_flow_2__2_1=Δ768/F1365306 memory_alias_2__1_2=Δ899154/F87194084 memory_alias_2__2_1=Δ899154/F87194084 value_alias_2__1_2=Δ1456452/F230054130
+iter 18: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ458424/F87652508 memory_alias_2__2_1=Δ458424/F87652508 value_alias_2__1_2=Δ1306312/F231360442
+iter 19: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ337972/F87990480 memory_alias_2__2_1=Δ337972/F87990480 value_alias_2__1_2=Δ2385630/F233746072
+iter 20: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ757306/F88747786 memory_alias_2__2_1=Δ757306/F88747786 value_alias_2__1_2=Δ409528/F234155600
+iter 21: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ130846/F88878632 memory_alias_2__2_1=Δ130846/F88878632 value_alias_2__1_2=Δ6712/F234162312
+iter 22: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ2830/F88881462 memory_alias_2__2_1=Δ2830/F88881462 value_alias_2__1_2=Δ30308/F234192620
+iter 23: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ10960/F88892422 memory_alias_2__2_1=Δ10960/F88892422 value_alias_2__1_2=Δ13988/F234206608
+iter 24: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ5268/F88897690 memory_alias_2__2_1=Δ5268/F88897690 value_alias_2__1_2=Δ6032/F234212640
+iter 25: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1948/F88899638 memory_alias_2__2_1=Δ1948/F88899638 value_alias_2__1_2=Δ3480/F234216120
+iter 26: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1124/F88900762 memory_alias_2__2_1=Δ1124/F88900762 value_alias_2__1_2=Δ12920/F234229040
+iter 27: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ2732/F88903494 memory_alias_2__2_1=Δ2732/F88903494 value_alias_2__1_2=Δ8092/F234237132
+iter 28: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1742/F88905236 memory_alias_2__2_1=Δ1742/F88905236 value_alias_2__1_2=Δ264/F234237396
+iter 29: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ52/F88905288 memory_alias_2__2_1=Δ52/F88905288 value_alias_2__1_2=Δ212/F234237608
+iter 30: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ54/F88905342 memory_alias_2__2_1=Δ54/F88905342 value_alias_2__1_2=Δ0/F234237608
+iter 31: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ0/F88905342 memory_alias_2__2_1=Δ0/F88905342 value_alias_2__1_2=Δ0/F234237608
+fixpoint reached after 31 iterations
+analysis scc time: 11285.5 ms
+assign_2__2_1 full size: 362799
+dereference_2__1_2 full size: 1147612
+value_flow_2__1_2 full size: 1365306
+value_flow_2__2_1 full size: 1365306
+memory_alias_2__1_2 full size: 88905342
+memory_alias_2__2_1 full size: 88905342
+value_alias_2__1_2 full size: 234237608
+---
+end-to-end time: 11340.2 ms
+iterations: init=3 analysis=31
+host-device protocol: submits=2984 waits=555 readbacks=544
+peak tracked GPU memory: 16.62 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-wall                  |   6945.400 |          — |           — |     34
+join:op-wall                    |   4007.700 |          — |           — |    268
+lie:merge-full                  |          — |   2462.479 |           — |    610
+join:sort                       |          — |   2055.370 |           — |   2300
+lie:set-diff                    |          — |   1168.508 |           — |    488
+join:merge                      |          — |    497.513 |           — |    515
+copy:op-wall                    |    342.100 |          — |           — |     54
+join:fetch-result               |          — |    148.375 |           — |    880
+join:compute-size               |          — |    133.688 |           — |    889
+join:reduce-scan                |          — |    102.656 |           — |    999
+join:unique                     |          — |     69.334 |           — |    230
+load:sort                       |     24.800 |     13.673 |      11.127 |      3
+copy:project                    |          — |      7.843 |           — |     54
+lie:init-delta                  |      3.600 |      1.249 |       2.351 |      4
+load:unique                     |      3.000 |      0.317 |       2.683 |      3
+
+
+===== run 3/5 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T09:11:50.279Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: httpd
+variant: v1
+---
+sortBits: 24 (dataset max id 1721417)
+joinMode: bs
+joinWg: 256
+fused: 1
+soa: 0
+Input assign rows: 362799
+Input dereference rows: 1147612
+iter 1: value_flow_2__1_2=Δ903752/F903752 value_flow_2__2_1=Δ0/F0 memory_alias_2__1_2=Δ541096/F541096 memory_alias_2__2_1=Δ0/F0
+iter 2: value_flow_2__1_2=Δ0/F903752 value_flow_2__2_1=Δ903752/F903752 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ541096/F541096
+iter 3: value_flow_2__1_2=Δ0/F903752 value_flow_2__2_1=Δ0/F903752 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ0/F541096
+fixpoint reached after 3 iterations
+init scc time: 18.9 ms
+iter 1: value_flow_2__1_2=Δ100988/F1004740 value_flow_2__2_1=Δ100988/F1004740 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ0/F541096 value_alias_2__1_2=Δ1946898/F1946898
+iter 2: value_flow_2__1_2=Δ47549/F1052289 value_flow_2__2_1=Δ47549/F1052289 memory_alias_2__1_2=Δ1201532/F1742628 memory_alias_2__2_1=Δ1201532/F1742628 value_alias_2__1_2=Δ428886/F2375784
+iter 3: value_flow_2__1_2=Δ90588/F1142877 value_flow_2__2_1=Δ90588/F1142877 memory_alias_2__1_2=Δ340236/F2082864 memory_alias_2__2_1=Δ340236/F2082864 value_alias_2__1_2=Δ5272928/F7648712
+iter 4: value_flow_2__1_2=Δ104641/F1247518 value_flow_2__2_1=Δ104641/F1247518 memory_alias_2__1_2=Δ2719334/F4802198 memory_alias_2__2_1=Δ2719334/F4802198 value_alias_2__1_2=Δ5419734/F13068446
+iter 5: value_flow_2__1_2=Δ51551/F1299069 value_flow_2__2_1=Δ51551/F1299069 memory_alias_2__1_2=Δ4071319/F8873517 memory_alias_2__2_1=Δ4071319/F8873517 value_alias_2__1_2=Δ12979026/F26047472
+iter 6: value_flow_2__1_2=Δ10763/F1309832 value_flow_2__2_1=Δ10763/F1309832 memory_alias_2__1_2=Δ7558372/F16431889 memory_alias_2__2_1=Δ7558372/F16431889 value_alias_2__1_2=Δ23387534/F49435006
+iter 7: value_flow_2__1_2=Δ16501/F1326333 value_flow_2__2_1=Δ16501/F1326333 memory_alias_2__1_2=Δ10622969/F27054858 memory_alias_2__2_1=Δ10622969/F27054858 value_alias_2__1_2=Δ46539174/F95974180
+iter 8: value_flow_2__1_2=Δ16223/F1342556 value_flow_2__2_1=Δ16223/F1342556 memory_alias_2__1_2=Δ18734234/F45789092 memory_alias_2__2_1=Δ18734234/F45789092 value_alias_2__1_2=Δ24896763/F120870943
+iter 9: value_flow_2__1_2=Δ15328/F1357884 value_flow_2__2_1=Δ15328/F1357884 memory_alias_2__1_2=Δ8650032/F54439124 memory_alias_2__2_1=Δ8650032/F54439124 value_alias_2__1_2=Δ15483704/F136354647
+iter 10: value_flow_2__1_2=Δ3499/F1361383 value_flow_2__2_1=Δ3499/F1361383 memory_alias_2__1_2=Δ4177740/F58616864 memory_alias_2__2_1=Δ4177740/F58616864 value_alias_2__1_2=Δ22444843/F158799490
+iter 11: value_flow_2__1_2=Δ1179/F1362562 value_flow_2__2_1=Δ1179/F1362562 memory_alias_2__1_2=Δ6434318/F65051182 memory_alias_2__2_1=Δ6434318/F65051182 value_alias_2__1_2=Δ35239097/F194038587
+iter 12: value_flow_2__1_2=Δ304/F1362866 value_flow_2__2_1=Δ304/F1362866 memory_alias_2__1_2=Δ9439918/F74491100 memory_alias_2__2_1=Δ9439918/F74491100 value_alias_2__1_2=Δ7661095/F201699682
+iter 13: value_flow_2__1_2=Δ84/F1362950 value_flow_2__2_1=Δ84/F1362950 memory_alias_2__1_2=Δ2673186/F77164286 memory_alias_2__2_1=Δ2673186/F77164286 value_alias_2__1_2=Δ5656742/F207356424
+iter 14: value_flow_2__1_2=Δ0/F1362950 value_flow_2__2_1=Δ0/F1362950 memory_alias_2__1_2=Δ2350150/F79514436 memory_alias_2__2_1=Δ2350150/F79514436 value_alias_2__1_2=Δ5904268/F213260692
+iter 15: value_flow_2__1_2=Δ796/F1363746 value_flow_2__2_1=Δ796/F1363746 memory_alias_2__1_2=Δ2165840/F81680276 memory_alias_2__2_1=Δ2165840/F81680276 value_alias_2__1_2=Δ12805958/F226066650
+iter 16: value_flow_2__1_2=Δ792/F1364538 value_flow_2__2_1=Δ792/F1364538 memory_alias_2__1_2=Δ4614654/F86294930 memory_alias_2__2_1=Δ4614654/F86294930 value_alias_2__1_2=Δ2531028/F228597678
+iter 17: value_flow_2__1_2=Δ768/F1365306 value_flow_2__2_1=Δ768/F1365306 memory_alias_2__1_2=Δ899154/F87194084 memory_alias_2__2_1=Δ899154/F87194084 value_alias_2__1_2=Δ1456452/F230054130
+iter 18: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ458424/F87652508 memory_alias_2__2_1=Δ458424/F87652508 value_alias_2__1_2=Δ1306312/F231360442
+iter 19: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ337972/F87990480 memory_alias_2__2_1=Δ337972/F87990480 value_alias_2__1_2=Δ2385630/F233746072
+iter 20: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ757306/F88747786 memory_alias_2__2_1=Δ757306/F88747786 value_alias_2__1_2=Δ409528/F234155600
+iter 21: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ130846/F88878632 memory_alias_2__2_1=Δ130846/F88878632 value_alias_2__1_2=Δ6712/F234162312
+iter 22: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ2830/F88881462 memory_alias_2__2_1=Δ2830/F88881462 value_alias_2__1_2=Δ30308/F234192620
+iter 23: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ10960/F88892422 memory_alias_2__2_1=Δ10960/F88892422 value_alias_2__1_2=Δ13988/F234206608
+iter 24: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ5268/F88897690 memory_alias_2__2_1=Δ5268/F88897690 value_alias_2__1_2=Δ6032/F234212640
+iter 25: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1948/F88899638 memory_alias_2__2_1=Δ1948/F88899638 value_alias_2__1_2=Δ3480/F234216120
+iter 26: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1124/F88900762 memory_alias_2__2_1=Δ1124/F88900762 value_alias_2__1_2=Δ12920/F234229040
+iter 27: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ2732/F88903494 memory_alias_2__2_1=Δ2732/F88903494 value_alias_2__1_2=Δ8092/F234237132
+iter 28: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1742/F88905236 memory_alias_2__2_1=Δ1742/F88905236 value_alias_2__1_2=Δ264/F234237396
+iter 29: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ52/F88905288 memory_alias_2__2_1=Δ52/F88905288 value_alias_2__1_2=Δ212/F234237608
+iter 30: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ54/F88905342 memory_alias_2__2_1=Δ54/F88905342 value_alias_2__1_2=Δ0/F234237608
+iter 31: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ0/F88905342 memory_alias_2__2_1=Δ0/F88905342 value_alias_2__1_2=Δ0/F234237608
+fixpoint reached after 31 iterations
+analysis scc time: 11435.7 ms
+assign_2__2_1 full size: 362799
+dereference_2__1_2 full size: 1147612
+value_flow_2__1_2 full size: 1365306
+value_flow_2__2_1 full size: 1365306
+memory_alias_2__1_2 full size: 88905342
+memory_alias_2__2_1 full size: 88905342
+value_alias_2__1_2 full size: 234237608
+---
+end-to-end time: 11488.6 ms
+iterations: init=3 analysis=31
+host-device protocol: submits=2984 waits=555 readbacks=544
+peak tracked GPU memory: 16.62 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-wall                  |   7046.100 |          — |           — |     34
+join:op-wall                    |   4059.800 |          — |           — |    268
+lie:merge-full                  |          — |   2470.348 |           — |    610
+join:sort                       |          — |   2067.424 |           — |   2300
+lie:set-diff                    |          — |   1169.244 |           — |    488
+join:merge                      |          — |    515.896 |           — |    515
+copy:op-wall                    |    340.200 |          — |           — |     54
+join:fetch-result               |          — |    149.149 |           — |    880
+join:compute-size               |          — |    133.882 |           — |    889
+join:reduce-scan                |          — |    102.860 |           — |    999
+join:unique                     |          — |     69.481 |           — |    230
+load:sort                       |     22.600 |     11.471 |      11.129 |      3
+copy:project                    |          — |      7.896 |           — |     54
+lie:init-delta                  |      3.200 |      1.125 |       2.075 |      4
+load:unique                     |      3.900 |      0.331 |       3.569 |      3
+
+
+===== run 4/5 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T09:13:02.439Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: httpd
+variant: v1
+---
+sortBits: 24 (dataset max id 1721417)
+joinMode: bs
+joinWg: 256
+fused: 1
+soa: 0
+Input assign rows: 362799
+Input dereference rows: 1147612
+iter 1: value_flow_2__1_2=Δ903752/F903752 value_flow_2__2_1=Δ0/F0 memory_alias_2__1_2=Δ541096/F541096 memory_alias_2__2_1=Δ0/F0
+iter 2: value_flow_2__1_2=Δ0/F903752 value_flow_2__2_1=Δ903752/F903752 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ541096/F541096
+iter 3: value_flow_2__1_2=Δ0/F903752 value_flow_2__2_1=Δ0/F903752 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ0/F541096
+fixpoint reached after 3 iterations
+init scc time: 17.8 ms
+iter 1: value_flow_2__1_2=Δ100988/F1004740 value_flow_2__2_1=Δ100988/F1004740 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ0/F541096 value_alias_2__1_2=Δ1946898/F1946898
+iter 2: value_flow_2__1_2=Δ47549/F1052289 value_flow_2__2_1=Δ47549/F1052289 memory_alias_2__1_2=Δ1201532/F1742628 memory_alias_2__2_1=Δ1201532/F1742628 value_alias_2__1_2=Δ428886/F2375784
+iter 3: value_flow_2__1_2=Δ90588/F1142877 value_flow_2__2_1=Δ90588/F1142877 memory_alias_2__1_2=Δ340236/F2082864 memory_alias_2__2_1=Δ340236/F2082864 value_alias_2__1_2=Δ5272928/F7648712
+iter 4: value_flow_2__1_2=Δ104641/F1247518 value_flow_2__2_1=Δ104641/F1247518 memory_alias_2__1_2=Δ2719334/F4802198 memory_alias_2__2_1=Δ2719334/F4802198 value_alias_2__1_2=Δ5419734/F13068446
+iter 5: value_flow_2__1_2=Δ51551/F1299069 value_flow_2__2_1=Δ51551/F1299069 memory_alias_2__1_2=Δ4071319/F8873517 memory_alias_2__2_1=Δ4071319/F8873517 value_alias_2__1_2=Δ12979026/F26047472
+iter 6: value_flow_2__1_2=Δ10763/F1309832 value_flow_2__2_1=Δ10763/F1309832 memory_alias_2__1_2=Δ7558372/F16431889 memory_alias_2__2_1=Δ7558372/F16431889 value_alias_2__1_2=Δ23387534/F49435006
+iter 7: value_flow_2__1_2=Δ16501/F1326333 value_flow_2__2_1=Δ16501/F1326333 memory_alias_2__1_2=Δ10622969/F27054858 memory_alias_2__2_1=Δ10622969/F27054858 value_alias_2__1_2=Δ46539174/F95974180
+iter 8: value_flow_2__1_2=Δ16223/F1342556 value_flow_2__2_1=Δ16223/F1342556 memory_alias_2__1_2=Δ18734234/F45789092 memory_alias_2__2_1=Δ18734234/F45789092 value_alias_2__1_2=Δ24896763/F120870943
+iter 9: value_flow_2__1_2=Δ15328/F1357884 value_flow_2__2_1=Δ15328/F1357884 memory_alias_2__1_2=Δ8650032/F54439124 memory_alias_2__2_1=Δ8650032/F54439124 value_alias_2__1_2=Δ15483704/F136354647
+iter 10: value_flow_2__1_2=Δ3499/F1361383 value_flow_2__2_1=Δ3499/F1361383 memory_alias_2__1_2=Δ4177740/F58616864 memory_alias_2__2_1=Δ4177740/F58616864 value_alias_2__1_2=Δ22444843/F158799490
+iter 11: value_flow_2__1_2=Δ1179/F1362562 value_flow_2__2_1=Δ1179/F1362562 memory_alias_2__1_2=Δ6434318/F65051182 memory_alias_2__2_1=Δ6434318/F65051182 value_alias_2__1_2=Δ35239097/F194038587
+iter 12: value_flow_2__1_2=Δ304/F1362866 value_flow_2__2_1=Δ304/F1362866 memory_alias_2__1_2=Δ9439918/F74491100 memory_alias_2__2_1=Δ9439918/F74491100 value_alias_2__1_2=Δ7661095/F201699682
+iter 13: value_flow_2__1_2=Δ84/F1362950 value_flow_2__2_1=Δ84/F1362950 memory_alias_2__1_2=Δ2673186/F77164286 memory_alias_2__2_1=Δ2673186/F77164286 value_alias_2__1_2=Δ5656742/F207356424
+iter 14: value_flow_2__1_2=Δ0/F1362950 value_flow_2__2_1=Δ0/F1362950 memory_alias_2__1_2=Δ2350150/F79514436 memory_alias_2__2_1=Δ2350150/F79514436 value_alias_2__1_2=Δ5904268/F213260692
+iter 15: value_flow_2__1_2=Δ796/F1363746 value_flow_2__2_1=Δ796/F1363746 memory_alias_2__1_2=Δ2165840/F81680276 memory_alias_2__2_1=Δ2165840/F81680276 value_alias_2__1_2=Δ12805958/F226066650
+iter 16: value_flow_2__1_2=Δ792/F1364538 value_flow_2__2_1=Δ792/F1364538 memory_alias_2__1_2=Δ4614654/F86294930 memory_alias_2__2_1=Δ4614654/F86294930 value_alias_2__1_2=Δ2531028/F228597678
+iter 17: value_flow_2__1_2=Δ768/F1365306 value_flow_2__2_1=Δ768/F1365306 memory_alias_2__1_2=Δ899154/F87194084 memory_alias_2__2_1=Δ899154/F87194084 value_alias_2__1_2=Δ1456452/F230054130
+iter 18: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ458424/F87652508 memory_alias_2__2_1=Δ458424/F87652508 value_alias_2__1_2=Δ1306312/F231360442
+iter 19: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ337972/F87990480 memory_alias_2__2_1=Δ337972/F87990480 value_alias_2__1_2=Δ2385630/F233746072
+iter 20: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ757306/F88747786 memory_alias_2__2_1=Δ757306/F88747786 value_alias_2__1_2=Δ409528/F234155600
+iter 21: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ130846/F88878632 memory_alias_2__2_1=Δ130846/F88878632 value_alias_2__1_2=Δ6712/F234162312
+iter 22: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ2830/F88881462 memory_alias_2__2_1=Δ2830/F88881462 value_alias_2__1_2=Δ30308/F234192620
+iter 23: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ10960/F88892422 memory_alias_2__2_1=Δ10960/F88892422 value_alias_2__1_2=Δ13988/F234206608
+iter 24: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ5268/F88897690 memory_alias_2__2_1=Δ5268/F88897690 value_alias_2__1_2=Δ6032/F234212640
+iter 25: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1948/F88899638 memory_alias_2__2_1=Δ1948/F88899638 value_alias_2__1_2=Δ3480/F234216120
+iter 26: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1124/F88900762 memory_alias_2__2_1=Δ1124/F88900762 value_alias_2__1_2=Δ12920/F234229040
+iter 27: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ2732/F88903494 memory_alias_2__2_1=Δ2732/F88903494 value_alias_2__1_2=Δ8092/F234237132
+iter 28: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1742/F88905236 memory_alias_2__2_1=Δ1742/F88905236 value_alias_2__1_2=Δ264/F234237396
+iter 29: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ52/F88905288 memory_alias_2__2_1=Δ52/F88905288 value_alias_2__1_2=Δ212/F234237608
+iter 30: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ54/F88905342 memory_alias_2__2_1=Δ54/F88905342 value_alias_2__1_2=Δ0/F234237608
+iter 31: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ0/F88905342 memory_alias_2__2_1=Δ0/F88905342 value_alias_2__1_2=Δ0/F234237608
+fixpoint reached after 31 iterations
+analysis scc time: 11351.9 ms
+assign_2__2_1 full size: 362799
+dereference_2__1_2 full size: 1147612
+value_flow_2__1_2 full size: 1365306
+value_flow_2__2_1 full size: 1365306
+memory_alias_2__1_2 full size: 88905342
+memory_alias_2__2_1 full size: 88905342
+value_alias_2__1_2 full size: 234237608
+---
+end-to-end time: 11412.5 ms
+iterations: init=3 analysis=31
+host-device protocol: submits=2984 waits=555 readbacks=544
+peak tracked GPU memory: 16.62 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-wall                  |   7028.400 |          — |           — |     34
+join:op-wall                    |   3988.600 |          — |           — |    268
+lie:merge-full                  |          — |   2463.291 |           — |    610
+join:sort                       |          — |   2044.662 |           — |   2300
+lie:set-diff                    |          — |   1184.412 |           — |    488
+join:merge                      |          — |    505.840 |           — |    515
+copy:op-wall                    |    343.900 |          — |           — |     54
+join:fetch-result               |          — |    149.371 |           — |    880
+join:compute-size               |          — |    133.385 |           — |    889
+join:reduce-scan                |          — |    102.368 |           — |    999
+join:unique                     |          — |     69.530 |           — |    230
+load:sort                       |     30.900 |     19.153 |      11.747 |      3
+copy:project                    |          — |      7.908 |           — |     54
+lie:init-delta                  |      2.900 |      0.964 |       1.936 |      4
+load:unique                     |      3.300 |      0.485 |       2.815 |      3
+
+
+===== run 5/5 =====
+code: measure-v1 (frozen 2026-07-15)
+date: 2026-07-17T09:14:14.610Z
+userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/150.0.0.0 Safari/537.36
+adapter: vendor=apple architecture=metal-3 device= description=
+subgroupSize: min=32 max=32
+features: subgroups, timestamp-query
+maxStorageBufferBindingSize: 4294967292
+maxBufferSize: 4294967292
+dataset: httpd
+variant: v1
+---
+sortBits: 24 (dataset max id 1721417)
+joinMode: bs
+joinWg: 256
+fused: 1
+soa: 0
+Input assign rows: 362799
+Input dereference rows: 1147612
+iter 1: value_flow_2__1_2=Δ903752/F903752 value_flow_2__2_1=Δ0/F0 memory_alias_2__1_2=Δ541096/F541096 memory_alias_2__2_1=Δ0/F0
+iter 2: value_flow_2__1_2=Δ0/F903752 value_flow_2__2_1=Δ903752/F903752 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ541096/F541096
+iter 3: value_flow_2__1_2=Δ0/F903752 value_flow_2__2_1=Δ0/F903752 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ0/F541096
+fixpoint reached after 3 iterations
+init scc time: 21.9 ms
+iter 1: value_flow_2__1_2=Δ100988/F1004740 value_flow_2__2_1=Δ100988/F1004740 memory_alias_2__1_2=Δ0/F541096 memory_alias_2__2_1=Δ0/F541096 value_alias_2__1_2=Δ1946898/F1946898
+iter 2: value_flow_2__1_2=Δ47549/F1052289 value_flow_2__2_1=Δ47549/F1052289 memory_alias_2__1_2=Δ1201532/F1742628 memory_alias_2__2_1=Δ1201532/F1742628 value_alias_2__1_2=Δ428886/F2375784
+iter 3: value_flow_2__1_2=Δ90588/F1142877 value_flow_2__2_1=Δ90588/F1142877 memory_alias_2__1_2=Δ340236/F2082864 memory_alias_2__2_1=Δ340236/F2082864 value_alias_2__1_2=Δ5272928/F7648712
+iter 4: value_flow_2__1_2=Δ104641/F1247518 value_flow_2__2_1=Δ104641/F1247518 memory_alias_2__1_2=Δ2719334/F4802198 memory_alias_2__2_1=Δ2719334/F4802198 value_alias_2__1_2=Δ5419734/F13068446
+iter 5: value_flow_2__1_2=Δ51551/F1299069 value_flow_2__2_1=Δ51551/F1299069 memory_alias_2__1_2=Δ4071319/F8873517 memory_alias_2__2_1=Δ4071319/F8873517 value_alias_2__1_2=Δ12979026/F26047472
+iter 6: value_flow_2__1_2=Δ10763/F1309832 value_flow_2__2_1=Δ10763/F1309832 memory_alias_2__1_2=Δ7558372/F16431889 memory_alias_2__2_1=Δ7558372/F16431889 value_alias_2__1_2=Δ23387534/F49435006
+iter 7: value_flow_2__1_2=Δ16501/F1326333 value_flow_2__2_1=Δ16501/F1326333 memory_alias_2__1_2=Δ10622969/F27054858 memory_alias_2__2_1=Δ10622969/F27054858 value_alias_2__1_2=Δ46539174/F95974180
+iter 8: value_flow_2__1_2=Δ16223/F1342556 value_flow_2__2_1=Δ16223/F1342556 memory_alias_2__1_2=Δ18734234/F45789092 memory_alias_2__2_1=Δ18734234/F45789092 value_alias_2__1_2=Δ24896763/F120870943
+iter 9: value_flow_2__1_2=Δ15328/F1357884 value_flow_2__2_1=Δ15328/F1357884 memory_alias_2__1_2=Δ8650032/F54439124 memory_alias_2__2_1=Δ8650032/F54439124 value_alias_2__1_2=Δ15483704/F136354647
+iter 10: value_flow_2__1_2=Δ3499/F1361383 value_flow_2__2_1=Δ3499/F1361383 memory_alias_2__1_2=Δ4177740/F58616864 memory_alias_2__2_1=Δ4177740/F58616864 value_alias_2__1_2=Δ22444843/F158799490
+iter 11: value_flow_2__1_2=Δ1179/F1362562 value_flow_2__2_1=Δ1179/F1362562 memory_alias_2__1_2=Δ6434318/F65051182 memory_alias_2__2_1=Δ6434318/F65051182 value_alias_2__1_2=Δ35239097/F194038587
+iter 12: value_flow_2__1_2=Δ304/F1362866 value_flow_2__2_1=Δ304/F1362866 memory_alias_2__1_2=Δ9439918/F74491100 memory_alias_2__2_1=Δ9439918/F74491100 value_alias_2__1_2=Δ7661095/F201699682
+iter 13: value_flow_2__1_2=Δ84/F1362950 value_flow_2__2_1=Δ84/F1362950 memory_alias_2__1_2=Δ2673186/F77164286 memory_alias_2__2_1=Δ2673186/F77164286 value_alias_2__1_2=Δ5656742/F207356424
+iter 14: value_flow_2__1_2=Δ0/F1362950 value_flow_2__2_1=Δ0/F1362950 memory_alias_2__1_2=Δ2350150/F79514436 memory_alias_2__2_1=Δ2350150/F79514436 value_alias_2__1_2=Δ5904268/F213260692
+iter 15: value_flow_2__1_2=Δ796/F1363746 value_flow_2__2_1=Δ796/F1363746 memory_alias_2__1_2=Δ2165840/F81680276 memory_alias_2__2_1=Δ2165840/F81680276 value_alias_2__1_2=Δ12805958/F226066650
+iter 16: value_flow_2__1_2=Δ792/F1364538 value_flow_2__2_1=Δ792/F1364538 memory_alias_2__1_2=Δ4614654/F86294930 memory_alias_2__2_1=Δ4614654/F86294930 value_alias_2__1_2=Δ2531028/F228597678
+iter 17: value_flow_2__1_2=Δ768/F1365306 value_flow_2__2_1=Δ768/F1365306 memory_alias_2__1_2=Δ899154/F87194084 memory_alias_2__2_1=Δ899154/F87194084 value_alias_2__1_2=Δ1456452/F230054130
+iter 18: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ458424/F87652508 memory_alias_2__2_1=Δ458424/F87652508 value_alias_2__1_2=Δ1306312/F231360442
+iter 19: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ337972/F87990480 memory_alias_2__2_1=Δ337972/F87990480 value_alias_2__1_2=Δ2385630/F233746072
+iter 20: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ757306/F88747786 memory_alias_2__2_1=Δ757306/F88747786 value_alias_2__1_2=Δ409528/F234155600
+iter 21: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ130846/F88878632 memory_alias_2__2_1=Δ130846/F88878632 value_alias_2__1_2=Δ6712/F234162312
+iter 22: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ2830/F88881462 memory_alias_2__2_1=Δ2830/F88881462 value_alias_2__1_2=Δ30308/F234192620
+iter 23: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ10960/F88892422 memory_alias_2__2_1=Δ10960/F88892422 value_alias_2__1_2=Δ13988/F234206608
+iter 24: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ5268/F88897690 memory_alias_2__2_1=Δ5268/F88897690 value_alias_2__1_2=Δ6032/F234212640
+iter 25: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1948/F88899638 memory_alias_2__2_1=Δ1948/F88899638 value_alias_2__1_2=Δ3480/F234216120
+iter 26: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1124/F88900762 memory_alias_2__2_1=Δ1124/F88900762 value_alias_2__1_2=Δ12920/F234229040
+iter 27: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ2732/F88903494 memory_alias_2__2_1=Δ2732/F88903494 value_alias_2__1_2=Δ8092/F234237132
+iter 28: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ1742/F88905236 memory_alias_2__2_1=Δ1742/F88905236 value_alias_2__1_2=Δ264/F234237396
+iter 29: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ52/F88905288 memory_alias_2__2_1=Δ52/F88905288 value_alias_2__1_2=Δ212/F234237608
+iter 30: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ54/F88905342 memory_alias_2__2_1=Δ54/F88905342 value_alias_2__1_2=Δ0/F234237608
+iter 31: value_flow_2__1_2=Δ0/F1365306 value_flow_2__2_1=Δ0/F1365306 memory_alias_2__1_2=Δ0/F88905342 memory_alias_2__2_1=Δ0/F88905342 value_alias_2__1_2=Δ0/F234237608
+fixpoint reached after 31 iterations
+analysis scc time: 11229.5 ms
+assign_2__2_1 full size: 362799
+dereference_2__1_2 full size: 1147612
+value_flow_2__1_2 full size: 1365306
+value_flow_2__2_1 full size: 1365306
+memory_alias_2__1_2 full size: 88905342
+memory_alias_2__2_1 full size: 88905342
+value_alias_2__1_2 full size: 234237608
+---
+end-to-end time: 11290.3 ms
+iterations: init=3 analysis=31
+host-device protocol: submits=2984 waits=555 readbacks=544
+peak tracked GPU memory: 16.62 GB
+=== join_detail-compatible timing breakdown ===
+Stage                           |     CPU ms |     GPU ms |  non-GPU ms |  calls
+--------------------------------+------------+------------+-------------+-------
+lie:merge-wall                  |   6933.300 |          — |           — |     34
+join:op-wall                    |   3970.800 |          — |           — |    268
+lie:merge-full                  |          — |   2467.022 |           — |    610
+join:sort                       |          — |   2047.449 |           — |   2300
+lie:set-diff                    |          — |   1163.146 |           — |    488
+join:merge                      |          — |    509.080 |           — |    515
+copy:op-wall                    |    337.800 |          — |           — |     54
+join:fetch-result               |          — |    149.806 |           — |    880
+join:compute-size               |          — |    133.071 |           — |    889
+join:reduce-scan                |          — |    102.196 |           — |    999
+join:unique                     |          — |     69.218 |           — |    230
+load:sort                       |     26.700 |     15.483 |      11.217 |      3
+copy:project                    |          — |      7.950 |           — |     54
+lie:init-delta                  |      3.800 |      1.397 |       2.403 |      4
+load:unique                     |      4.000 |      0.557 |       3.443 |      3

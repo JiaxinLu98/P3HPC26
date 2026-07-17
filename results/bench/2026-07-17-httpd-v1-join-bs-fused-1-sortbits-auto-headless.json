@@ -1,0 +1,48 @@
+{
+  "date": "2026-07-17T09:14:26.789Z",
+  "dataset": "httpd",
+  "variant": "v1&join=bs&fused=1&sortbits=auto",
+  "warmupRuns": 2,
+  "measuredRuns": 5,
+  "cooldownSec": 60,
+  "headed": false,
+  "adapter": "vendor=apple architecture=metal-3 device= description=",
+  "countsStable": true,
+  "counts": {
+    "assign_2__2_1": 362799,
+    "dereference_2__1_2": 1147612,
+    "value_flow_2__1_2": 1365306,
+    "value_flow_2__2_1": 1365306,
+    "memory_alias_2__1_2": 88905342,
+    "memory_alias_2__2_1": 88905342,
+    "value_alias_2__1_2": 234237608
+  },
+  "coldStart": {
+    "analysisMs": 13745.7,
+    "endToEndMs": 13823
+  },
+  "analysisMs": {
+    "median": 11351.9,
+    "min": 11229.5,
+    "max": 11435.7,
+    "runs": [
+      11411.2,
+      11285.5,
+      11435.7,
+      11351.9,
+      11229.5
+    ]
+  },
+  "endToEndMs": {
+    "median": 11412.5,
+    "min": 11290.3,
+    "max": 11488.6,
+    "runs": [
+      11465.4,
+      11340.2,
+      11488.6,
+      11412.5,
+      11290.3
+    ]
+  }
+}
