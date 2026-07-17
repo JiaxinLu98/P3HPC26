@@ -1,0 +1,21 @@
+===== n6 start: Fri Jul 17 12:04:25 AM UTC 2026 on x3204c0s19b1n0 =====
+NVIDIA A100-SXM4-40GB, 570.124.06
+===== rtbench wgpu =====
+adapter: NVIDIA A100-SXM4-40GB | 570.124.06
+rt: submit-nowait amortised    0.0307 ms
+rt: submit+wait median         0.0361 ms
+rt: submit(copy)+wait median   0.0410 ms
+rt: readback 4B median         2.3145 ms
+rt: 256MB alloc+init median    8.2844 ms
+rt: done (submits=1640 waits=640 readbacks=200)
+exit=0
+===== rtbench dawn =====
+adapter: NVIDIA A100-SXM4-40GB | NVIDIA: 570.124.06 570.124.6.0
+rt: submit-nowait amortised    0.0558 ms
+rt: submit+wait median         0.0178 ms
+rt: submit(copy)+wait median   0.0208 ms
+rt: readback 4B median         0.4617 ms
+rt: 256MB alloc+init median    8.9958 ms
+rt: done (submits=1640 waits=640 readbacks=200)
+exit=0
+===== n6 end: Fri Jul 17 12:04:28 AM UTC 2026 =====
