@@ -41,6 +41,36 @@ MA=13,777,625，与 Souffle 真值精确一致）。iterlog 已归档
    990.9ms，**浏览器税 4.1×**（linux，决策点 30ms 级的 HPC 节点 Chrome 环境）；
    消费端 RTX 上该比值仅 2.2×（2996/1360）。部署形态错配的定量注脚。
 
+## 协议原语单价矩阵（N6 rtbench，2实现×2平台）
+
+作业 7259729（A100 计算节点）；RTX 参照来自主机侧（Windows）。median ms：
+
+| 原语 | RTX wgpu | RTX Dawn | A100 wgpu | A100 Dawn |
+|---|---|---|---|---|
+| submit-nowait 摊销 | 0.019 | 0.015 | 0.031 | 0.056 |
+| submit+wait | 0.045 | 0.033 | 0.036 | 0.018 |
+| submit(copy)+wait | — | — | 0.041 | 0.021 |
+| 读回 4B | 0.643 | 0.214 | 2.315 | 0.462 |
+| 256MB 分配+清零 | 11.6 | 9.8 | 8.28 | 9.00 |
+
+判读（按 N6 规则）：
+
+1. **Dawn 等待路径无罪**：A100 上 Dawn 的 submit+wait（0.018ms）与 4B 读回
+   （0.46ms）反而比 wgpu 便宜（读回便宜 5×）——ProcessEvents 自旋劣化假设
+   排除。两后端协议计数完全一致（submits=1721 / waits=131 / readbacks=118），
+   单价差 × 计数 ≤ ~0.2s，解释不了 2.6s 缺口。
+2. **iterlog 逐轮定位（n6b）**：Dawn 的 3.6× 是**每轮恒定 ~105ms 的固定附加
+   费**——稳态 wgpu ~25ms/轮 vs Dawn ~130–150ms/轮（31 轮 × ~105ms ≈ 3.2s
+   ≈ 全部缺口）。缺口与 delta 大小无关（数据缩小后不变），但在记录 op 较少
+   的轮次收窄到 ~55ms → 指向 **per-object 成本：merge/join 记录路径上小
+   buffer（计数器/args/size buf）与 bind group 的每轮创建+销毁 churn 在
+   Dawn 下贵一个量级**。rtbench 的大块分配两后端持平（8.3 vs 9.0ms），
+   churn 类原语未在本轮矩阵内——建议主机侧给 rtbench 增补
+   "小 buffer 创建+销毁 ×1000" 与 "bind group 创建 ×1000" 两项后复测。
+3. 平台侧意外发现：**wgpu 的 4B 读回在 A100 上 2.31ms，是 RTX（0.64ms）的
+   3.6×**——HPC 平台读回税本身厚重，v0/v1 在 A100 不降反升（E6/N3）与此
+   自洽；而 Dawn 读回 0.46ms 接近消费端，说明该税也是实现相关。
+
 ## Deviations
 
 - 测量中二进制存在演进（同一作业内，均只影响未在跑的代码路径）：v0/v1 runs
