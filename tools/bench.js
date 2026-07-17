@@ -80,6 +80,13 @@ function median(xs) {
     for (let i = 0; i < total; i++) {
         const kind = i < warmupRuns ? `warmup ${i + 1}/${warmupRuns}` : `run ${i - warmupRuns + 1}/${measuredRuns}`;
         const page = await browser.newPage();
+        // LIE_DEBUG=1: per-iteration mem/peak lines in the page log (same flag
+        // smoke_test.js injects) + live console streaming, for big-dataset
+        // memory monitoring (E4). No-op when the env var is unset.
+        if (process.env.LIE_DEBUG) {
+            await page.evaluateOnNewDocument(() => { window.LIE_DEBUG = true; });
+            page.on('console', msg => console.log('[page]', msg.text()));
+        }
         await page.goto(
             `http://localhost:8080/?data=${dataset}&variant=${variant}`,
             { waitUntil: 'domcontentloaded' },
