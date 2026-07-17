@@ -1,0 +1,52 @@
+#!/bin/bash
+#PBS -N n4_bigdata
+#PBS -A dist_relational_alg
+#PBS -q debug-scaling
+#PBS -l select=1:system=polaris
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=home
+#PBS -j oe
+#PBS -o /home/jiaxin98/P3HPC26/results/pbs/n4_bigdata.out
+
+# N4: httpd + postgresql native v2, 2+5 each. (v0 2+5 already measured
+# tonight in e6b after the 256MB fix — reused, not rerun.)
+# v2 calibration probe first (CSPA_ITER_LOG): if it FATALs on an overflow
+# guard, the formal v2 runs for that dataset are skipped — the probe log
+# carries the real capacity demands for a main.cpp newtCapInit/CSPA_POOL
+# calibration commit, then this job is resubmitted.
+set -u -o pipefail
+DATA=/home/jiaxin98/P3HPC26/public/data/cspa
+OUT=/home/jiaxin98/P3HPC26/results/bench
+mkdir -p "$OUT"
+
+export CUDA_VISIBLE_DEVICES=0
+export TMPDIR=/tmp
+export LD_LIBRARY_PATH=$HOME/cspa-native-build${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+
+echo "===== n4 start: $(date) on $(hostname) ====="
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader | head -1
+
+cd $HOME/cspa-native-build
+
+for ds in httpd postgresql; do
+    echo "===== [$ds] v2 calibration probe (iterlog) $(date) ====="
+    CSPA_ITER_LOG=1 timeout 1800 ./cspa_native "$ds" "$DATA" v2 > "$OUT/$(date +%F)-native-v2-$ds-a100-iterlog.log" 2>&1
+    rc=$?
+    grep -E "device limits|analysis scc|end-to-end|CORRECTNESS|FATAL|overflow|pool" "$OUT/$(date +%F)-native-v2-$ds-a100-iterlog.log" | head -10
+    echo "probe exit=$rc"
+    sleep 60
+
+    if grep -q "CORRECTNESS: PASS" "$OUT/$(date +%F)-native-v2-$ds-a100-iterlog.log"; then
+        for i in 1 2 3 4 5 6 7; do
+            kind=$([ $i -le 2 ] && echo "warmup $i/2" || echo "run $((i-2))/5")
+            echo "===== native v2 $ds $kind $(date) ====="
+            timeout 1800 ./cspa_native "$ds" "$DATA" v2 2>&1 | tee "$OUT/$(date +%F)-native-v2-$ds-a100-run$i.log" | grep -E "analysis scc|end-to-end|CORRECTNESS|FATAL" | head -4
+            echo "exit=$?"
+            sleep 60
+        done
+    else
+        echo "[$ds] v2 probe FAILED gate — formal v2 runs SKIPPED (calibrate first)"
+    fi
+done
+
+echo "===== n4 end: $(date) ====="

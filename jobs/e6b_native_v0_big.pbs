@@ -1,7 +1,7 @@
 #!/bin/bash
 #PBS -N e6b_native_big
 #PBS -A dist_relational_alg
-#PBS -q debug
+#PBS -q debug-scaling
 #PBS -l select=1:system=polaris
 #PBS -l walltime=01:00:00
 #PBS -l filesystems=home

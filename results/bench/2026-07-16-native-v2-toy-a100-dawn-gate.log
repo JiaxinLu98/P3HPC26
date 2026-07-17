@@ -1,0 +1,29 @@
+code: measure-v1 native v2 (frozen kernels)
+dataset: toy
+backendType: 6 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+adapter: NVIDIA A100-SXM4-40GB | NVIDIA: 570.124.06 570.124.6.0
+subgroup size (assumed, no v24 C-API query): 32
+maxBufferSize: 4294967292, maxWorkgroupStorage: 49152
+features: timestamp-query=1 subgroups=1, subgroupSize=32
+device limits: maxBufferSize=4294967292 maxStorageBufferBindingSize=4294967292
+sortBits: 16 (dataset max id 23)
+pool: 4194304 rows
+pipelines ready
+---
+Input assign rows: 40
+Input dereference rows: 40
+fixpoint reached after 3 iterations
+init scc time: 134.2 ms
+fixpoint reached after 5 iterations
+analysis scc time: 370.1 ms
+---
+assign_2__2_1 full size: 23
+dereference_2__1_2 full size: 24
+value_flow_2__1_2 full size: 57
+value_flow_2__2_1 full size: 57
+memory_alias_2__1_2 full size: 42
+memory_alias_2__2_1 full size: 42
+value_alias_2__1_2 full size: 114
+end-to-end time: 504.3 ms
+host-device protocol: submits=208 waits=39 readbacks=26
+CORRECTNESS: PASS

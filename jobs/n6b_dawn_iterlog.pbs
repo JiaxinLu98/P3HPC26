@@ -1,0 +1,28 @@
+#!/bin/bash
+#PBS -N n6b_dawn_iter
+#PBS -A dist_relational_alg
+#PBS -q debug-scaling
+#PBS -l select=1:system=polaris
+#PBS -l walltime=00:15:00
+#PBS -l filesystems=home
+#PBS -j oe
+#PBS -o /home/jiaxin98/P3HPC26/results/pbs/n6b_dawn_iter.out
+
+# N6 follow-up: Dawn linux v2 CSPA_ITER_LOG run — per-iteration wall
+# comparison vs the wgpu iterlog localizes the 3.6x gap (unit prices
+# exonerated the wait path; protocol counters identical 1721/131/118).
+set -u
+OUT=/home/jiaxin98/P3HPC26/results/bench
+DATA=/home/jiaxin98/P3HPC26/public/data/cspa
+BUILD=$HOME/cspa-native-build-dawn
+
+export CUDA_VISIBLE_DEVICES=0
+export TMPDIR=/tmp
+export LD_LIBRARY_PATH=$BUILD:$BUILD/_deps/dawn-7187-linux-x64-release-src/lib64
+
+echo "===== n6b start: $(date) on $(hostname) ====="
+cd "$BUILD"
+CSPA_ITER_LOG=1 timeout 900 ./cspa_native linux "$DATA" v2 > "$OUT/$(date +%F)-native-v2-linux-a100-dawn-iterlog.log" 2>&1
+echo "exit=$?"
+grep -E "analysis scc|CORRECTNESS" "$OUT/$(date +%F)-native-v2-linux-a100-dawn-iterlog.log"
+echo "===== n6b end: $(date) ====="

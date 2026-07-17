@@ -1,0 +1,34 @@
+#!/bin/bash
+#PBS -N n5_nsys
+#PBS -A dist_relational_alg
+#PBS -q debug
+#PBS -l select=1:system=polaris
+#PBS -l walltime=00:30:00
+#PBS -l filesystems=home
+#PBS -j oe
+#PBS -o /home/jiaxin98/P3HPC26/results/pbs/n5_nsys.out
+
+# N5 (optional): kernel-level nsys trace of CUDA gdlog on linux — upgrades
+# the "gdlog device-side ~4.7s / index rebuild 2.2s hotspot" claim from
+# internal-timer to profiler evidence (unavailable under WSL2).
+set -u
+CSPA_BIN=$HOME/gdlog-main/build/CSPA
+DATA=/home/jiaxin98/P3HPC26/tools/raw
+OUT=/home/jiaxin98/P3HPC26/results/pbs
+NSYS=/soft/compilers/cudatoolkit/cuda-12.9.1/bin/nsys
+
+export CUDA_VISIBLE_DEVICES=0
+export TMPDIR=/tmp
+
+echo "===== n5 start: $(date) on $(hostname) ====="
+nvidia-smi --query-gpu=name,driver_version --format=csv,noheader | head -1
+
+cd "$OUT"
+"$NSYS" profile --stats=true -o "$OUT/n5-cuda-gdlog-linux" \
+    "$CSPA_BIN" "$DATA/linux" > "$OUT/n5_nsys_stats.txt" 2>&1
+echo "exit=$?"
+grep -E "analysis scc|full size" "$OUT/n5_nsys_stats.txt" | head -8
+echo "--- top kernels ---"
+grep -A 15 "CUDA GPU Kernel Summary" "$OUT/n5_nsys_stats.txt" | head -20
+
+echo "===== n5 end: $(date) ====="

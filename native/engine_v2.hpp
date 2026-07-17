@@ -465,8 +465,25 @@ struct LIEV2 {
             uint32_t need = rel->full.count + st.newtCap;
             int inactive = 1 - st.fullCur;
             if (st.fullBufCaps[inactive] < need) {
+                // A full container is bound as ONE storage binding in the
+                // merge set-ops, so its byte size must stay under the
+                // device's maxStorageBufferBindingSize (2^31 on this
+                // wgpu/Vulkan stack). Clamp the 1.3x growth headroom to
+                // that ceiling; if the hard need itself exceeds it the
+                // dataset is out of this engine's single-binding reach
+                // (httpd VA: 285.4M rows = 2.28GB > 2^31) — fail loudly.
+                uint32_t bindRows = (uint32_t)(g.maxStorageBinding / 8);
+                if (need > bindRows) {
+                    fprintf(stderr, "FATAL: relation full container needs %u rows"
+                        " (%.2f GB) — exceeds single storage binding limit %llu"
+                        " (%u rows). Dataset beyond V2 single-binding capacity.\n",
+                        need, need * 8.0 / 1e9,
+                        (unsigned long long)g.maxStorageBinding, bindRows);
+                    fflush(stderr);
+                    exit(1);
+                }
                 releaseBuf(st.fullBufs[inactive]);
-                uint32_t cap = (uint32_t)std::ceil(need * 1.3);
+                uint32_t cap = (uint32_t)std::min((double)bindRows, std::ceil(need * 1.3));
                 st.fullBufs[inactive] = pairsBuf(g, "full", cap);
                 st.fullBufCaps[inactive] = cap;
             }
@@ -477,7 +494,12 @@ struct LIEV2 {
         }
         ctx.ensureSetopScratch(
             std::max({ capMax, fullMax, ctx.poolRows }),
-            std::max(ctx.poolRows, capMax),
+            // b side must cover FULL containers too: the merge-phase
+            // setDiff records (newt, full -> delta) with full as b, so a
+            // dataset whose largest full exceeds poolRows (httpd VA hits
+            // 120.9M at iter 8 vs 94.4M pool; postgresql 52.5M vs 44.0M)
+            // tripped the scratch guard. Sizing only — no semantic change.
+            std::max({ ctx.poolRows, capMax, fullMax }),
             std::max({ outMax, capMax, ctx.poolRows }));
     }
 

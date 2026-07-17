@@ -1,0 +1,63 @@
+#!/bin/bash
+#PBS -N n4c_dawn
+#PBS -A dist_relational_alg
+#PBS -q debug-scaling
+#PBS -l select=1:system=polaris
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=home
+#PBS -j oe
+#PBS -o /home/jiaxin98/P3HPC26/results/pbs/n4c_dawn.out
+
+# N4c: httpd v2 via the Dawn backend. Host-side discriminator showed the
+# 2^31 maxStorageBufferBindingSize is a wgpu-core clamp, not a driver
+# limit — Dawn grants 4GB-4 on the same Vulkan driver. Sequence: boot
+# limit check -> toy gates v0/v1/v2 -> linux v2 sanity (vs wgpu 990.9ms,
+# doubles as the Dawn/wgpu implementation-axis A100 data point) ->
+# httpd v2 2+5 (+iterlog probe first; capacity tables from ea06e05).
+set -u -o pipefail
+DATA=/home/jiaxin98/P3HPC26/public/data/cspa
+OUT=/home/jiaxin98/P3HPC26/results/bench
+BUILD=$HOME/cspa-native-build-dawn
+mkdir -p "$OUT"
+
+export CUDA_VISIBLE_DEVICES=0
+export TMPDIR=/tmp
+export LD_LIBRARY_PATH=$BUILD:$BUILD/_deps/dawn-7187-linux-x64-release-src/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+
+echo "===== n4c start: $(date) on $(hostname) ====="
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader | head -1
+
+cd "$BUILD"
+
+echo "===== toy gates (dawn) ====="
+for v in v0 v1 v2; do
+    echo "--- toy $v $(date) ---"
+    timeout 300 ./cspa_native toy "$DATA" "$v" 2>&1 | tee "$OUT/$(date +%F)-native-$v-toy-a100-dawn-gate.log" | grep -E "backendType|device limits|CORRECTNESS|FATAL" | head -6
+    echo "exit=$?"
+done
+
+echo "===== linux v2 sanity (dawn, 1 run) $(date) ====="
+timeout 900 ./cspa_native linux "$DATA" v2 2>&1 | tee "$OUT/$(date +%F)-native-v2-linux-a100-dawn-sanity.log" | grep -E "device limits|analysis scc|end-to-end|CORRECTNESS|FATAL" | head -5
+echo "exit=$?"
+sleep 60
+
+echo "===== httpd v2 probe (dawn, iterlog) $(date) ====="
+CSPA_ITER_LOG=1 timeout 1800 ./cspa_native httpd "$DATA" v2 > "$OUT/$(date +%F)-native-v2-httpd-a100-dawn-iterlog.log" 2>&1
+rc=$?
+grep -E "device limits|analysis scc|end-to-end|CORRECTNESS|FATAL" "$OUT/$(date +%F)-native-v2-httpd-a100-dawn-iterlog.log" | head -6
+echo "probe exit=$rc"
+sleep 60
+
+if grep -q "CORRECTNESS: PASS" "$OUT/$(date +%F)-native-v2-httpd-a100-dawn-iterlog.log"; then
+    for i in 1 2 3 4 5 6 7; do
+        kind=$([ $i -le 2 ] && echo "warmup $i/2" || echo "run $((i-2))/5")
+        echo "===== native v2 httpd (dawn) $kind $(date) ====="
+        timeout 1800 ./cspa_native httpd "$DATA" v2 2>&1 | tee "$OUT/$(date +%F)-native-v2-httpd-a100-dawn-run$i.log" | grep -E "analysis scc|end-to-end|CORRECTNESS|FATAL" | head -4
+        echo "exit=$?"
+        sleep 60
+    done
+else
+    echo "httpd v2 (dawn) probe FAILED — record failure mode, no formal runs"
+fi
+
+echo "===== n4c end: $(date) ====="

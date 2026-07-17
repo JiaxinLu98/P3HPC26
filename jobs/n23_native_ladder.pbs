@@ -1,0 +1,50 @@
+#!/bin/bash
+#PBS -N n23_ladder
+#PBS -A dist_relational_alg
+#PBS -q debug
+#PBS -l select=1:system=polaris
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=home
+#PBS -j oe
+#PBS -o /home/jiaxin98/P3HPC26/results/pbs/n23_ladder.out
+
+# N2: toy gates (v0/v1/v2, expect VF=57/VA=114/MA=42).
+# N3: linux ladder v0/v1/v2, 2 warmup + 5 measured each, 60 s cooldown,
+#     plus one CSPA_ITER_LOG run per variant (A100 protocol-tax figure).
+set -u -o pipefail
+DATA=/home/jiaxin98/P3HPC26/public/data/cspa
+OUT=/home/jiaxin98/P3HPC26/results/bench
+mkdir -p "$OUT"
+
+export CUDA_VISIBLE_DEVICES=0
+export TMPDIR=/tmp
+export LD_LIBRARY_PATH=$HOME/cspa-native-build${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+
+echo "===== n23 start: $(date) on $(hostname) ====="
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader | head -1
+
+cd $HOME/cspa-native-build
+
+echo "===== N2 toy gates ====="
+for v in v0 v1 v2; do
+    echo "--- toy $v $(date) ---"
+    timeout 300 ./cspa_native toy "$DATA" "$v" 2>&1 | tee "$OUT/$(date +%F)-native-$v-toy-a100-gate.log" | grep -E "device limits|full size|CORRECTNESS|FATAL" | head -8
+    echo "exit=$?"
+done
+
+echo "===== N3 linux ladder ====="
+for v in v0 v1 v2; do
+    for i in 1 2 3 4 5 6 7; do
+        kind=$([ $i -le 2 ] && echo "warmup $i/2" || echo "run $((i-2))/5")
+        echo "===== native $v linux $kind $(date) ====="
+        timeout 900 ./cspa_native linux "$DATA" "$v" 2>&1 | tee "$OUT/$(date +%F)-native-$v-linux-a100-run$i.log" | grep -E "analysis scc|end-to-end|CORRECTNESS|FATAL" | head -4
+        echo "exit=$?"
+        sleep 60
+    done
+    echo "===== native $v linux CSPA_ITER_LOG $(date) ====="
+    CSPA_ITER_LOG=1 timeout 900 ./cspa_native linux "$DATA" "$v" > "$OUT/$(date +%F)-native-$v-linux-a100-iterlog.log" 2>&1
+    echo "exit=$?"
+    sleep 60
+done
+
+echo "===== n23 end: $(date) ====="

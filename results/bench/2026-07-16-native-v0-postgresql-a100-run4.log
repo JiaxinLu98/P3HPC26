@@ -1,43 +1,28 @@
 error: XDG_RUNTIME_DIR is invalid or not set in the environment.
-[WebGPU error 2] Validation Error
-
-Caused by:
-  In wgpuDeviceCreateBuffer, label = 'setop result'
-    Buffer size 310522512 is greater than the maximum buffer size (268435456)
-
-[WebGPU error 2] Validation Error
-
-Caused by:
-  In wgpuDeviceCreateBindGroup
-    Buffer with 'setop result' label is invalid
-
-[WebGPU error 2] Validation Error
-
-Caused by:
-  In wgpuComputePassEncoderSetBindGroup
-    In a set_bind_group command
-      BindGroup with '' label is invalid
-
-[WebGPU error 2] Validation Error
-
-Caused by:
-  In wgpuComputePassEncoderEnd
-    In a dispatch command, indirect:false
-      The current set ComputePipeline with 'pack_pairs' label expects a BindGroup to be set at index 0
-
-[WebGPU error 2] Validation Error
-
-Caused by:
-  In wgpuCommandEncoderFinish
-    Command encoder is invalid
-
-
-thread '<unnamed>' panicked at src/lib.rs:598:5:
-Error in wgpuQueueSubmit: Validation Error
-
-Caused by:
-  CommandBuffer with '' label is invalid
-
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-fatal runtime error: failed to initiate panic, error 5
-timeout: the monitored command dumped core
+code: measure-v1 native V0 (frozen kernels)
+dataset: postgresql
+backendType: 6 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+adapter: NVIDIA A100-SXM4-40GB | 570.124.06
+subgroup size (assumed, no v24 C-API query): 32
+maxBufferSize: 2147483648, maxWorkgroupStorage: 49152
+features: timestamp-query=1 subgroups=1, subgroupSize=32
+device limits: maxBufferSize=2147483648 maxStorageBufferBindingSize=2147483648
+pipelines ready
+---
+Input assign rows: 1209597
+Input dereference rows: 3468946
+fixpoint reached after 3 iterations
+init scc time: 78.4 ms
+fixpoint reached after 34 iterations
+analysis scc time: 22139.2 ms
+---
+assign_2__2_1 full size: 1209597
+dereference_2__1_2 full size: 3468946
+value_flow_2__1_2 full size: 3712452
+value_flow_2__2_1 full size: 3712452
+memory_alias_2__1_2 full size: 89475479
+memory_alias_2__2_1 full size: 89475479
+value_alias_2__1_2 full size: 223793861
+end-to-end time: 22217.6 ms
+host-device protocol: submits=5360 waits=5356 readbacks=1509
+CORRECTNESS: PASS

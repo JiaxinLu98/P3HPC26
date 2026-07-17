@@ -1,0 +1,21 @@
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+FATAL: V2 capacity overflow (flags=2: 1=pool 2=union 4=tmp)
+code: measure-v1 native v2 (frozen kernels)
+dataset: postgresql
+backendType: 6 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+adapter: NVIDIA A100-SXM4-40GB | 570.124.06
+subgroup size (assumed, no v24 C-API query): 32
+maxBufferSize: 2147483648, maxWorkgroupStorage: 49152
+features: timestamp-query=1 subgroups=1, subgroupSize=32
+device limits: maxBufferSize=2147483648 maxStorageBufferBindingSize=2147483648
+sortBits: 24 (dataset max id 5203418)
+pool: 27262976 rows
+pipelines ready
+---
+Input assign rows: 1209597
+Input dereference rows: 3468946
+iter 1: wall=55.3ms value_flow_2__1_2.delta=2965575 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=1762872 memory_alias_2__2_1.delta=0
+iter 2: wall=19.3ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=2965575 memory_alias_2__1_2.delta=0 memory_alias_2__2_1.delta=1762872
+iter 3: wall=12.8ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=0 memory_alias_2__2_1.delta=0
+iter 1: wall=64.6ms value_flow_2__1_2.delta=263757 value_flow_2__2_1.delta=263757 memory_alias_2__1_2.delta=0 memory_alias_2__2_1.delta=0 value_alias_2__1_2.delta=5969692
+iter 2: wall=40.8ms value_flow_2__1_2.delta=154150 value_flow_2__2_1.delta=154150 memory_alias_2__1_2.delta=3423631 memory_alias_2__2_1.delta=3423631 value_alias_2__1_2.delta=958432

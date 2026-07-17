@@ -1,0 +1,219 @@
+===== e6 start: Thu Jul 16 08:45:00 PM UTC 2026 on x3006c0s13b0n0 =====
+NVIDIA A100-SXM4-40GB, 570.124.06, 40960 MiB
+===== native V0 linux warmup 1/2 Thu Jul 16 08:45:00 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+code: measure-v1 native V0 (frozen kernels)
+dataset: linux
+backendType: 6 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+adapter: NVIDIA A100-SXM4-40GB | 570.124.06
+subgroup size (assumed, no v24 C-API query): 32
+maxBufferSize: 2147483648, maxWorkgroupStorage: 49152
+features: timestamp-query=1 subgroups=1, subgroupSize=32
+device limits: maxBufferSize=2147483648 maxStorageBufferBindingSize=2147483648
+pipelines ready
+---
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 110.4 ms
+fixpoint reached after 28 iterations
+analysis scc time: 6059.9 ms
+---
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+end-to-end time: 6170.3 ms
+host-device protocol: submits=3675 waits=3671 readbacks=1157
+CORRECTNESS: PASS
+exit=0
+===== native V0 linux warmup 2/2 Thu Jul 16 08:46:07 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+code: measure-v1 native V0 (frozen kernels)
+dataset: linux
+backendType: 6 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+adapter: NVIDIA A100-SXM4-40GB | 570.124.06
+subgroup size (assumed, no v24 C-API query): 32
+maxBufferSize: 2147483648, maxWorkgroupStorage: 49152
+features: timestamp-query=1 subgroups=1, subgroupSize=32
+device limits: maxBufferSize=2147483648 maxStorageBufferBindingSize=2147483648
+pipelines ready
+---
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 113.0 ms
+fixpoint reached after 28 iterations
+analysis scc time: 6126.0 ms
+---
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+end-to-end time: 6239.0 ms
+host-device protocol: submits=3675 waits=3671 readbacks=1157
+CORRECTNESS: PASS
+exit=0
+===== native V0 linux run 1/5 Thu Jul 16 08:47:14 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+code: measure-v1 native V0 (frozen kernels)
+dataset: linux
+backendType: 6 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+adapter: NVIDIA A100-SXM4-40GB | 570.124.06
+subgroup size (assumed, no v24 C-API query): 32
+maxBufferSize: 2147483648, maxWorkgroupStorage: 49152
+features: timestamp-query=1 subgroups=1, subgroupSize=32
+device limits: maxBufferSize=2147483648 maxStorageBufferBindingSize=2147483648
+pipelines ready
+---
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 111.9 ms
+fixpoint reached after 28 iterations
+analysis scc time: 6045.5 ms
+---
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+end-to-end time: 6157.4 ms
+host-device protocol: submits=3675 waits=3671 readbacks=1157
+CORRECTNESS: PASS
+exit=0
+===== native V0 linux run 2/5 Thu Jul 16 08:48:21 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+code: measure-v1 native V0 (frozen kernels)
+dataset: linux
+backendType: 6 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+adapter: NVIDIA A100-SXM4-40GB | 570.124.06
+subgroup size (assumed, no v24 C-API query): 32
+maxBufferSize: 2147483648, maxWorkgroupStorage: 49152
+features: timestamp-query=1 subgroups=1, subgroupSize=32
+device limits: maxBufferSize=2147483648 maxStorageBufferBindingSize=2147483648
+pipelines ready
+---
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 112.0 ms
+fixpoint reached after 28 iterations
+analysis scc time: 6075.8 ms
+---
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+end-to-end time: 6187.7 ms
+host-device protocol: submits=3675 waits=3671 readbacks=1157
+CORRECTNESS: PASS
+exit=0
+===== native V0 linux run 3/5 Thu Jul 16 08:49:28 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+code: measure-v1 native V0 (frozen kernels)
+dataset: linux
+backendType: 6 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+adapter: NVIDIA A100-SXM4-40GB | 570.124.06
+subgroup size (assumed, no v24 C-API query): 32
+maxBufferSize: 2147483648, maxWorkgroupStorage: 49152
+features: timestamp-query=1 subgroups=1, subgroupSize=32
+device limits: maxBufferSize=2147483648 maxStorageBufferBindingSize=2147483648
+pipelines ready
+---
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 112.3 ms
+fixpoint reached after 28 iterations
+analysis scc time: 6040.4 ms
+---
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+end-to-end time: 6152.6 ms
+host-device protocol: submits=3675 waits=3671 readbacks=1157
+CORRECTNESS: PASS
+exit=0
+===== native V0 linux run 4/5 Thu Jul 16 08:50:35 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+code: measure-v1 native V0 (frozen kernels)
+dataset: linux
+backendType: 6 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+adapter: NVIDIA A100-SXM4-40GB | 570.124.06
+subgroup size (assumed, no v24 C-API query): 32
+maxBufferSize: 2147483648, maxWorkgroupStorage: 49152
+features: timestamp-query=1 subgroups=1, subgroupSize=32
+device limits: maxBufferSize=2147483648 maxStorageBufferBindingSize=2147483648
+pipelines ready
+---
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 109.0 ms
+fixpoint reached after 28 iterations
+analysis scc time: 6116.2 ms
+---
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+end-to-end time: 6225.2 ms
+host-device protocol: submits=3675 waits=3671 readbacks=1157
+CORRECTNESS: PASS
+exit=0
+===== native V0 linux run 5/5 Thu Jul 16 08:51:42 PM UTC 2026 =====
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+code: measure-v1 native V0 (frozen kernels)
+dataset: linux
+backendType: 6 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+adapter: NVIDIA A100-SXM4-40GB | 570.124.06
+subgroup size (assumed, no v24 C-API query): 32
+maxBufferSize: 2147483648, maxWorkgroupStorage: 49152
+features: timestamp-query=1 subgroups=1, subgroupSize=32
+device limits: maxBufferSize=2147483648 maxStorageBufferBindingSize=2147483648
+pipelines ready
+---
+Input assign rows: 1981259
+Input dereference rows: 7502956
+fixpoint reached after 3 iterations
+init scc time: 112.9 ms
+fixpoint reached after 28 iterations
+analysis scc time: 6083.4 ms
+---
+assign_2__2_1 full size: 1981258
+dereference_2__1_2 full size: 7502955
+value_flow_2__1_2 full size: 5509641
+value_flow_2__2_1 full size: 5509641
+memory_alias_2__1_2 full size: 13777625
+memory_alias_2__2_1 full size: 13777625
+value_alias_2__1_2 full size: 30938106
+end-to-end time: 6196.4 ms
+host-device protocol: submits=3675 waits=3671 readbacks=1157
+CORRECTNESS: PASS
+exit=0
+===== native V0 linux CSPA_ITER_LOG run (delta-tax figure) Thu Jul 16 08:51:49 PM UTC 2026 =====
+exit=0
+adapter: NVIDIA A100-SXM4-40GB | 570.124.06
+analysis scc time: 6028.1 ms
+end-to-end time: 6140.2 ms
+CORRECTNESS: PASS
+===== e6 end: Thu Jul 16 08:52:56 PM UTC 2026 =====

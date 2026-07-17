@@ -1,0 +1,67 @@
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+code: measure-v1 native v2 (frozen kernels)
+dataset: postgresql
+backendType: 6 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+adapter: NVIDIA A100-SXM4-40GB | 570.124.06
+subgroup size (assumed, no v24 C-API query): 32
+maxBufferSize: 4294967296, maxWorkgroupStorage: 49152
+features: timestamp-query=1 subgroups=1, subgroupSize=32
+device limits: maxBufferSize=4294967296 maxStorageBufferBindingSize=2147483648
+sortBits: 24 (dataset max id 5203418)
+pool: 44040192 rows
+pipelines ready
+---
+Input assign rows: 1209597
+Input dereference rows: 3468946
+iter 1: wall=60.2ms value_flow_2__1_2.delta=2965575 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=1762872 memory_alias_2__2_1.delta=0
+iter 2: wall=21.8ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=2965575 memory_alias_2__1_2.delta=0 memory_alias_2__2_1.delta=1762872
+iter 3: wall=11.5ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=0 memory_alias_2__2_1.delta=0
+iter 1: wall=85.6ms value_flow_2__1_2.delta=263757 value_flow_2__2_1.delta=263757 memory_alias_2__1_2.delta=0 memory_alias_2__2_1.delta=0 value_alias_2__1_2.delta=5969692
+iter 2: wall=45.0ms value_flow_2__1_2.delta=154150 value_flow_2__2_1.delta=154150 memory_alias_2__1_2.delta=3423631 memory_alias_2__2_1.delta=3423631 value_alias_2__1_2.delta=958432
+iter 3: wall=44.7ms value_flow_2__1_2.delta=82788 value_flow_2__2_1.delta=82788 memory_alias_2__1_2.delta=751330 memory_alias_2__2_1.delta=751330 value_alias_2__1_2.delta=11523428
+iter 4: wall=88.9ms value_flow_2__1_2.delta=41295 value_flow_2__2_1.delta=41295 memory_alias_2__1_2.delta=5156738 memory_alias_2__2_1.delta=5156738 value_alias_2__1_2.delta=5097939
+iter 5: wall=94.4ms value_flow_2__1_2.delta=114015 value_flow_2__2_1.delta=114015 memory_alias_2__1_2.delta=3479580 memory_alias_2__2_1.delta=3479580 value_alias_2__1_2.delta=15265823
+iter 6: wall=119.0ms value_flow_2__1_2.delta=7185 value_flow_2__2_1.delta=7185 memory_alias_2__1_2.delta=6681050 memory_alias_2__2_1.delta=6681050 value_alias_2__1_2.delta=13714876
+iter 7: wall=167.8ms value_flow_2__1_2.delta=7753 value_flow_2__2_1.delta=7753 memory_alias_2__1_2.delta=5171750 memory_alias_2__2_1.delta=5171750 value_alias_2__1_2.delta=22183979
+iter 8: wall=195.8ms value_flow_2__1_2.delta=20548 value_flow_2__2_1.delta=20548 memory_alias_2__1_2.delta=9138640 memory_alias_2__2_1.delta=9138640 value_alias_2__1_2.delta=6646798
+iter 9: wall=245.8ms value_flow_2__1_2.delta=34296 value_flow_2__2_1.delta=34296 memory_alias_2__1_2.delta=3649176 memory_alias_2__2_1.delta=3649176 value_alias_2__1_2.delta=13914741
+iter 10: wall=220.5ms value_flow_2__1_2.delta=16428 value_flow_2__2_1.delta=16428 memory_alias_2__1_2.delta=5558040 memory_alias_2__2_1.delta=5558040 value_alias_2__1_2.delta=21375399
+iter 11: wall=283.0ms value_flow_2__1_2.delta=2595 value_flow_2__2_1.delta=2595 memory_alias_2__1_2.delta=7104146 memory_alias_2__2_1.delta=7104146 value_alias_2__1_2.delta=21199112
+iter 12: wall=291.9ms value_flow_2__1_2.delta=545 value_flow_2__2_1.delta=545 memory_alias_2__1_2.delta=7181848 memory_alias_2__2_1.delta=7181848 value_alias_2__1_2.delta=10338127
+iter 13: wall=292.4ms value_flow_2__1_2.delta=151 value_flow_2__2_1.delta=151 memory_alias_2__1_2.delta=5604464 memory_alias_2__2_1.delta=5604464 value_alias_2__1_2.delta=14948828
+iter 14: wall=329.7ms value_flow_2__1_2.delta=213 value_flow_2__2_1.delta=213 memory_alias_2__1_2.delta=6620742 memory_alias_2__2_1.delta=6620742 value_alias_2__1_2.delta=30055646
+iter 15: wall=426.6ms value_flow_2__1_2.delta=453 value_flow_2__2_1.delta=453 memory_alias_2__1_2.delta=8861772 memory_alias_2__2_1.delta=8861772 value_alias_2__1_2.delta=27838383
+iter 16: wall=409.8ms value_flow_2__1_2.delta=273 value_flow_2__2_1.delta=273 memory_alias_2__1_2.delta=8303160 memory_alias_2__2_1.delta=8303160 value_alias_2__1_2.delta=148948
+iter 17: wall=137.7ms value_flow_2__1_2.delta=14 value_flow_2__2_1.delta=14 memory_alias_2__1_2.delta=57416 memory_alias_2__2_1.delta=57416 value_alias_2__1_2.delta=639995
+iter 18: wall=138.2ms value_flow_2__1_2.delta=157 value_flow_2__2_1.delta=157 memory_alias_2__1_2.delta=244720 memory_alias_2__2_1.delta=244720 value_alias_2__1_2.delta=96078
+iter 19: wall=57.1ms value_flow_2__1_2.delta=256 value_flow_2__2_1.delta=256 memory_alias_2__1_2.delta=29886 memory_alias_2__2_1.delta=29886 value_alias_2__1_2.delta=354096
+iter 20: wall=56.9ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=160032 memory_alias_2__2_1.delta=160032 value_alias_2__1_2.delta=19396
+iter 21: wall=53.9ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=9962 memory_alias_2__2_1.delta=9962 value_alias_2__1_2.delta=668308
+iter 22: wall=52.2ms value_flow_2__1_2.delta=1 value_flow_2__2_1.delta=1 memory_alias_2__1_2.delta=228872 memory_alias_2__2_1.delta=228872 value_alias_2__1_2.delta=42780
+iter 23: wall=57.4ms value_flow_2__1_2.delta=4 value_flow_2__2_1.delta=4 memory_alias_2__1_2.delta=14322 memory_alias_2__2_1.delta=14322 value_alias_2__1_2.delta=167269
+iter 24: wall=57.2ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=77332 memory_alias_2__2_1.delta=77332 value_alias_2__1_2.delta=8688
+iter 25: wall=52.8ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=3958 memory_alias_2__2_1.delta=3958 value_alias_2__1_2.delta=290564
+iter 26: wall=52.0ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=89194 memory_alias_2__2_1.delta=89194 value_alias_2__1_2.delta=15346
+iter 27: wall=52.7ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=4646 memory_alias_2__2_1.delta=4646 value_alias_2__1_2.delta=118148
+iter 28: wall=51.8ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=59486 memory_alias_2__2_1.delta=59486 value_alias_2__1_2.delta=5244
+iter 29: wall=53.3ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=2628 memory_alias_2__2_1.delta=2628 value_alias_2__1_2.delta=169826
+iter 30: wall=51.9ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=39656 memory_alias_2__2_1.delta=39656 value_alias_2__1_2.delta=8132
+iter 31: wall=52.1ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=1950 memory_alias_2__2_1.delta=1950 value_alias_2__1_2.delta=9264
+iter 32: wall=51.8ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=2336 memory_alias_2__2_1.delta=2336 value_alias_2__1_2.delta=576
+iter 33: wall=51.3ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=144 memory_alias_2__2_1.delta=144 value_alias_2__1_2.delta=0
+iter 34: wall=50.0ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=0 memory_alias_2__2_1.delta=0 value_alias_2__1_2.delta=0
+fixpoint reached after 3 iterations
+init scc time: 93.5 ms
+fixpoint reached after 34 iterations
+analysis scc time: 4478.4 ms
+---
+assign_2__2_1 full size: 1209597
+dereference_2__1_2 full size: 3468946
+value_flow_2__1_2 full size: 3712452
+value_flow_2__2_1 full size: 3712452
+memory_alias_2__1_2 full size: 89475479
+memory_alias_2__2_1 full size: 89475479
+value_alias_2__1_2 full size: 223793861
+end-to-end time: 4571.9 ms
+host-device protocol: submits=2928 waits=155 readbacks=142
+CORRECTNESS: PASS

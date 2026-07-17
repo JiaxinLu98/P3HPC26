@@ -1,0 +1,15 @@
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+code: measure-v1 native v0 (frozen kernels)
+dataset: rtbench
+backendType: 6 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+adapter: NVIDIA A100-SXM4-40GB | 570.124.06
+subgroup size (assumed, no v24 C-API query): 32
+maxBufferSize: 4294967292, maxWorkgroupStorage: 49152
+features: timestamp-query=1 subgroups=1, subgroupSize=32
+device limits: maxBufferSize=4294967292 maxStorageBufferBindingSize=2147483648
+rt: submit-nowait amortised    0.0307 ms
+rt: submit+wait median         0.0361 ms
+rt: submit(copy)+wait median   0.0410 ms
+rt: readback 4B median         2.3145 ms
+rt: 256MB alloc+init median    8.2844 ms
+rt: done (submits=1640 waits=640 readbacks=200)

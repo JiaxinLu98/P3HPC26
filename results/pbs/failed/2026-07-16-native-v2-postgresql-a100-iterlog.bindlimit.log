@@ -1,0 +1,55 @@
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuDeviceCreateBindGroup
+    Buffer binding 2 range 2401662568 exceeds `max_*_buffer_binding_size` limit 2147483648
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderSetBindGroup
+    In a set_bind_group command
+      BindGroup with '' label is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuComputePassEncoderEnd
+    In a dispatch command, indirect:true
+      The current set ComputePipeline with 'pack_pairs' label expects a BindGroup to be set at index 0
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuCommandEncoderCopyBufferToBuffer
+    Command encoder is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuCommandEncoderCopyBufferToBuffer
+    Command encoder is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuCommandEncoderCopyBufferToBuffer
+    Command encoder is invalid
+
+[WebGPU error 2] Validation Error
+
+Caused by:
+  In wgpuCommandEncoderFinish
+    Command encoder is invalid
+
+
+thread '<unnamed>' panicked at src/lib.rs:598:5:
+Error in wgpuQueueSubmit: Validation Error
+
+Caused by:
+  CommandBuffer with '' label is invalid
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+fatal runtime error: failed to initiate panic, error 5
+timeout: the monitored command dumped core

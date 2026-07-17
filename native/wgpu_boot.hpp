@@ -23,6 +23,9 @@ struct Gpu {
     WGPUDevice device = nullptr;
     WGPUQueue queue = nullptr;
     uint32_t subgroupSize = 32;
+    // Granted device limits (queried post-creation): single-binding ceiling
+    // governs the largest relation container V2 can merge without splitting.
+    uint64_t maxStorageBinding = 1ull << 31;
     // Host-device protocol counters (same semantics as the browser Ctx.stats).
     uint64_t submits = 0, waits = 0, readbacks = 0;
 };
@@ -116,10 +119,13 @@ inline Gpu bootGpu() {
     // (VA full 234.2M rows + newt capacity > 268.4M-row/2GB buffer). The
     // NATIVE deployment is not bound by the browser's ceiling — take the
     // adapter's true limits up to 4GB-4 (the u32-indexing ceiling). The
-    // ceiling belongs to the host, not to WGSL.
-    const uint64_t CAP = 0xFFFFFFFCull; // 4GB - 4
+    // ceiling belongs to the host, not to WGSL. CSPA_MAX_BUFFER overrides
+    // for platform experiments (e.g. reproducing the 2GB browser cap).
+    uint64_t CAP = 0xFFFFFFFCull; // 4GB - 4
+    if (const char* env = getenv("CSPA_MAX_BUFFER")) CAP = strtoull(env, nullptr, 10);
+    const uint64_t BIND_CAP = CAP > 0xFFFFFFFCull ? 0xFFFFFFFCull : CAP;
     if (lim.maxBufferSize > CAP) lim.maxBufferSize = CAP;
-    if (lim.maxStorageBufferBindingSize > CAP) lim.maxStorageBufferBindingSize = CAP;
+    if (lim.maxStorageBufferBindingSize > BIND_CAP) lim.maxStorageBufferBindingSize = BIND_CAP;
     printf("maxBufferSize: %llu, maxWorkgroupStorage: %u\n",
         (unsigned long long)lim.maxBufferSize, lim.maxComputeWorkgroupStorageSize);
 
@@ -162,6 +168,8 @@ inline Gpu bootGpu() {
     wgpuDeviceGetLimits(g.device, &dlim);
     printf("device limits: maxBufferSize=%llu maxStorageBufferBindingSize=%llu\n",
         (unsigned long long)dlim.maxBufferSize, (unsigned long long)dlim.maxStorageBufferBindingSize);
+    fflush(stdout);   // boot prints must survive a later abort (buffered stdout was lost on SIGABRT)
+    g.maxStorageBinding = dlim.maxStorageBufferBindingSize;
     if (dlim.maxBufferSize < lim.maxBufferSize) {
         fprintf(stderr, "FATAL: device maxBufferSize %llu < adapter %llu — requiredLimits not honored\n",
             (unsigned long long)dlim.maxBufferSize, (unsigned long long)lim.maxBufferSize);

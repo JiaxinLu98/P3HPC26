@@ -1,0 +1,146 @@
+===== n23 start: Thu Jul 16 10:48:08 PM UTC 2026 on x3001c0s1b1n0 =====
+NVIDIA A100-SXM4-40GB, 570.124.06, 40960 MiB
+===== N2 toy gates =====
+--- toy v0 Thu Jul 16 10:48:08 PM UTC 2026 ---
+device limits: maxBufferSize=2147483648 maxStorageBufferBindingSize=2147483648
+assign_2__2_1 full size: 23
+dereference_2__1_2 full size: 24
+value_flow_2__1_2 full size: 57
+value_flow_2__2_1 full size: 57
+memory_alias_2__1_2 full size: 42
+memory_alias_2__2_1 full size: 42
+value_alias_2__1_2 full size: 114
+exit=0
+--- toy v1 Thu Jul 16 10:48:10 PM UTC 2026 ---
+device limits: maxBufferSize=2147483648 maxStorageBufferBindingSize=2147483648
+assign_2__2_1 full size: 23
+dereference_2__1_2 full size: 24
+value_flow_2__1_2 full size: 57
+value_flow_2__2_1 full size: 57
+memory_alias_2__1_2 full size: 42
+memory_alias_2__2_1 full size: 42
+value_alias_2__1_2 full size: 114
+exit=0
+--- toy v2 Thu Jul 16 10:48:10 PM UTC 2026 ---
+device limits: maxBufferSize=2147483648 maxStorageBufferBindingSize=2147483648
+assign_2__2_1 full size: 23
+dereference_2__1_2 full size: 24
+value_flow_2__1_2 full size: 57
+value_flow_2__2_1 full size: 57
+memory_alias_2__1_2 full size: 42
+memory_alias_2__2_1 full size: 42
+value_alias_2__1_2 full size: 114
+exit=0
+===== N3 linux ladder =====
+===== native v0 linux warmup 1/2 Thu Jul 16 10:48:11 PM UTC 2026 =====
+analysis scc time: 6146.7 ms
+end-to-end time: 6259.4 ms
+CORRECTNESS: PASS
+exit=0
+===== native v0 linux warmup 2/2 Thu Jul 16 10:49:19 PM UTC 2026 =====
+analysis scc time: 6171.1 ms
+end-to-end time: 6283.5 ms
+CORRECTNESS: PASS
+exit=0
+===== native v0 linux run 1/5 Thu Jul 16 10:50:26 PM UTC 2026 =====
+analysis scc time: 6092.9 ms
+end-to-end time: 6204.3 ms
+CORRECTNESS: PASS
+exit=0
+===== native v0 linux run 2/5 Thu Jul 16 10:51:33 PM UTC 2026 =====
+analysis scc time: 6114.5 ms
+end-to-end time: 6226.3 ms
+CORRECTNESS: PASS
+exit=0
+===== native v0 linux run 3/5 Thu Jul 16 10:52:40 PM UTC 2026 =====
+analysis scc time: 6155.0 ms
+end-to-end time: 6267.3 ms
+CORRECTNESS: PASS
+exit=0
+===== native v0 linux run 4/5 Thu Jul 16 10:53:47 PM UTC 2026 =====
+analysis scc time: 6170.3 ms
+end-to-end time: 6281.5 ms
+CORRECTNESS: PASS
+exit=0
+===== native v0 linux run 5/5 Thu Jul 16 10:54:54 PM UTC 2026 =====
+analysis scc time: 6104.1 ms
+end-to-end time: 6216.6 ms
+CORRECTNESS: PASS
+exit=0
+===== native v0 linux CSPA_ITER_LOG Thu Jul 16 10:56:01 PM UTC 2026 =====
+exit=0
+===== native v1 linux warmup 1/2 Thu Jul 16 10:57:08 PM UTC 2026 =====
+analysis scc time: 4406.8 ms
+end-to-end time: 4499.8 ms
+CORRECTNESS: PASS
+exit=0
+===== native v1 linux warmup 2/2 Thu Jul 16 10:58:13 PM UTC 2026 =====
+analysis scc time: 4379.4 ms
+end-to-end time: 4473.6 ms
+CORRECTNESS: PASS
+exit=0
+===== native v1 linux run 1/5 Thu Jul 16 10:59:19 PM UTC 2026 =====
+analysis scc time: 4421.7 ms
+end-to-end time: 4514.8 ms
+CORRECTNESS: PASS
+exit=0
+===== native v1 linux run 2/5 Thu Jul 16 11:00:24 PM UTC 2026 =====
+analysis scc time: 4384.8 ms
+end-to-end time: 4480.5 ms
+CORRECTNESS: PASS
+exit=0
+===== native v1 linux run 3/5 Thu Jul 16 11:01:29 PM UTC 2026 =====
+analysis scc time: 4387.4 ms
+end-to-end time: 4480.4 ms
+CORRECTNESS: PASS
+exit=0
+===== native v1 linux run 4/5 Thu Jul 16 11:02:35 PM UTC 2026 =====
+analysis scc time: 4401.4 ms
+end-to-end time: 4496.2 ms
+CORRECTNESS: PASS
+exit=0
+===== native v1 linux run 5/5 Thu Jul 16 11:03:40 PM UTC 2026 =====
+analysis scc time: 4411.1 ms
+end-to-end time: 4504.6 ms
+CORRECTNESS: PASS
+exit=0
+===== native v1 linux CSPA_ITER_LOG Thu Jul 16 11:04:45 PM UTC 2026 =====
+exit=0
+===== native v2 linux warmup 1/2 Thu Jul 16 11:05:51 PM UTC 2026 =====
+analysis scc time: 987.3 ms
+end-to-end time: 1094.8 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 linux warmup 2/2 Thu Jul 16 11:06:53 PM UTC 2026 =====
+analysis scc time: 976.2 ms
+end-to-end time: 1084.2 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 linux run 1/5 Thu Jul 16 11:07:55 PM UTC 2026 =====
+analysis scc time: 993.2 ms
+end-to-end time: 1101.4 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 linux run 2/5 Thu Jul 16 11:08:57 PM UTC 2026 =====
+analysis scc time: 1003.6 ms
+end-to-end time: 1111.6 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 linux run 3/5 Thu Jul 16 11:09:59 PM UTC 2026 =====
+analysis scc time: 990.9 ms
+end-to-end time: 1098.7 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 linux run 4/5 Thu Jul 16 11:11:01 PM UTC 2026 =====
+analysis scc time: 981.0 ms
+end-to-end time: 1089.2 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 linux run 5/5 Thu Jul 16 11:12:03 PM UTC 2026 =====
+analysis scc time: 989.5 ms
+end-to-end time: 1097.6 ms
+CORRECTNESS: PASS
+exit=0
+===== native v2 linux CSPA_ITER_LOG Thu Jul 16 11:13:05 PM UTC 2026 =====
+exit=0
+===== n23 end: Thu Jul 16 11:14:07 PM UTC 2026 =====

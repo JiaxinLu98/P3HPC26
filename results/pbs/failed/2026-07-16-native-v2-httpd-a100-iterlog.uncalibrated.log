@@ -1,0 +1,23 @@
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+FATAL: V2 capacity overflow (flags=2: 1=pool 2=union 4=tmp)
+code: measure-v1 native v2 (frozen kernels)
+dataset: httpd
+backendType: 6 (1=Null 2=WebGPU 3=D3D11 4=D3D12 5=Metal 6=Vulkan 7=GL)
+adapter: NVIDIA A100-SXM4-40GB | 570.124.06
+subgroup size (assumed, no v24 C-API query): 32
+maxBufferSize: 2147483648, maxWorkgroupStorage: 49152
+features: timestamp-query=1 subgroups=1, subgroupSize=32
+device limits: maxBufferSize=2147483648 maxStorageBufferBindingSize=2147483648
+sortBits: 24 (dataset max id 1721417)
+pool: 27262976 rows
+pipelines ready
+---
+Input assign rows: 362799
+Input dereference rows: 1147612
+iter 1: wall=52.7ms value_flow_2__1_2.delta=903752 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=541096 memory_alias_2__2_1.delta=0
+iter 2: wall=15.8ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=903752 memory_alias_2__1_2.delta=0 memory_alias_2__2_1.delta=541096
+iter 3: wall=4.1ms value_flow_2__1_2.delta=0 value_flow_2__2_1.delta=0 memory_alias_2__1_2.delta=0 memory_alias_2__2_1.delta=0
+iter 1: wall=39.0ms value_flow_2__1_2.delta=100988 value_flow_2__2_1.delta=100988 memory_alias_2__1_2.delta=0 memory_alias_2__2_1.delta=0 value_alias_2__1_2.delta=1946898
+iter 2: wall=26.0ms value_flow_2__1_2.delta=47549 value_flow_2__2_1.delta=47549 memory_alias_2__1_2.delta=1201532 memory_alias_2__2_1.delta=1201532 value_alias_2__1_2.delta=428886
+iter 3: wall=33.3ms value_flow_2__1_2.delta=90588 value_flow_2__2_1.delta=90588 memory_alias_2__1_2.delta=340236 memory_alias_2__2_1.delta=340236 value_alias_2__1_2.delta=5272928
+iter 4: wall=46.9ms value_flow_2__1_2.delta=104641 value_flow_2__2_1.delta=104641 memory_alias_2__1_2.delta=2719334 memory_alias_2__2_1.delta=2719334 value_alias_2__1_2.delta=5419734
