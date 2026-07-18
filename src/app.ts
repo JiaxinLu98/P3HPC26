@@ -73,6 +73,41 @@ async function fetchPairs(url: string): Promise<Uint32Array> {
     return new Uint32Array(await resp.arrayBuffer());
 }
 
+/** Measures the subgroup width a dispatch actually executes with, via the
+ *  subgroup_size builtin (the adapter only reports a supported range). */
+async function probeSubgroupSize(device: GPUDevice): Promise<number> {
+    const code = `enable subgroups;
+@group(0) @binding(0) var<storage, read_write> probe: array<u32>;
+@compute @workgroup_size(64)
+fn main(@builtin(subgroup_size) sg: u32, @builtin(local_invocation_index) li: u32) {
+    if (li == 0u) { probe[0] = sg; }
+}`;
+    const pipeline = device.createComputePipeline({
+        label: 'subgroup probe',
+        layout: 'auto',
+        compute: { module: device.createShaderModule({ code, label: 'subgroup probe' }), entryPoint: 'main' },
+    });
+    const buf = device.createBuffer({ size: 4, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC });
+    const staging = device.createBuffer({ size: 4, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ });
+    const enc = device.createCommandEncoder();
+    const pass = enc.beginComputePass();
+    pass.setPipeline(pipeline);
+    pass.setBindGroup(0, device.createBindGroup({
+        layout: pipeline.getBindGroupLayout(0),
+        entries: [{ binding: 0, resource: { buffer: buf } }],
+    }));
+    pass.dispatchWorkgroups(1);
+    pass.end();
+    enc.copyBufferToBuffer(buf, 0, staging, 0, 4);
+    device.queue.submit([enc.finish()]);
+    await staging.mapAsync(GPUMapMode.READ);
+    const v = new Uint32Array(staging.getMappedRange())[0];
+    staging.unmap();
+    buf.destroy();
+    staging.destroy();
+    return v >= 4 && v <= 128 ? v : 0;
+}
+
 async function main(): Promise<void> {
     const log = logger();
     const search = new URLSearchParams(location.search);
@@ -141,7 +176,13 @@ async function main(): Promise<void> {
     const timer = features.includes('timestamp-query' as GPUFeatureName)
         ? new PerfTimer(device)
         : undefined;
-    const subgroupSize = info.subgroupMinSize ?? 32;
+    // Measure the executed subgroup width with a probe shader (the adapter
+    // reports only a supported range; the width a dispatch actually runs at
+    // is visible only through the subgroup_size builtin). On every GPU in
+    // the study the probe returns 32, matching the adapter report, so the
+    // generated shaders are unchanged (measurement-neutral hardening).
+    const subgroupSize = await probeSubgroupSize(device) || (info.subgroupMinSize ?? 32);
+    log(`subgroupSize (probed): ${subgroupSize}`);
 
     // ---- Kernel-variant knob: radix-sort key width (?sortbits=auto|16|24|32,
     // default 32 = faithful baseline). CSPA projections never create new

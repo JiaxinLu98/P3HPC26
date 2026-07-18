@@ -412,3 +412,34 @@ inline void clearBuf(WGPUCommandEncoder enc, WGPUBuffer b, uint64_t offset, uint
     wgpuCommandEncoderClearBuffer(enc, b, offset, bytes);
 }
 inline void releaseBuf(WGPUBuffer b) { if (b) { wgpuBufferDestroy(b); wgpuBufferRelease(b); } }
+
+/** Measures the executed subgroup width with a probe shader (subgroup_size
+ *  builtin). Works on both backends — and closes the wgpu v24 C-API gap
+ *  (no host-side subgroup query exists there). CSPA_SUBGROUP_SIZE still
+ *  overrides for experiments. Call right after bootGpu(); the caller may
+ *  reset the protocol counters afterwards to keep run stats comparable. */
+inline void probeSubgroupWidth(Gpu& g) {
+    if (getenv("CSPA_SUBGROUP_SIZE")) return; // explicit override wins
+    const char* src =
+        "enable subgroups;\n"
+        "@group(0) @binding(0) var<storage, read_write> probe: array<u32>;\n"
+        "@compute @workgroup_size(64)\n"
+        "fn main(@builtin(subgroup_size) sg: u32, @builtin(local_invocation_index) li: u32) {\n"
+        "  if (li == 0u) { probe[0] = sg; }\n"
+        "}\n";
+    WGPUComputePipeline p = makePipeline(g, "subgroup probe",
+        makeShader(g, "subgroup probe", src), "main");
+    WGPUBuffer buf = u32Buf(g, "subgroup probe", 1);
+    WGPUCommandEncoder enc = newEncoder(g);
+    dispatchRaw(g, enc, p, { {0, buf} }, 1, 1);
+    submitAndWait(g, enc);
+    uint32_t v = readU32s(g, buf, 1)[0];
+    releaseBuf(buf);
+    wgpuComputePipelineRelease(p);
+    if (v >= 4 && v <= 128) {
+        g.subgroupSize = v;
+        printf("subgroup size (probed): %u\n", v);
+    } else {
+        printf("subgroup probe returned %u, keeping assumed %u\n", v, g.subgroupSize);
+    }
+}

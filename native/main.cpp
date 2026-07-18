@@ -187,6 +187,10 @@ int main(int argc, char** argv) {
     for (auto v : deref) maxId = std::max(maxId, v);
 
     Gpu g = bootGpu();
+    probeSubgroupWidth(g);
+    // Probe cost is boot-phase; reset counters so run stats stay comparable
+    // with the archived measurements (submits=3675 etc. for linux V0).
+    g.submits = g.waits = g.readbacks = 0;
 
     // Engine setup per variant.
     int numPasses = 4;
