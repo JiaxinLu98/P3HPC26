@@ -1,0 +1,85 @@
+% TODO cites: webgpu-spec, wgsl, dawn, wgpunative, syclomatic.
+
+\section{Migration to WebGPU}
+\label{sec:migration}
+
+WebGPU is a W3C standard that exposes a common GPU interface through implementations built on native APIs such as Vulkan, Direct3D~12, and Metal, covering GPUs from NVIDIA, AMD, Intel, and Apple~\cite{webgpu-spec}.
+Kernels written in WGSL~\cite{wgsl} can execute both inside web browsers and through native runtimes such as Dawn~\cite{dawn} and wgpu-native~\cite{wgpunative}, including on headless HPC nodes.
+
+Migrating CSPA from CUDA to WebGPU therefore removes its dependence on a single GPU vendor while enabling the same WGSL kernels to run in both browser and native environments.
+The migration is performed entirely manually: we are aware of no SYCLomatic-style tool~\cite{syclomatic} for CUDA-to-WebGPU migration, and the two programming models differ not only in syntax, but also in available primitives, host-side execution, and cross-device constraints.
+This section describes the migration process and evaluates the resulting initial port across different GPUs.
+
+\subsection{Migrating the Computational Kernels}
+\label{sec:migration-kernels}
+
+The original CUDA implementation of CSPA contains approximately 2.3K lines of code that can be divided into two layers for the purposes of migration.
+The first consists of application-specific kernels implementing the relational operators used in semi-naive Datalog evaluation.
+The second consists of reusable parallel primitives provided by Thrust and CUB~\cite{thrust,cub}.
+The two layers require different migration strategies and present distinct portability challenges.
+
+WGSL provides the storage buffers, atomics, and workgroup synchronization needed by the CSPA relational operators.
+We therefore preserve a one-to-one mapping between CUDA and WGSL kernels, together with their thread-to-data mapping, control flow, and memory-access patterns.
+Some language-level adaptations are nevertheless necessary.
+Since portable WGSL does not provide 64-bit integer types, function pointers, or C++-style templates, we represent packed values using pairs of 32-bit words, adapt the associated hashing operations, and replace function- and template-based parameterization with compile-time shader specialization.
+The resulting WGSL kernels are semantically equivalent to, rather than line-by-line translations of, their CUDA counterparts.
+
+The reusable primitive layer requires more substantial replacement.
+WebGPU has no standard library corresponding to Thrust or CUB, and some of the required CUDA primitives rely on mechanisms that are not uniformly expressible in WGSL, including fixed-width warp operations and cross-block forward-progress assumptions~\cite{webgpusets}.
+However, the primitives required by the CSPA implementation were already available in WGSL.
+We reuse the set-operation library~\cite{webgpusets}, together with existing WGSL implementations of radix sort and prefix scan.
+The migration, therefore, required replacing the CUDA library dependencies, but not developing new parallel primitives.
+
+These changes preserve the relational semantics and data-parallel structure of CSPA but cover only device-side computation.
+The CUDA implementation also uses a synchronous host loop to size intermediate relations and execute dependent operators in the required order.
+Reconstructing this behavior in WebGPU requires the runtime layer described next.
+
+\subsection{Reconstructing the Execution Runtime}
+\label{sec:migration-runtime}
+
+The CUDA implementation allocates exact-size buffers for intermediate relations whose cardinalities are not known in advance.
+For operators such as joins, it counts the output tuples on the GPU, reads the count back synchronously, and allocates the buffer before generating the output.
+This strategy avoids over-allocation but introduces a host--device round trip for every dynamically sized output.
+
+The WebGPU port preserves this allocation strategy but implements the readback differently.
+Because portable WebGPU usage rules do not allow a shader-writable storage buffer to be mapped directly for host readback, the runtime copies the count into a staging buffer.
+It then waits for the asynchronous mapping to complete, allocates the output buffer, and submits the output-generating kernel.
+Thus, CUDA expresses the wait and readback through blocking calls, whereas portable WebGPU requires explicit staging-buffer management and asynchronous completion.
+
+Our runtime preserves the CUDA implementation's rule and operator order, together with every output-size readback required for exact allocation.
+It therefore reproduces the original host-side evaluation structure.
+
+\subsection{Addressing WebGPU Portability Constraints}
+
+The initial WebGPU port still inherits CUDA assumptions that do not hold uniformly across devices.
+Some reusable primitives assume that threads execute in groups of 32, matching CUDA's fixed warp size, while large temporary outputs are expected to fit within a single buffer and dispatch.
+We therefore address two portability constraints: subgroup behavior, which can affect correctness, and resource limits, which constrain how much intermediate output can be processed at once.
+
+The first constraint arises because WebGPU subgroup widths may vary across devices, and the runtimes in our study provide no uniformly supported mechanism for requesting a specific width.
+We therefore treat the subgroup width as a specialization parameter.
+At initialization, the runtime measures the width using a probe shader and injects the observed value into the affected shaders, reusing the compile-time specialization mechanism of Section~\ref{sec:migration-kernels}.
+This approach assumes that the probe and specialized shaders use the same subgroup width and that this width remains stable across dispatches.
+These assumptions held on all GPUs in our study.
+
+The second constraint comes from WebGPU's explicit limits on buffer sizes and dispatch dimensions.
+Large, undeduplicated join outputs may exceed the capacity of a single buffer, while large work grids may exceed the number of workgroups allowed in one dispatch dimension.
+Our runtime partitions such outputs into bounded chunks and maps oversized work to two-dimensional or multiple dispatches.
+The chunks are processed and merged independently, preserving the final result while keeping execution within each device's limits.
+With these mechanisms in place, we next evaluate the initial implementation across GPUs.
+
+\subsection{Performance of the Initial Port}
+\label{sec:migration-results}
+
+Before comparing performance across platforms, we validate the WebGPU implementation against CUDA and Souffl\'e, confirming identical per-relation cardinalities at every fixpoint iteration.
+All implementations use the same datasets and timing boundaries.
+We perform two warm-up runs followed by five measured runs and report the median.
+
+Figure~\ref{fig:initial-performance} shows the performance of the initial port on the \texttt{linux} dataset.
+On the RTX 3060 and M4 Pro, the port runs in the browser and takes 14.7~s and 4.2~s, respectively; on the RTX 3060, this is approximately 2.2$\times$ the CUDA execution time.
+On A100, where browser deployment is impractical, we execute the same CSPA implementation and WGSL kernels through the native WebGPU runtime described in Section~\ref{sec:deployment}.
+The port takes 6.1~s, compared with 0.79~s for CUDA.
+
+Despite the end-to-end gap on RTX 3060, no major WebGPU kernel is more than 1.3$\times$ slower than its CUDA counterpart.
+Timeline analysis instead attributes most of the gap to thousands of output-size readbacks, each taking about 3~ms through browser WebGPU, compared with approximately 20~$\mu$s in CUDA on the same GPU.
+The gap therefore arises primarily from repeated synchronization rather than kernel execution.
+These results motivate the synchronization-reducing optimizations described in Section~\ref{sec:optimization}.
