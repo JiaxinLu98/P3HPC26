@@ -36,3 +36,18 @@ laptop, same Chrome 150.
    real dispatch. "Number of waits" only hurts when there is work in
    flight to drain — consistent with the V2 sync-drain accounting
    (join:tmpread-wall absorbing queued GPU work).
+
+## Addendum (2026-07-18): CUDA-side decision-point measurement
+
+The CUDA anchor previously cited as "tens of microseconds" is now measured
+with a symmetric bracket (tools/cuda_roundtrip.cu; WSL2, nvcc 12.6 +
+g++-12, same environment as the CUDA baseline): trivial kernel launch +
+cudaDeviceSynchronize + 4-byte cudaMemcpy D2H, N=1000.
+
+    p50 = 41.3 us   (p10 37.6, p90 59.1)
+
+Timing boundaries mirror the browser bracket (host-side clock from
+"decide to read a GPU value" to "4 bytes usable on host"; trivial GPU
+work isolates the protocol floor). Paper numbers updated accordingly:
+browser ~3 ms vs CUDA ~40 us = ~73x per decision point (supersedes the
+~20 us / 100-1000x phrasing).
